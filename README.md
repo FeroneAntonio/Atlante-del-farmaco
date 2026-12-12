@@ -10,6 +10,7 @@ Progetto universitario di **Basi di Dati** · [Sito](https://health.rowtech.it/)
 
 | Documento | Contenuto |
 |---|---|
+| [Traccia originale del corso, PDF](docs/traccia-originale.pdf) | Consegna «Healthcare» del prof. Vincenzo Moscato, a.a. 2026/2027. Dataset, requisiti e formato di consegna |
 | [Dossier per l’orale, PDF](docs/presentazione/Health-dossier-orale.pdf) | Architettura, Oracle, E-R, SQL, transazioni, monitoraggio, AI, voce e traccia da 12 minuti |
 | [Dossier, sorgente Markdown](docs/presentazione/DOSSIER.md) | Testo completo, diagrammi leggibili su GitHub e riferimenti tecnici |
 | [Appendici](docs/presentazione/APPENDICI.md) | Colonne e vincoli delle 28 tabelle, indici, inventario SQL e superfici HTTP |
@@ -89,7 +90,7 @@ Nel clone sono passati **219 test**. Con i materiali della traccia già estratti
 
 ## Dati e perimetro di consegna
 
-Il repository contiene il codice, le figure, gli script, il catalogo pubblico elaborato e i documenti del progetto. I materiali originali del corso si aggiungono localmente seguendo [data/README.md](data/README.md). Le chiavi, gli export della produzione, gli audio e i riferimenti vocali privati restano negli ambienti di origine. I dati clinici per la dimostrazione sono sintetici. Gli sportelli documentati non rappresentano giacenze effettive.
+Il repository contiene il codice, le figure, gli script, il catalogo pubblico elaborato e i documenti del progetto. La [traccia originale del corso](docs/traccia-originale.pdf) è disponibile in PDF. L’archivio con i CSV e gli atti si aggiunge localmente seguendo [data/README.md](data/README.md). Le chiavi, gli export della produzione, gli audio e i riferimenti vocali privati restano negli ambienti di origine. I dati clinici per la dimostrazione sono sintetici. Gli sportelli documentati non rappresentano giacenze effettive.
 
 ## Licenza
 
