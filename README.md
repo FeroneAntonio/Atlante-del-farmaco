@@ -90,3 +90,7 @@ Nel clone sono passati **219 test**. Con i materiali della traccia già estratti
 ## Dati e perimetro di consegna
 
 Il repository contiene il codice, le figure, gli script, il catalogo pubblico elaborato e i documenti del progetto. I materiali originali del corso si aggiungono localmente seguendo [data/README.md](data/README.md). Le chiavi, gli export della produzione, gli audio e i riferimenti vocali privati restano negli ambienti di origine. I dati clinici per la dimostrazione sono sintetici. Gli sportelli documentati non rappresentano giacenze effettive.
+
+## Licenza
+
+Il codice e la documentazione originali di Health sono distribuiti con [licenza MIT](LICENSE). I dati e i materiali di terze parti seguono le condizioni delle rispettive fonti. Il carattere Bricolage Grotesque è distribuito con [SIL Open Font License 1.1](health/static/BricolageGrotesque-OFL.txt).
