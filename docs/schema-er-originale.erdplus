@@ -1,0 +1,1328 @@
+{
+  "diagramType": 1,
+  "data": {
+    "nodes": [
+      {
+        "id": "6513270e-269e-4d37-b2a7-4de452e6b438",
+        "type": "Entity",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "label": "testo_atto",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+        "type": "Entity",
+        "position": {
+          "x": 340,
+          "y": 0
+        },
+        "data": {
+          "label": "atto_regionale",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "9531985d-5d9d-49f8-9818-e811892f902b",
+        "type": "Entity",
+        "position": {
+          "x": 680,
+          "y": 0
+        },
+        "data": {
+          "label": "determina_aifa",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+        "type": "Entity",
+        "position": {
+          "x": 1020,
+          "y": 0
+        },
+        "data": {
+          "label": "ambito_aifa",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "6b0d549b-6f03-475a-9600-a35a099950d8",
+        "type": "Entity",
+        "position": {
+          "x": 1360,
+          "y": 0
+        },
+        "data": {
+          "label": "farmaco",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "8d116ece-1738-47d9-bd9c-172411e20b8f",
+        "type": "Entity",
+        "position": {
+          "x": 1700,
+          "y": 0
+        },
+        "data": {
+          "label": "autorizzazione_ue",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+        "type": "Entity",
+        "position": {
+          "x": 340,
+          "y": 260
+        },
+        "data": {
+          "label": "autorizzazione_regionale",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "a170b338-3926-4059-b28c-105d1fb17c23",
+        "type": "Entity",
+        "position": {
+          "x": 1020,
+          "y": 260
+        },
+        "data": {
+          "label": "indicazione",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "0fd630f1-f29d-4da9-953f-48f1a09f76b5",
+        "type": "Entity",
+        "position": {
+          "x": 340,
+          "y": 520
+        },
+        "data": {
+          "label": "struttura",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "0cb1e29c-658c-4a14-95e6-0af593bd04cf",
+        "type": "Entity",
+        "position": {
+          "x": 680,
+          "y": 520
+        },
+        "data": {
+          "label": "registro_aifa",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "8e81973e-0bec-47b0-b898-d190f9ebdacc",
+        "type": "Entity",
+        "position": {
+          "x": 1360,
+          "y": 520
+        },
+        "data": {
+          "label": "diagnosi",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "6b4cb242-4a23-4596-a217-beaddbc496cb",
+        "type": "Entity",
+        "position": {
+          "x": 1700,
+          "y": 520
+        },
+        "data": {
+          "label": "confezione",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "92276658-1e27-41c0-8a6a-63ec24ede6a4",
+        "type": "Entity",
+        "position": {
+          "x": 680,
+          "y": 780
+        },
+        "data": {
+          "label": "medico",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38",
+        "type": "Entity",
+        "position": {
+          "x": 1020,
+          "y": 780
+        },
+        "data": {
+          "label": "piano_terapeutico",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "923a7369-94e3-4f91-9a61-dbe22e44158b",
+        "type": "Entity",
+        "position": {
+          "x": 1360,
+          "y": 780
+        },
+        "data": {
+          "label": "paziente",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "18f135d2-5f55-4203-b018-50c5a38fd547",
+        "type": "Entity",
+        "position": {
+          "x": 680,
+          "y": 1040
+        },
+        "data": {
+          "label": "visita_followup",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "907a70c3-1012-4037-b64c-e4228c38fb29",
+        "type": "Entity",
+        "position": {
+          "x": 1020,
+          "y": 1040
+        },
+        "data": {
+          "label": "prescrizione",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "7f150524-34b9-45df-9e77-69b10f4205b4",
+        "type": "Entity",
+        "position": {
+          "x": 1360,
+          "y": 1300
+        },
+        "data": {
+          "label": "erogazione",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "c6f87718-6d76-407e-881e-d162ae2eb154",
+        "type": "Entity",
+        "position": {
+          "x": 1700,
+          "y": 1300
+        },
+        "data": {
+          "label": "farmacia",
+          "type": "Regular",
+          "isConnectable": false,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "ec66a787-95e7-41d1-b731-af10506bf2ef",
+        "type": "Relationship",
+        "position": {
+          "x": 1530,
+          "y": 260
+        },
+        "data": {
+          "label": "ha confezione",
+          "sourceEntityDetails": {
+            "id": "6b0d549b-6f03-475a-9600-a35a099950d8"
+          },
+          "targetEntityDetails": {
+            "id": "6b4cb242-4a23-4596-a217-beaddbc496cb"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "3f98e277-4cbd-47ad-9c90-a9587403e430",
+        "type": "Relationship",
+        "position": {
+          "x": 1530,
+          "y": 0
+        },
+        "data": {
+          "label": "procedura UE",
+          "sourceEntityDetails": {
+            "id": "6b0d549b-6f03-475a-9600-a35a099950d8"
+          },
+          "targetEntityDetails": {
+            "id": "8d116ece-1738-47d9-bd9c-172411e20b8f"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "c7a2ea20-b2f1-4c94-ae05-319acb5c7427",
+        "type": "Relationship",
+        "position": {
+          "x": 1190,
+          "y": 130
+        },
+        "data": {
+          "label": "ha indicazione",
+          "sourceEntityDetails": {
+            "id": "6b0d549b-6f03-475a-9600-a35a099950d8"
+          },
+          "targetEntityDetails": {
+            "id": "a170b338-3926-4059-b28c-105d1fb17c23"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "4cdd2055-930d-4eaf-94f4-733f3e7d1bfb",
+        "type": "Relationship",
+        "position": {
+          "x": 850,
+          "y": 0
+        },
+        "data": {
+          "label": "definisce",
+          "sourceEntityDetails": {
+            "id": "9531985d-5d9d-49f8-9818-e811892f902b"
+          },
+          "targetEntityDetails": {
+            "id": "36f675cc-81e7-4ef5-a8e2-5d940ed90475"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "57ee05cd-e009-42c7-bebf-f20686734721",
+        "type": "Relationship",
+        "position": {
+          "x": 1190,
+          "y": 0
+        },
+        "data": {
+          "label": "riguarda",
+          "sourceEntityDetails": {
+            "id": "6b0d549b-6f03-475a-9600-a35a099950d8"
+          },
+          "targetEntityDetails": {
+            "id": "36f675cc-81e7-4ef5-a8e2-5d940ed90475"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "9be4bcfc-49b6-4a08-b2e6-cc3ababced20",
+        "type": "Relationship",
+        "position": {
+          "x": 1020,
+          "y": 130
+        },
+        "data": {
+          "label": "su indicazione",
+          "sourceEntityDetails": {
+            "id": "a170b338-3926-4059-b28c-105d1fb17c23"
+          },
+          "targetEntityDetails": {
+            "id": "36f675cc-81e7-4ef5-a8e2-5d940ed90475"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "830e07bc-1e39-4f10-92bd-4acefaecbd38",
+        "type": "Relationship",
+        "position": {
+          "x": 850,
+          "y": 390
+        },
+        "data": {
+          "label": "monitora",
+          "sourceEntityDetails": {
+            "id": "0cb1e29c-658c-4a14-95e6-0af593bd04cf"
+          },
+          "targetEntityDetails": {
+            "id": "a170b338-3926-4059-b28c-105d1fb17c23"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "5790f82e-c1d3-4cff-aa3a-f4d46b0a18e8",
+        "type": "Relationship",
+        "position": {
+          "x": 510,
+          "y": 0
+        },
+        "data": {
+          "label": "recepita da",
+          "sourceEntityDetails": {
+            "id": "9531985d-5d9d-49f8-9818-e811892f902b"
+          },
+          "targetEntityDetails": {
+            "id": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "6bf46c69-7d2c-4f82-aeea-cbe226e87555",
+        "type": "Relationship",
+        "position": {
+          "x": 170,
+          "y": 0
+        },
+        "data": {
+          "label": "ha pagine",
+          "sourceEntityDetails": {
+            "id": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450"
+          },
+          "targetEntityDetails": {
+            "id": "6513270e-269e-4d37-b2a7-4de452e6b438"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "13deef86-ab10-41d0-b646-e1f40a097c97",
+        "type": "Relationship",
+        "position": {
+          "x": 340,
+          "y": 130
+        },
+        "data": {
+          "label": "dispone",
+          "sourceEntityDetails": {
+            "id": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450"
+          },
+          "targetEntityDetails": {
+            "id": "90c192cf-d3ac-44af-8f21-ddb66cad4a26"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "ca02135e-92b1-43f2-8ede-0d7ac3baea9e",
+        "type": "Relationship",
+        "position": {
+          "x": 340,
+          "y": 390
+        },
+        "data": {
+          "label": "per struttura",
+          "sourceEntityDetails": {
+            "id": "0fd630f1-f29d-4da9-953f-48f1a09f76b5"
+          },
+          "targetEntityDetails": {
+            "id": "90c192cf-d3ac-44af-8f21-ddb66cad4a26"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "57124242-5051-41cc-917f-9acae01f5057",
+        "type": "Relationship",
+        "position": {
+          "x": 680,
+          "y": 260
+        },
+        "data": {
+          "label": "per indicazione",
+          "sourceEntityDetails": {
+            "id": "a170b338-3926-4059-b28c-105d1fb17c23"
+          },
+          "targetEntityDetails": {
+            "id": "90c192cf-d3ac-44af-8f21-ddb66cad4a26"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "7f26144b-9828-4fcd-99a5-4a7bb1fee08f",
+        "type": "Relationship",
+        "position": {
+          "x": 510,
+          "y": 520
+        },
+        "data": {
+          "label": "abilitata a",
+          "sourceEntityDetails": {
+            "id": "0fd630f1-f29d-4da9-953f-48f1a09f76b5"
+          },
+          "targetEntityDetails": {
+            "id": "0cb1e29c-658c-4a14-95e6-0af593bd04cf"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "119a72d1-74c9-4f6a-8c01-1cdd9474031b",
+        "type": "Relationship",
+        "position": {
+          "x": 680,
+          "y": 650
+        },
+        "data": {
+          "label": "abilitato a",
+          "sourceEntityDetails": {
+            "id": "92276658-1e27-41c0-8a6a-63ec24ede6a4"
+          },
+          "targetEntityDetails": {
+            "id": "0cb1e29c-658c-4a14-95e6-0af593bd04cf"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "451abd81-f1d6-4ed6-97f5-e837d70820fe",
+        "type": "Relationship",
+        "position": {
+          "x": 510,
+          "y": 650
+        },
+        "data": {
+          "label": "impiega",
+          "sourceEntityDetails": {
+            "id": "0fd630f1-f29d-4da9-953f-48f1a09f76b5"
+          },
+          "targetEntityDetails": {
+            "id": "92276658-1e27-41c0-8a6a-63ec24ede6a4"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "10a3d6b2-aa05-411a-b271-5945795e8229",
+        "type": "Relationship",
+        "position": {
+          "x": 1360,
+          "y": 650
+        },
+        "data": {
+          "label": "ha diagnosi",
+          "sourceEntityDetails": {
+            "id": "923a7369-94e3-4f91-9a61-dbe22e44158b"
+          },
+          "targetEntityDetails": {
+            "id": "8e81973e-0bec-47b0-b898-d190f9ebdacc"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "4f426dcb-b394-4b36-bb2d-420f0f88080b",
+        "type": "Relationship",
+        "position": {
+          "x": 1190,
+          "y": 780
+        },
+        "data": {
+          "label": "segue piano",
+          "sourceEntityDetails": {
+            "id": "923a7369-94e3-4f91-9a61-dbe22e44158b"
+          },
+          "targetEntityDetails": {
+            "id": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "ae658f33-fe3b-490b-93f4-48b3a5aa3c81",
+        "type": "Relationship",
+        "position": {
+          "x": 850,
+          "y": 780
+        },
+        "data": {
+          "label": "redige",
+          "sourceEntityDetails": {
+            "id": "92276658-1e27-41c0-8a6a-63ec24ede6a4"
+          },
+          "targetEntityDetails": {
+            "id": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "b774eb52-48db-40af-b215-8370d269a9a5",
+        "type": "Relationship",
+        "position": {
+          "x": 544.1438814093476,
+          "y": 801.4698486217062
+        },
+        "data": {
+          "label": "sede emissione",
+          "sourceEntityDetails": {
+            "id": "0fd630f1-f29d-4da9-953f-48f1a09f76b5"
+          },
+          "targetEntityDetails": {
+            "id": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "58d5563d-ab2c-431e-a315-128862c33a4f",
+        "type": "Relationship",
+        "position": {
+          "x": 1020,
+          "y": 520
+        },
+        "data": {
+          "label": "per indicazione",
+          "sourceEntityDetails": {
+            "id": "a170b338-3926-4059-b28c-105d1fb17c23"
+          },
+          "targetEntityDetails": {
+            "id": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "5affb229-7631-4992-b0ce-583505c6af07",
+        "type": "Relationship",
+        "position": {
+          "x": 1020,
+          "y": 910
+        },
+        "data": {
+          "label": "genera",
+          "sourceEntityDetails": {
+            "id": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+          },
+          "targetEntityDetails": {
+            "id": "907a70c3-1012-4037-b64c-e4228c38fb29"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "7e62aa0a-1df9-4d78-9c65-39382b0537e6",
+        "type": "Relationship",
+        "position": {
+          "x": 1190,
+          "y": 1170
+        },
+        "data": {
+          "label": "evasa con",
+          "sourceEntityDetails": {
+            "id": "907a70c3-1012-4037-b64c-e4228c38fb29"
+          },
+          "targetEntityDetails": {
+            "id": "7f150524-34b9-45df-9e77-69b10f4205b4"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "49952399-c4aa-4ac1-b7dc-76fb0f17a300",
+        "type": "Relationship",
+        "position": {
+          "x": 1530,
+          "y": 910
+        },
+        "data": {
+          "label": "di confezione",
+          "sourceEntityDetails": {
+            "id": "6b4cb242-4a23-4596-a217-beaddbc496cb"
+          },
+          "targetEntityDetails": {
+            "id": "7f150524-34b9-45df-9e77-69b10f4205b4"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "65dc9f50-3f63-4f83-bd05-61e6211c70cf",
+        "type": "Relationship",
+        "position": {
+          "x": 1530,
+          "y": 1300
+        },
+        "data": {
+          "label": "eroga",
+          "sourceEntityDetails": {
+            "id": "c6f87718-6d76-407e-881e-d162ae2eb154"
+          },
+          "targetEntityDetails": {
+            "id": "7f150524-34b9-45df-9e77-69b10f4205b4"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "7f1b103c-df15-42b0-aab4-77d26415479c",
+        "type": "Relationship",
+        "position": {
+          "x": 850,
+          "y": 910
+        },
+        "data": {
+          "label": "seguito da",
+          "sourceEntityDetails": {
+            "id": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+          },
+          "targetEntityDetails": {
+            "id": "18f135d2-5f55-4203-b018-50c5a38fd547"
+          },
+          "isSelected": false,
+          "isConnectable": true
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      }
+    ],
+    "edges": [
+      {
+        "id": "ec66a787-95e7-41d1-b731-af10506bf2ef->6b0d549b-6f03-475a-9600-a35a099950d8;6b0d549b-6f03-475a-9600-a35a099950d8->6b4cb242-4a23-4596-a217-beaddbc496cb",
+        "type": "Relationship",
+        "source": "ec66a787-95e7-41d1-b731-af10506bf2ef",
+        "target": "6b0d549b-6f03-475a-9600-a35a099950d8"
+      },
+      {
+        "id": "ec66a787-95e7-41d1-b731-af10506bf2ef->6b4cb242-4a23-4596-a217-beaddbc496cb;6b0d549b-6f03-475a-9600-a35a099950d8->6b4cb242-4a23-4596-a217-beaddbc496cb",
+        "type": "Relationship",
+        "source": "ec66a787-95e7-41d1-b731-af10506bf2ef",
+        "target": "6b4cb242-4a23-4596-a217-beaddbc496cb"
+      },
+      {
+        "id": "3f98e277-4cbd-47ad-9c90-a9587403e430->6b0d549b-6f03-475a-9600-a35a099950d8;6b0d549b-6f03-475a-9600-a35a099950d8->8d116ece-1738-47d9-bd9c-172411e20b8f",
+        "type": "Relationship",
+        "source": "3f98e277-4cbd-47ad-9c90-a9587403e430",
+        "target": "6b0d549b-6f03-475a-9600-a35a099950d8"
+      },
+      {
+        "id": "3f98e277-4cbd-47ad-9c90-a9587403e430->8d116ece-1738-47d9-bd9c-172411e20b8f;6b0d549b-6f03-475a-9600-a35a099950d8->8d116ece-1738-47d9-bd9c-172411e20b8f",
+        "type": "Relationship",
+        "source": "3f98e277-4cbd-47ad-9c90-a9587403e430",
+        "target": "8d116ece-1738-47d9-bd9c-172411e20b8f"
+      },
+      {
+        "id": "c7a2ea20-b2f1-4c94-ae05-319acb5c7427->6b0d549b-6f03-475a-9600-a35a099950d8;6b0d549b-6f03-475a-9600-a35a099950d8->a170b338-3926-4059-b28c-105d1fb17c23",
+        "type": "Relationship",
+        "source": "c7a2ea20-b2f1-4c94-ae05-319acb5c7427",
+        "target": "6b0d549b-6f03-475a-9600-a35a099950d8"
+      },
+      {
+        "id": "c7a2ea20-b2f1-4c94-ae05-319acb5c7427->a170b338-3926-4059-b28c-105d1fb17c23;6b0d549b-6f03-475a-9600-a35a099950d8->a170b338-3926-4059-b28c-105d1fb17c23",
+        "type": "Relationship",
+        "source": "c7a2ea20-b2f1-4c94-ae05-319acb5c7427",
+        "target": "a170b338-3926-4059-b28c-105d1fb17c23"
+      },
+      {
+        "id": "4cdd2055-930d-4eaf-94f4-733f3e7d1bfb->9531985d-5d9d-49f8-9818-e811892f902b;9531985d-5d9d-49f8-9818-e811892f902b->36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+        "type": "Relationship",
+        "source": "4cdd2055-930d-4eaf-94f4-733f3e7d1bfb",
+        "target": "9531985d-5d9d-49f8-9818-e811892f902b"
+      },
+      {
+        "id": "4cdd2055-930d-4eaf-94f4-733f3e7d1bfb->36f675cc-81e7-4ef5-a8e2-5d940ed90475;9531985d-5d9d-49f8-9818-e811892f902b->36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+        "type": "Relationship",
+        "source": "4cdd2055-930d-4eaf-94f4-733f3e7d1bfb",
+        "target": "36f675cc-81e7-4ef5-a8e2-5d940ed90475"
+      },
+      {
+        "id": "57ee05cd-e009-42c7-bebf-f20686734721->6b0d549b-6f03-475a-9600-a35a099950d8;6b0d549b-6f03-475a-9600-a35a099950d8->36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+        "type": "Relationship",
+        "source": "57ee05cd-e009-42c7-bebf-f20686734721",
+        "target": "6b0d549b-6f03-475a-9600-a35a099950d8"
+      },
+      {
+        "id": "57ee05cd-e009-42c7-bebf-f20686734721->36f675cc-81e7-4ef5-a8e2-5d940ed90475;6b0d549b-6f03-475a-9600-a35a099950d8->36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+        "type": "Relationship",
+        "source": "57ee05cd-e009-42c7-bebf-f20686734721",
+        "target": "36f675cc-81e7-4ef5-a8e2-5d940ed90475"
+      },
+      {
+        "id": "9be4bcfc-49b6-4a08-b2e6-cc3ababced20->a170b338-3926-4059-b28c-105d1fb17c23;a170b338-3926-4059-b28c-105d1fb17c23->36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+        "type": "Relationship",
+        "source": "9be4bcfc-49b6-4a08-b2e6-cc3ababced20",
+        "target": "a170b338-3926-4059-b28c-105d1fb17c23"
+      },
+      {
+        "id": "9be4bcfc-49b6-4a08-b2e6-cc3ababced20->36f675cc-81e7-4ef5-a8e2-5d940ed90475;a170b338-3926-4059-b28c-105d1fb17c23->36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+        "type": "Relationship",
+        "source": "9be4bcfc-49b6-4a08-b2e6-cc3ababced20",
+        "target": "36f675cc-81e7-4ef5-a8e2-5d940ed90475"
+      },
+      {
+        "id": "830e07bc-1e39-4f10-92bd-4acefaecbd38->0cb1e29c-658c-4a14-95e6-0af593bd04cf;0cb1e29c-658c-4a14-95e6-0af593bd04cf->a170b338-3926-4059-b28c-105d1fb17c23",
+        "type": "Relationship",
+        "source": "830e07bc-1e39-4f10-92bd-4acefaecbd38",
+        "target": "0cb1e29c-658c-4a14-95e6-0af593bd04cf"
+      },
+      {
+        "id": "830e07bc-1e39-4f10-92bd-4acefaecbd38->a170b338-3926-4059-b28c-105d1fb17c23;0cb1e29c-658c-4a14-95e6-0af593bd04cf->a170b338-3926-4059-b28c-105d1fb17c23",
+        "type": "Relationship",
+        "source": "830e07bc-1e39-4f10-92bd-4acefaecbd38",
+        "target": "a170b338-3926-4059-b28c-105d1fb17c23"
+      },
+      {
+        "id": "5790f82e-c1d3-4cff-aa3a-f4d46b0a18e8->9531985d-5d9d-49f8-9818-e811892f902b;9531985d-5d9d-49f8-9818-e811892f902b->d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+        "type": "Relationship",
+        "source": "5790f82e-c1d3-4cff-aa3a-f4d46b0a18e8",
+        "target": "9531985d-5d9d-49f8-9818-e811892f902b"
+      },
+      {
+        "id": "5790f82e-c1d3-4cff-aa3a-f4d46b0a18e8->d23f0824-128b-4f33-8c5c-7fd0a6a3a450;9531985d-5d9d-49f8-9818-e811892f902b->d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+        "type": "Relationship",
+        "source": "5790f82e-c1d3-4cff-aa3a-f4d46b0a18e8",
+        "target": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450"
+      },
+      {
+        "id": "6bf46c69-7d2c-4f82-aeea-cbe226e87555->d23f0824-128b-4f33-8c5c-7fd0a6a3a450;d23f0824-128b-4f33-8c5c-7fd0a6a3a450->6513270e-269e-4d37-b2a7-4de452e6b438",
+        "type": "Relationship",
+        "source": "6bf46c69-7d2c-4f82-aeea-cbe226e87555",
+        "target": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450"
+      },
+      {
+        "id": "6bf46c69-7d2c-4f82-aeea-cbe226e87555->6513270e-269e-4d37-b2a7-4de452e6b438;d23f0824-128b-4f33-8c5c-7fd0a6a3a450->6513270e-269e-4d37-b2a7-4de452e6b438",
+        "type": "Relationship",
+        "source": "6bf46c69-7d2c-4f82-aeea-cbe226e87555",
+        "target": "6513270e-269e-4d37-b2a7-4de452e6b438"
+      },
+      {
+        "id": "13deef86-ab10-41d0-b646-e1f40a097c97->d23f0824-128b-4f33-8c5c-7fd0a6a3a450;d23f0824-128b-4f33-8c5c-7fd0a6a3a450->90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+        "type": "Relationship",
+        "source": "13deef86-ab10-41d0-b646-e1f40a097c97",
+        "target": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450"
+      },
+      {
+        "id": "13deef86-ab10-41d0-b646-e1f40a097c97->90c192cf-d3ac-44af-8f21-ddb66cad4a26;d23f0824-128b-4f33-8c5c-7fd0a6a3a450->90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+        "type": "Relationship",
+        "source": "13deef86-ab10-41d0-b646-e1f40a097c97",
+        "target": "90c192cf-d3ac-44af-8f21-ddb66cad4a26"
+      },
+      {
+        "id": "ca02135e-92b1-43f2-8ede-0d7ac3baea9e->0fd630f1-f29d-4da9-953f-48f1a09f76b5;0fd630f1-f29d-4da9-953f-48f1a09f76b5->90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+        "type": "Relationship",
+        "source": "ca02135e-92b1-43f2-8ede-0d7ac3baea9e",
+        "target": "0fd630f1-f29d-4da9-953f-48f1a09f76b5"
+      },
+      {
+        "id": "ca02135e-92b1-43f2-8ede-0d7ac3baea9e->90c192cf-d3ac-44af-8f21-ddb66cad4a26;0fd630f1-f29d-4da9-953f-48f1a09f76b5->90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+        "type": "Relationship",
+        "source": "ca02135e-92b1-43f2-8ede-0d7ac3baea9e",
+        "target": "90c192cf-d3ac-44af-8f21-ddb66cad4a26"
+      },
+      {
+        "id": "57124242-5051-41cc-917f-9acae01f5057->a170b338-3926-4059-b28c-105d1fb17c23;a170b338-3926-4059-b28c-105d1fb17c23->90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+        "type": "Relationship",
+        "source": "57124242-5051-41cc-917f-9acae01f5057",
+        "target": "a170b338-3926-4059-b28c-105d1fb17c23"
+      },
+      {
+        "id": "57124242-5051-41cc-917f-9acae01f5057->90c192cf-d3ac-44af-8f21-ddb66cad4a26;a170b338-3926-4059-b28c-105d1fb17c23->90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+        "type": "Relationship",
+        "source": "57124242-5051-41cc-917f-9acae01f5057",
+        "target": "90c192cf-d3ac-44af-8f21-ddb66cad4a26"
+      },
+      {
+        "id": "7f26144b-9828-4fcd-99a5-4a7bb1fee08f->0fd630f1-f29d-4da9-953f-48f1a09f76b5;0fd630f1-f29d-4da9-953f-48f1a09f76b5->0cb1e29c-658c-4a14-95e6-0af593bd04cf",
+        "type": "Relationship",
+        "source": "7f26144b-9828-4fcd-99a5-4a7bb1fee08f",
+        "target": "0fd630f1-f29d-4da9-953f-48f1a09f76b5"
+      },
+      {
+        "id": "7f26144b-9828-4fcd-99a5-4a7bb1fee08f->0cb1e29c-658c-4a14-95e6-0af593bd04cf;0fd630f1-f29d-4da9-953f-48f1a09f76b5->0cb1e29c-658c-4a14-95e6-0af593bd04cf",
+        "type": "Relationship",
+        "source": "7f26144b-9828-4fcd-99a5-4a7bb1fee08f",
+        "target": "0cb1e29c-658c-4a14-95e6-0af593bd04cf"
+      },
+      {
+        "id": "119a72d1-74c9-4f6a-8c01-1cdd9474031b->92276658-1e27-41c0-8a6a-63ec24ede6a4;92276658-1e27-41c0-8a6a-63ec24ede6a4->0cb1e29c-658c-4a14-95e6-0af593bd04cf",
+        "type": "Relationship",
+        "source": "119a72d1-74c9-4f6a-8c01-1cdd9474031b",
+        "target": "92276658-1e27-41c0-8a6a-63ec24ede6a4"
+      },
+      {
+        "id": "119a72d1-74c9-4f6a-8c01-1cdd9474031b->0cb1e29c-658c-4a14-95e6-0af593bd04cf;92276658-1e27-41c0-8a6a-63ec24ede6a4->0cb1e29c-658c-4a14-95e6-0af593bd04cf",
+        "type": "Relationship",
+        "source": "119a72d1-74c9-4f6a-8c01-1cdd9474031b",
+        "target": "0cb1e29c-658c-4a14-95e6-0af593bd04cf"
+      },
+      {
+        "id": "451abd81-f1d6-4ed6-97f5-e837d70820fe->0fd630f1-f29d-4da9-953f-48f1a09f76b5;0fd630f1-f29d-4da9-953f-48f1a09f76b5->92276658-1e27-41c0-8a6a-63ec24ede6a4",
+        "type": "Relationship",
+        "source": "451abd81-f1d6-4ed6-97f5-e837d70820fe",
+        "target": "0fd630f1-f29d-4da9-953f-48f1a09f76b5"
+      },
+      {
+        "id": "451abd81-f1d6-4ed6-97f5-e837d70820fe->92276658-1e27-41c0-8a6a-63ec24ede6a4;0fd630f1-f29d-4da9-953f-48f1a09f76b5->92276658-1e27-41c0-8a6a-63ec24ede6a4",
+        "type": "Relationship",
+        "source": "451abd81-f1d6-4ed6-97f5-e837d70820fe",
+        "target": "92276658-1e27-41c0-8a6a-63ec24ede6a4"
+      },
+      {
+        "id": "10a3d6b2-aa05-411a-b271-5945795e8229->923a7369-94e3-4f91-9a61-dbe22e44158b;923a7369-94e3-4f91-9a61-dbe22e44158b->8e81973e-0bec-47b0-b898-d190f9ebdacc",
+        "type": "Relationship",
+        "source": "10a3d6b2-aa05-411a-b271-5945795e8229",
+        "target": "923a7369-94e3-4f91-9a61-dbe22e44158b"
+      },
+      {
+        "id": "10a3d6b2-aa05-411a-b271-5945795e8229->8e81973e-0bec-47b0-b898-d190f9ebdacc;923a7369-94e3-4f91-9a61-dbe22e44158b->8e81973e-0bec-47b0-b898-d190f9ebdacc",
+        "type": "Relationship",
+        "source": "10a3d6b2-aa05-411a-b271-5945795e8229",
+        "target": "8e81973e-0bec-47b0-b898-d190f9ebdacc"
+      },
+      {
+        "id": "4f426dcb-b394-4b36-bb2d-420f0f88080b->923a7369-94e3-4f91-9a61-dbe22e44158b;923a7369-94e3-4f91-9a61-dbe22e44158b->ae97ba94-d0ed-482f-8f6d-05584ef8aa38",
+        "type": "Relationship",
+        "source": "4f426dcb-b394-4b36-bb2d-420f0f88080b",
+        "target": "923a7369-94e3-4f91-9a61-dbe22e44158b"
+      },
+      {
+        "id": "4f426dcb-b394-4b36-bb2d-420f0f88080b->ae97ba94-d0ed-482f-8f6d-05584ef8aa38;923a7369-94e3-4f91-9a61-dbe22e44158b->ae97ba94-d0ed-482f-8f6d-05584ef8aa38",
+        "type": "Relationship",
+        "source": "4f426dcb-b394-4b36-bb2d-420f0f88080b",
+        "target": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+      },
+      {
+        "id": "ae658f33-fe3b-490b-93f4-48b3a5aa3c81->92276658-1e27-41c0-8a6a-63ec24ede6a4;92276658-1e27-41c0-8a6a-63ec24ede6a4->ae97ba94-d0ed-482f-8f6d-05584ef8aa38",
+        "type": "Relationship",
+        "source": "ae658f33-fe3b-490b-93f4-48b3a5aa3c81",
+        "target": "92276658-1e27-41c0-8a6a-63ec24ede6a4"
+      },
+      {
+        "id": "ae658f33-fe3b-490b-93f4-48b3a5aa3c81->ae97ba94-d0ed-482f-8f6d-05584ef8aa38;92276658-1e27-41c0-8a6a-63ec24ede6a4->ae97ba94-d0ed-482f-8f6d-05584ef8aa38",
+        "type": "Relationship",
+        "source": "ae658f33-fe3b-490b-93f4-48b3a5aa3c81",
+        "target": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+      },
+      {
+        "id": "b774eb52-48db-40af-b215-8370d269a9a5->0fd630f1-f29d-4da9-953f-48f1a09f76b5;0fd630f1-f29d-4da9-953f-48f1a09f76b5->ae97ba94-d0ed-482f-8f6d-05584ef8aa38",
+        "type": "Relationship",
+        "source": "b774eb52-48db-40af-b215-8370d269a9a5",
+        "target": "0fd630f1-f29d-4da9-953f-48f1a09f76b5"
+      },
+      {
+        "id": "b774eb52-48db-40af-b215-8370d269a9a5->ae97ba94-d0ed-482f-8f6d-05584ef8aa38;0fd630f1-f29d-4da9-953f-48f1a09f76b5->ae97ba94-d0ed-482f-8f6d-05584ef8aa38",
+        "type": "Relationship",
+        "source": "b774eb52-48db-40af-b215-8370d269a9a5",
+        "target": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+      },
+      {
+        "id": "58d5563d-ab2c-431e-a315-128862c33a4f->a170b338-3926-4059-b28c-105d1fb17c23;a170b338-3926-4059-b28c-105d1fb17c23->ae97ba94-d0ed-482f-8f6d-05584ef8aa38",
+        "type": "Relationship",
+        "source": "58d5563d-ab2c-431e-a315-128862c33a4f",
+        "target": "a170b338-3926-4059-b28c-105d1fb17c23"
+      },
+      {
+        "id": "58d5563d-ab2c-431e-a315-128862c33a4f->ae97ba94-d0ed-482f-8f6d-05584ef8aa38;a170b338-3926-4059-b28c-105d1fb17c23->ae97ba94-d0ed-482f-8f6d-05584ef8aa38",
+        "type": "Relationship",
+        "source": "58d5563d-ab2c-431e-a315-128862c33a4f",
+        "target": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+      },
+      {
+        "id": "5affb229-7631-4992-b0ce-583505c6af07->ae97ba94-d0ed-482f-8f6d-05584ef8aa38;ae97ba94-d0ed-482f-8f6d-05584ef8aa38->907a70c3-1012-4037-b64c-e4228c38fb29",
+        "type": "Relationship",
+        "source": "5affb229-7631-4992-b0ce-583505c6af07",
+        "target": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+      },
+      {
+        "id": "5affb229-7631-4992-b0ce-583505c6af07->907a70c3-1012-4037-b64c-e4228c38fb29;ae97ba94-d0ed-482f-8f6d-05584ef8aa38->907a70c3-1012-4037-b64c-e4228c38fb29",
+        "type": "Relationship",
+        "source": "5affb229-7631-4992-b0ce-583505c6af07",
+        "target": "907a70c3-1012-4037-b64c-e4228c38fb29"
+      },
+      {
+        "id": "7e62aa0a-1df9-4d78-9c65-39382b0537e6->907a70c3-1012-4037-b64c-e4228c38fb29;907a70c3-1012-4037-b64c-e4228c38fb29->7f150524-34b9-45df-9e77-69b10f4205b4",
+        "type": "Relationship",
+        "source": "7e62aa0a-1df9-4d78-9c65-39382b0537e6",
+        "target": "907a70c3-1012-4037-b64c-e4228c38fb29"
+      },
+      {
+        "id": "7e62aa0a-1df9-4d78-9c65-39382b0537e6->7f150524-34b9-45df-9e77-69b10f4205b4;907a70c3-1012-4037-b64c-e4228c38fb29->7f150524-34b9-45df-9e77-69b10f4205b4",
+        "type": "Relationship",
+        "source": "7e62aa0a-1df9-4d78-9c65-39382b0537e6",
+        "target": "7f150524-34b9-45df-9e77-69b10f4205b4"
+      },
+      {
+        "id": "49952399-c4aa-4ac1-b7dc-76fb0f17a300->6b4cb242-4a23-4596-a217-beaddbc496cb;6b4cb242-4a23-4596-a217-beaddbc496cb->7f150524-34b9-45df-9e77-69b10f4205b4",
+        "type": "Relationship",
+        "source": "49952399-c4aa-4ac1-b7dc-76fb0f17a300",
+        "target": "6b4cb242-4a23-4596-a217-beaddbc496cb"
+      },
+      {
+        "id": "49952399-c4aa-4ac1-b7dc-76fb0f17a300->7f150524-34b9-45df-9e77-69b10f4205b4;6b4cb242-4a23-4596-a217-beaddbc496cb->7f150524-34b9-45df-9e77-69b10f4205b4",
+        "type": "Relationship",
+        "source": "49952399-c4aa-4ac1-b7dc-76fb0f17a300",
+        "target": "7f150524-34b9-45df-9e77-69b10f4205b4"
+      },
+      {
+        "id": "65dc9f50-3f63-4f83-bd05-61e6211c70cf->c6f87718-6d76-407e-881e-d162ae2eb154;c6f87718-6d76-407e-881e-d162ae2eb154->7f150524-34b9-45df-9e77-69b10f4205b4",
+        "type": "Relationship",
+        "source": "65dc9f50-3f63-4f83-bd05-61e6211c70cf",
+        "target": "c6f87718-6d76-407e-881e-d162ae2eb154"
+      },
+      {
+        "id": "65dc9f50-3f63-4f83-bd05-61e6211c70cf->7f150524-34b9-45df-9e77-69b10f4205b4;c6f87718-6d76-407e-881e-d162ae2eb154->7f150524-34b9-45df-9e77-69b10f4205b4",
+        "type": "Relationship",
+        "source": "65dc9f50-3f63-4f83-bd05-61e6211c70cf",
+        "target": "7f150524-34b9-45df-9e77-69b10f4205b4"
+      },
+      {
+        "id": "7f1b103c-df15-42b0-aab4-77d26415479c->ae97ba94-d0ed-482f-8f6d-05584ef8aa38;ae97ba94-d0ed-482f-8f6d-05584ef8aa38->18f135d2-5f55-4203-b018-50c5a38fd547",
+        "type": "Relationship",
+        "source": "7f1b103c-df15-42b0-aab4-77d26415479c",
+        "target": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38"
+      },
+      {
+        "id": "7f1b103c-df15-42b0-aab4-77d26415479c->18f135d2-5f55-4203-b018-50c5a38fd547;ae97ba94-d0ed-482f-8f6d-05584ef8aa38->18f135d2-5f55-4203-b018-50c5a38fd547",
+        "type": "Relationship",
+        "source": "7f1b103c-df15-42b0-aab4-77d26415479c",
+        "target": "18f135d2-5f55-4203-b018-50c5a38fd547"
+      }
+    ],
+    "viewport": {
+      "x": -363.2077052858941,
+      "y": 197.14666996446658,
+      "zoom": 0.7578582832551999
+    }
+  },
+  "name": "Progetto",
+  "folder": {
+    "name": "Diagrams",
+    "folderType": 1,
+    "depth": 0,
+    "id": 504684
+  },
+  "id": 745319,
+  "updatedAtTimestamp": 1795210407
+}

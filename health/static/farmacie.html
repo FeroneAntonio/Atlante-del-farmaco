@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it" class="filo-page">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dove trovare un farmaco · Health</title>
+  <link rel="icon" href="/static/mark.svg?v=e8b47698ba64" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/site.css?v=45d29182d6e5"><link rel="stylesheet" href="/static/percorsi.css?v=5c39da632755"><link rel="stylesheet" href="/static/farmacie.css?v=fba15e51bdf5">
+  <script src="/static/farmacie-mappa.js?v=9fafc72fd05d" defer></script>
+  <script src="/static/farmacie.js?v=2c9e80595347" defer></script>
+  <script src="/static/navigation.js?v=e03bf25a8f1c" defer></script>
+  <link rel="stylesheet" href="/static/assistant-widget.css?v=39235a9f8f9b">
+  <script src="/static/assistant-widget.js?v=6e001e81f252" defer></script>
+</head>
+<body>
+  <a class="macro-skip" href="#farmacie">Vai al contenuto</a>
+  <header class="site-header course-nav">
+    <a class="brand" href="/"><img src="/static/mark.svg?v=e8b47698ba64" width="31" height="31" alt="">Health</a>
+    <nav aria-label="Navigazione principale" class="macro-nav">
+      <details name="health-menu"><summary>Progetto universitario</summary><ul>
+        <li><a href="/#idea">L’idea del progetto</a></li><li><a href="/#dato">Il percorso del dato</a></li>
+        <li><a href="/schema-er">Schema E‑R</a></li><li><a href="/schema-er#relazionale">Schema relazionale e DDL</a></li>
+        <li><a href="/#fonti">Fonti della traccia</a></li>
+      </ul></details>
+      <details name="health-menu"><summary>Farmaci</summary><ul>
+        <li><a href="/percorsi">Percorso regolatorio</a></li><li><a href="/workspace#updates">Versioni degli atti</a></li>
+        <li><a href="/workspace#centers">Centri di cura</a></li><li><a href="/workspace#assistant">Assistente</a></li>
+      </ul></details>
+      <a href="/farmacie">Farmacie</a><a href="/ricerca">Farmaci in sviluppo</a>
+      <a href="/analisi" data-analytics-link hidden>Scrivania analisi</a>
+    </nav>
+    <a class="course-account" id="account-link" href="/workspace#personal">Area personale</a>
+  </header>
+  <main class="path-shell path-page" id="farmacie">
+    <header class="path-page-head"><nav class="path-breadcrumb" aria-label="Percorso"><a href="/">Pagina iniziale</a><span aria-current="page">Dove trovare un farmaco</span></nav>
+      <h1>Dove trovare un farmaco</h1><p>Cerca i farmaci da banco e a prescrizione limitativa. Consulta i punti di ritiro, le farmacie e i centri prescrittori in Campania.</p>
+    </header>
+    <form class="path-catalog-form" id="farmaco-search">
+      <label for="farmaco-term">Nome, principio attivo o codice AIC</label>
+      <div class="path-catalog-input"><input type="search" id="farmaco-term" maxlength="100" placeholder="Per esempio: Kaftrio o Gaviscon" required><button class="path-button path-primary" type="submit">⌕ Cerca</button></div>
+      <label for="farmaco-package" id="package-label" hidden>Confezione</label><select id="farmaco-package" hidden></select>
+      <p id="farmaco-status" role="status" class="path-fine"></p>
+      <p id="farmacia-copertura" class="path-fine" hidden></p>
+      <p class="path-fine pharmacy-links">
+        <a id="farmacia-live" href="https://www.cercafarmaco.it/" target="_blank" rel="noopener noreferrer" hidden>Cerca nelle giacenze su CercaFarmaco ↗</a>
+        <span id="farmacia-portali"></span>
+      </p>
+    </form>
+    <section class="path-card" id="farmaco-ritiro" aria-labelledby="ritiro-title" hidden>
+      <h2 id="ritiro-title">Ritiro presso ASL e ospedali</h2>
+      <p class="path-fine" id="ritiro-status"></p>
+      <ul class="path-stack" id="ritiro-results"></ul>
+    </section>
+    <section class="path-card" id="farmaco-centri" aria-labelledby="centri-title" hidden>
+      <h2 id="centri-title">Centri prescrittori in Campania</h2>
+      <p class="path-fine" id="centri-status"></p>
+      <ul class="path-stack" id="centri-results"></ul>
+      <p class="path-fine"><a id="centri-fonte" href="https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2">Elenco ufficiale AIFA</a></p>
+    </section>
+    <details class="path-card" id="ritiro-elenco">
+      <summary>Sedi e contatti per la distribuzione diretta</summary>
+      <p class="path-fine">Consulta il servizio della tua ASL o dell’ospedale che ti segue. L’elenco indica dove chiedere del ritiro. Per la singola confezione, verifica il piano e le scorte con la sede.</p>
+      <p class="path-fine" id="ritiro-elenco-status" role="status"></p>
+      <ul class="path-stack" id="ritiro-elenco-results"></ul>
+    </details>
+    <section class="pharmacy-map" id="farmacia-map-section" aria-labelledby="map-title">
+      <h2 id="map-title">Farmacie in Campania</h2>
+      <p class="path-fine">La giacenza riguarda la confezione selezionata. Contatta la farmacia per confermare il ritiro.</p>
+      <div class="pharmacy-controls">
+        <label>Cerca un comune o una sede<input type="search" id="farmacia-filter" maxlength="100" placeholder="Comune, CAP o farmacia"></label>
+        <button type="button" class="path-button" id="farmacia-comune-origin">Usa il comune</button>
+      </div>
+      <p class="path-fine" id="location-status" aria-live="polite">Scrivi un comune e seleziona «Usa il comune» per ordinare le sedi per distanza approssimativa.</p>
+      <div class="pharmacy-layout">
+        <div class="pharmacy-results">
+          <div class="pharmacy-controls"><label>Mostra<select id="farmacia-scope"><option value="tutte">Tutte le sedi</option><option value="verificate">Sedi con indicazione di giacenza</option><option value="fonti">Siti da consultare</option></select></label><p class="path-fine" id="farmacia-count" role="status"></p></div>
+          <ul id="farmacia-results" aria-label="Farmacie trovate"></ul>
+          <div class="pharmacy-pages"><button type="button" class="path-button" id="farmacia-prev">‹ Precedenti</button><button type="button" class="path-button" id="farmacia-next">Successive ›</button></div>
+        </div>
+        <figure class="pharmacy-figure" aria-label="Mappa delle farmacie">
+          <div class="pharmacy-stage">
+            <svg id="farmacia-map" viewBox="0 0 640 410" role="group" aria-label="Carta della Campania con le farmacie selezionabili">
+              <image href="/static/pharmacy-terrain.webp" x="-4777" y="-2656" width="8473" height="3890" preserveAspectRatio="none" />
+              <g id="pharmacy-markers"></g>
+            </svg>
+            <div class="pharmacy-google" id="farmacia-google-map" aria-label="Google Maps delle farmacie campane" inert></div>
+            <div class="pharmacy-zoom"><button type="button" id="map-plus" aria-label="Ingrandisci">+</button><button type="button" id="map-minus" aria-label="Riduci">−</button><button type="button" id="map-home" aria-label="Adatta alla Campania">⤢</button></div>
+          </div>
+          <figcaption class="path-fine">Distanze in linea d’aria. <a href="https://www.dati.salute.gov.it/it/dataset/farmacie/">Registro del Ministero della Salute</a> · <span id="pharmacy-map-credit">Base Natural Earth · Coordinate del registro, in parte OpenStreetMap</span>.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="path-card" aria-labelledby="pharmacy-monitor-title">
+      <h2 id="pharmacy-monitor-title">Fonti pubbliche</h2>
+      <p>Il catalogo usa l’<a href="https://www.aifa.gov.it/liste-dei-farmaci">Anagrafica Farmaci AIFA</a>. Le giacenze in farmacia riportano l’orario di verifica. Per i centri, il Registro AIFA documenta le abilitazioni alla prescrizione per medicinale e indicazione.</p>
+      <ul id="pharmacy-monitored" class="path-stack"></ul><p class="path-fine" id="monitor-status" role="status">Controllo delle fonti…</p>
+    </section>
+  </main>
+  <footer class="course-footer"><span>Health · Progetto di Basi di Dati</span><nav aria-label="Documentazione"><a href="/percorsi">Percorsi</a><a href="/#fonti">Fonti</a></nav></footer>
+</body>
+</html>

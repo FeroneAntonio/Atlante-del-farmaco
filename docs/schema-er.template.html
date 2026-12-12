@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e21">
+  <meta name="description" content="Schema E-R del progetto Health con cardinalità minime e massime per ogni relazione.">
+  <title>Schema E-R · Health</title>
+  <link rel="icon" type="image/svg+xml" href="/static/mark.svg?v=e8b47698ba64">
+  <link rel="stylesheet" href="/static/workspace.css?v=ed1d8710779c">
+  <link rel="stylesheet" href="/static/site.css?v=45d29182d6e5">
+  <link rel="stylesheet" href="/static/schema-er.css?v=891b146e59f1">
+  <script src="/static/schema-er.js?v=8d9bb120e9eb" defer></script>
+  <script src="/static/navigation.js?v=e03bf25a8f1c" defer></script>
+  <link rel="stylesheet" href="/static/assistant-widget.css?v=39235a9f8f9b">
+  <script src="/static/assistant-widget.js?v=6e001e81f252" defer></script>
+</head>
+<body>
+  <a class="skip" href="#er-main">Vai allo schema</a>
+  <header class="site-header course-nav">
+    <a class="brand" href="/"><img src="/static/mark.svg?v=e8b47698ba64" width="31" height="31" alt="">Health</a>
+    <nav aria-label="Navigazione principale" class="macro-nav">
+      <details name="health-menu"><summary>Progetto universitario</summary><ul>
+        <li><a href="/#idea">L’idea del progetto</a></li><li><a href="/#dato">Il percorso del dato</a></li>
+        <li><a href="/schema-er">Schema E‑R</a></li><li><a href="/schema-er#relazionale">Schema relazionale e DDL</a></li>
+        <li><a href="/#fonti">Fonti della traccia</a></li>
+      </ul></details>
+      <details name="health-menu"><summary>Farmaci</summary><ul>
+        <li><a href="/percorsi">Percorso regolatorio</a></li><li><a href="/workspace#updates">Versioni degli atti</a></li>
+        <li><a href="/workspace#centers">Centri di cura</a></li><li><a href="/workspace#assistant">Assistente</a></li>
+      </ul></details>
+      <a href="/farmacie">Farmacie</a><a href="/ricerca">Farmaci in sviluppo</a>
+      <a href="/analisi" data-analytics-link hidden>Scrivania analisi</a>
+    </nav>
+    <a class="course-account" id="account-link" href="/workspace#personal">Area personale</a>
+  </header>
+  <main class="er-page" id="er-main">
+    <header class="er-intro">
+      <div>
+        <p class="eyebrow">Modello dei dati · Health</p>
+        <h1>Schema E‑R</h1>
+        <p class="lead">19 entità e 25 relazioni. Due percorsi collegano cardinalità e chiavi Oracle.</p>
+      </div>
+      <a class="course-button outline" href="#relazionale">Vai al modello relazionale ↓</a>
+    </header>
+    <div class="er-views">
+      <details class="er-view" name="percorso" id="clinico" open>
+        <summary>Paziente, piano ed erogazione</summary>
+        <ol class="er-path"><!-- PATH clinico --></ol>
+        <a class="course-button" href="/workspace?esempio=piani#assistant">Verifica i piani attivi con la query →</a>
+      </details>
+      <details class="er-view" name="percorso" id="regolatorio">
+        <summary>Determina, atto e autorizzazione</summary>
+        <ol class="er-path"><!-- PATH regolatorio --></ol>
+        <a class="course-button" href="/#autorizzazioni">Cerca le autorizzazioni →</a>
+      </details>
+      <details class="er-view" name="percorso" id="completo">
+        <summary>Diagramma ERDPlus completo</summary>
+    <figure class="er-board">
+      <div class="er-board-header">
+        <div class="er-details">
+          <h2>Diagramma completo</h2>
+          <div class="er-zoom" aria-label="Zoom diagramma" hidden>
+            <button id="er-out" class="secondary" aria-label="Riduci zoom">−</button>
+            <output aria-label="Livello dello zoom">100%</output>
+            <button id="er-in" class="secondary" aria-label="Aumenta zoom">+</button>
+            <button id="er-fit" class="secondary">Adatta</button>
+            <button id="er-normal" class="secondary" aria-label="Dimensione naturale">100%</button>
+          </div>
+          <a href="/static/schema-er.svg?v=185559fe8357" class="text-link" download>Scarica SVG ↓</a>
+        </div>
+        <div class="er-legend">
+          <span><code>(0,N)</code> zero o più</span><span><code>(1,1)</code> esattamente uno</span><span><code>(0,1)</code> zero o uno</span>
+        </div>
+      </div>
+      <div class="er-viewport" tabindex="0" aria-label="Diagramma scorrevole" aria-describedby="er-help">
+        <img src="/static/schema-er.svg?v=185559fe8357" width="2080" height="1532" alt="Schema E-R Health. Le cardinalità sono riportate anche nell’elenco che segue.">
+      </div>
+      <figcaption id="er-help">
+        <p class="er-board-help">Ogni etichetta indica quante volte un’istanza dell’entità accanto può partecipare alla relazione. Ingrandisci e scorri, oppure consulta l’elenco.</p>
+      </figcaption>
+    </figure>
+      </details>
+    </div>
+    <section class="er-index relational-index" id="relazionale" aria-labelledby="relational-heading">
+      <div class="er-index-head">
+        <div>
+          <p class="eyebrow">Implementazione Oracle</p>
+          <h2 id="relational-heading">Schema relazionale</h2>
+          <p class="lead">Le tabelle della traccia, con la chiave primaria e i collegamenti alle altre tabelle.</p>
+        </div>
+        <a class="course-button outline" href="/static/schema-oracle.sql" download>Scarica lo script Oracle ↓</a>
+      </div>
+      <details><summary>Come leggere nomi e chiavi</summary>
+        <p>La chiave primaria identifica ogni riga. Una chiave esterna collega le colonne indicate alla tabella di destinazione. Le chiavi composte raggruppano più colonne. Se il collegamento è facoltativo, può mancare.</p>
+        <p>Nel modello relazionale i farmaci sono descritti attraverso tre tabelle: Principi attivi, Medicinali e Confezioni.</p>
+      </details>
+      <label hidden>Cerca una tabella o una colonna<input type="search" id="relational-search" placeholder="Es. prescrizione, codice del piano"></label>
+      <label id="relational-filter" hidden><input type="checkbox" id="relational-has-keys"> Mostra solo le tabelle con chiavi esterne</label>
+      <p class="muted" id="relational-matches" role="status"></p>
+      <ul><!-- RELATIONAL TABLES --></ul>
+    </section>
+    <section class="er-index" aria-labelledby="relations-heading">
+      <h2 id="relations-heading">Relazioni e cardinalità</h2>
+      <p class="lead">Le note indicano dove le scelte del modello concettuale e la rappresentazione in Oracle richiedono una distinzione.</p>
+      <label hidden>Cerca un’entità o una relazione<input type="search" id="er-search" placeholder="Es. paziente, redige, erogazione"></label>
+      <p id="er-matches" class="muted" role="status"></p>
+      <ul>
+        <!-- RELATIONS -->
+      </ul>
+    </section>
+  </main>
+  <footer class="course-footer">
+  <span><strong>Health</strong> · Progetto di Basi di Dati · A.A. 2026/2027</span>
+  <nav aria-label="Documentazione">
+    <a href="/schema-er">Schema E‑R</a>
+    <a href="/#fonti">Fonti dei dati</a>
+    <a href="/openapi.json">Specifica API</a>
+  </nav>
+</footer>
+</body>
+</html>

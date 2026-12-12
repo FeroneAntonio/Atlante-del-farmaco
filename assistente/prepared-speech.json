@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "texts": [
+    "Al 30 settembre 2026: 1985 pazienti in terapia e 1985 piani attivi. Spesa nel periodo: circa uno virgola zero sei miliardi di euro.",
+    "Spesa dal 1 gennaio 2024 al 30 settembre 2026: circa uno virgola zero sei miliardi di euro. Importi precisi e ripartizione nella tabella.",
+    "Posso cercare centri autorizzati, confrontare la spesa e spiegare la conformità del dataset Campania. Per l’area clinica usa il portale riservato. Non fornisco diagnosi né indicazioni terapeutiche.",
+    "Andamento mensile di erogazioni, spesa e piani terapeutici. 32 righe mostrate."
+  ],
+  "audio_sha256": {
+    "88d36d0a32de8d7c7d9d38b9b3c2e8831333829655bee85bcbf0607dedb24902": "774d3e42eeb162ca41daf3f0fa3465cd2aefec026653a9d2e8ec9128b34ab42f",
+    "8ef68d014c488a29e159989c705cacfd0177667e2b26cc6ebab80deb50913af0": "1266ab52c392aabc26e5626c454699fb0db8d53e77437a5c5ed0d0051c76f269",
+    "e631c6081313e151a61b22412b0594771ebfd85a0efd1c1a33dfb9fee93a748e": "ed245484a1acbadacc99d0fe0db968873b4522f2151176fbd51b55836952a975",
+    "02cbc2af858eb0ab308715c78d526163bab4e9a9abf9d683b72aa740911af9f1": "c75fb4ec9aed91ac3e999345bdaaf5c6306eec0adf3278d393535ae7452f3612"
+  },
+  "prompts": [
+    {
+      "question": "Mostra il riepilogo dei piani",
+      "text": "Al 30 settembre 2026: 1985 pazienti in terapia e 1985 piani attivi. Spesa nel periodo: circa uno virgola zero sei miliardi di euro."
+    },
+    {
+      "question": "Quanto si spende?",
+      "text": "Spesa dal 1 gennaio 2024 al 30 settembre 2026: circa uno virgola zero sei miliardi di euro. Importi precisi e ripartizione nella tabella."
+    },
+    {
+      "question": "Ciao",
+      "text": "Posso cercare centri autorizzati, confrontare la spesa e spiegare la conformità del dataset Campania. Per l’area clinica usa il portale riservato. Non fornisco diagnosi né indicazioni terapeutiche."
+    },
+    {
+      "question": "Mostra l’andamento mensile",
+      "text": "Andamento mensile di erogazioni, spesa e piani terapeutici. 32 righe mostrate."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# URL pubblici di Health. THE_REQUEST distingue i link storici dalle riscritture interne.
+RewriteEngine On
+RewriteCond %{THE_REQUEST} "\s/+index\.html[?\s]"
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+(?:analisi|farmacie|percorsi|ricerca|schema-er|workspace)\.html[?\s]"
+RewriteRule ^(analisi|farmacie|percorsi|ricerca|schema-er|workspace)\.html$ /$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(analisi|farmacie|percorsi|ricerca|schema-er|workspace)$ $1.html [END]
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <Files "farmacie.html">
+        Header unset Referrer-Policy
+        Header always set Referrer-Policy "strict-origin-when-cross-origin"
+        Header unset Content-Security-Policy
+        Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com; connect-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com; font-src 'self' https://fonts.gstatic.com; worker-src blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    </Files>
+</IfModule>

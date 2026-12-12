@@ -1,0 +1,13 @@
+[Unit]
+Description=Health private source PDF validation socket
+
+[Socket]
+ListenStream=/run/health-source-api.sock
+SocketUser=web117
+SocketGroup=client1
+SocketMode=0600
+Backlog=4
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

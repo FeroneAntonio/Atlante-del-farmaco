@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it" class="filo-page">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farmaci in sviluppo · Health</title>
+  <link rel="icon" href="/static/mark.svg?v=e8b47698ba64" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/site.css?v=45d29182d6e5"><link rel="stylesheet" href="/static/percorsi.css?v=5c39da632755"><link rel="stylesheet" href="/static/ricerca.css?v=13b29d7ab5cc">
+  <script src="/static/ricerca.js?v=c86ff084d842" defer></script>
+  <script src="/static/navigation.js?v=e03bf25a8f1c" defer></script>
+  <link rel="stylesheet" href="/static/assistant-widget.css?v=39235a9f8f9b">
+  <script src="/static/assistant-widget.js?v=6e001e81f252" defer></script>
+</head>
+<body>
+  <a class="macro-skip" href="#sviluppo">Vai al contenuto</a>
+  <header class="site-header course-nav">
+    <a class="brand" href="/"><img src="/static/mark.svg?v=e8b47698ba64" width="31" height="31" alt="">Health</a>
+    <nav aria-label="Navigazione principale" class="macro-nav">
+      <details name="health-menu"><summary>Progetto universitario</summary><ul>
+        <li><a href="/#idea">L’idea del progetto</a></li><li><a href="/#dato">Il percorso del dato</a></li>
+        <li><a href="/schema-er">Schema E‑R</a></li><li><a href="/schema-er#relazionale">Schema relazionale e DDL</a></li>
+        <li><a href="/#fonti">Fonti della traccia</a></li>
+      </ul></details>
+      <details name="health-menu"><summary>Farmaci</summary><ul>
+        <li><a href="/percorsi">Percorso regolatorio</a></li><li><a href="/workspace#updates">Versioni degli atti</a></li>
+        <li><a href="/workspace#centers">Centri di cura</a></li><li><a href="/workspace#assistant">Assistente</a></li>
+      </ul></details>
+      <a href="/farmacie">Farmacie</a><a href="/ricerca">Farmaci in sviluppo</a>
+      <a href="/analisi" data-analytics-link hidden>Scrivania analisi</a>
+    </nav>
+    <a class="course-account" id="account-link" href="/workspace#personal">Area personale</a>
+  </header>
+  <main class="path-shell path-page" id="sviluppo">
+    <header class="path-page-head"><nav class="path-breadcrumb" aria-label="Percorso"><a href="/">Pagina iniziale</a><span aria-current="page">Farmaci in sviluppo</span></nav>
+      <h1>Farmaci in sviluppo</h1><p>Cerca per patologia o molecola e consulta fasi, date di completamento e sedi negli studi selezionati da ClinicalTrials.gov.</p>
+    </header>
+    <form class="path-catalog-form" id="research-form" role="search">
+      <label for="research-query">Cerca per patologia o principio attivo</label>
+      <div class="path-catalog-input"><input type="search" id="research-query" placeholder="Per esempio: Huntington, diabete tipo 1, SLA" maxlength="120" autocomplete="off"><button type="submit" class="path-button path-primary">⌕ Cerca</button></div>
+      <p class="path-fine" id="research-status" role="status">Caricamento della selezione di studi…</p>
+    </form>
+    <article id="research-detail" class="path-page" hidden>
+      <header class="path-page-head"><nav class="path-breadcrumb" aria-label="Scheda"><a href="#research-form">Farmaci in sviluppo</a><span id="research-crumb"></span></nav><h2 id="research-name"></h2><p id="research-area" class="path-fine"></p></header>
+      <section class="path-status-head"><div><p class="path-status-label">Stato degli studi</p><h2 id="research-heading"></h2><p class="path-fine" id="research-source"></p></div></section>
+      <section class="path-stack" aria-labelledby="research-progress-title">
+        <h2 id="research-progress-title">Sviluppo clinico</h2>
+        <p class="path-fine">Le fasi descrivono gli studi registrati, che possono riguardare indicazioni diverse o usare la molecola come confronto.</p>
+        <nav id="research-selection" class="path-related" aria-label="Molecole trovate"></nav>
+        <article class="path-card path-ingredient" aria-label="Tappe e studi"><header id="research-card-head"></header>
+          <ol class="path-stages" id="research-stages" aria-label="Fasi cliniche"></ol><div class="path-evidence" id="research-evidence" hidden></div></article>
+      </section>
+      <section class="path-card" aria-labelledby="research-dates-title"><h2 id="research-dates-title">Cronologia della ricerca</h2><ol class="path-dates" id="research-dates"></ol><p class="path-fine">Il completamento primario riguarda la raccolta dei dati per l’obiettivo dello studio. Il registro può aggiornare le stime.</p></section>
+      <figure class="path-card path-chart"><figcaption><h2>Studi in reclutamento per Paese</h2></figcaption><ul class="path-bars" id="research-bars"></ul><p class="path-fine">Conteggi nell’estratto mostrato, con eventuali sedi in più Paesi per lo stesso studio.</p></figure>
+      <section class="path-card" aria-labelledby="research-studies-title"><h2 id="research-studies-title">Fonti degli studi</h2><ul class="path-stack" id="research-studies"></ul><a href="https://clinicaltrials.gov/data-api/api">Consulta il registro e le definizioni ↗</a></section>
+    </article>
+  </main>
+  <footer class="course-footer"><span>Health · Progetto di Basi di Dati</span><nav aria-label="Documentazione"><a href="/percorsi">Percorso regolatorio</a><a href="/farmacie">Farmacie</a></nav></footer>
+</body>
+</html>

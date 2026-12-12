@@ -1,0 +1,165 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("BricolageGrotesque-Variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --site-paper: #f5f4ec;
+  --site-ink: #122e22;
+  --site-muted: #405d4d;
+  --site-line: #d3ded0;
+  --site-accent: #1d6448;
+  --site-tint: #e4efdf;
+  --site-forest: #102e21;
+  --site-lime: #d5f575;
+  --site-space: clamp(16px, 4vw, 56px);
+  --site-serif: Georgia, "Times New Roman", serif;
+}
+html { color-scheme: light; scroll-padding-top: 85px; }
+body { background: var(--site-paper); color: var(--site-ink); }
+[hidden] { display: none !important; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid #2f7568;
+  outline-offset: 4px;
+}
+.macro-skip { position: absolute; left: 12px; top: -100px; z-index: 20; }
+.macro-skip:focus { top: 8px; padding: 8px; background: white; color: var(--site-forest); }
+.site-header.course-nav {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  max-width: none;
+  min-height: 76px;
+  margin: 0;
+  padding: 12px max(16px, calc((100% - 1368px) / 2));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 26px;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(110deg, #005a3c, #008550);
+  box-shadow: 0 2px 12px rgb(3 43 29 / .22);
+  font: 650 15px/1.2 "Bricolage Grotesque", system-ui, sans-serif;
+}
+.course-nav, .course-nav * { box-sizing: border-box; }
+.course-nav .brand {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  font: 750 30px/1 "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: -.025em;
+  color: #fff;
+  text-decoration: none;
+}
+.course-nav .brand img { display: block; width: 31px; height: 31px; }
+.course-nav .macro-nav {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  font: inherit;
+}
+.course-nav .macro-nav a, .course-nav .macro-nav summary, .course-nav .course-account {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: #fff;
+  background: transparent;
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.course-nav .macro-nav details { position: relative; margin: 0; }
+.course-nav .macro-nav summary { cursor: pointer; list-style: none; }
+.course-nav .macro-nav summary::-webkit-details-marker { display: none; }
+.course-nav .macro-nav summary::after { content: '⌄'; font-size: 15px; }
+.course-nav .macro-nav :is(a, summary):hover, .course-nav .macro-nav details[open] summary { background: rgb(255 255 255 / .12); }
+.course-nav .macro-nav > a[aria-current]::after, .course-nav .macro-nav details:has(a[aria-current]) summary::before {
+  content: '';
+  position: absolute;
+  inset: auto 12px 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--site-lime);
+}
+.course-nav .macro-nav ul {
+  position: absolute;
+  z-index: 2;
+  inset: calc(100% + 6px) auto auto 0;
+  width: max-content;
+  max-width: min(94vw, 320px);
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border: 1px solid #c9d8cd;
+  border-radius: 9px;
+  background: #fcfdfb;
+  box-shadow: 0 12px 30px rgb(3 43 29 / .18);
+}
+.course-nav .macro-nav li { margin: 0; padding: 0; }
+.course-nav .macro-nav li a { justify-content: flex-start; color: #173a2c; padding: 8px 10px; white-space: normal; }
+.course-nav .macro-nav li a:is(:hover, [aria-current]) { background: #e1ede4; color: #173a2c; }
+.course-nav .course-account { justify-content: center; padding-inline: 15px; border: 1px solid rgb(255 255 255 / .45); border-radius: 999px; background: rgb(255 255 255 / .10); }
+.course-nav .course-account:is(:hover, [aria-current]) { border-color: var(--site-lime); background: var(--site-lime); color: var(--site-forest); }
+.course-nav :focus-visible { outline-color: #e2fb9f; }
+.course-nav li a:focus-visible { outline-color: #1a5fb4; outline-offset: -2px; }
+.course-footer {
+  display: flex;
+  gap: 14px 28px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--site-line);
+  padding: 22px max(var(--site-space), calc((100vw - 1360px) / 2));
+  color: var(--site-muted);
+  background: #e7edde;
+  font-size: .88rem;
+}
+.course-footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; }
+.course-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--site-accent); padding: 0; }
+.course-footer a:hover { color: var(--site-ink); background: transparent; text-decoration: underline; }
+.course-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.course-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 1px solid var(--site-accent);
+  border-radius: 999px;
+  background: var(--site-accent);
+  color: white;
+  font: 650 .9rem system-ui, sans-serif;
+  text-decoration: none;
+}
+.course-button:hover { background: var(--site-ink); color: white; text-decoration: none; }
+.course-button.outline { background: transparent; color: var(--site-accent); }
+.course-button.outline:hover { background: var(--site-tint); }
+@media (max-width: 930px) {
+  html { scroll-padding-top: 142px; }
+  .site-header.course-nav { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-block: 8px; }
+  .course-nav .macro-nav { grid-column: 1 / -1; grid-row: 2; justify-content: start; }
+  .course-nav .course-account { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 540px) {
+  html { scroll-padding-top: 175px; }
+  .site-header.course-nav { font-size: 14px; }
+  .course-nav .macro-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 4px; }
+  .course-nav .macro-nav > a, .course-nav .macro-nav summary { padding-inline: 7px; }
+  .course-nav .macro-nav details:nth-child(2) ul { left: auto; right: 0; }
+  .course-nav .macro-nav > a[aria-current]::after, .course-nav .macro-nav details:has(a[aria-current]) summary::before { inset-inline: 7px; }
+}

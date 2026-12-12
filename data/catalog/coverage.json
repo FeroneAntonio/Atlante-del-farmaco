@@ -1,0 +1,22 @@
+{
+  "sha256": "f83ea6365bdd681a811a6bb7694b546e1bf941d54e49f847ad563753b4fe7b3d",
+  "title": "Strutture di ricovero pubbliche e private (accreditate e non) attive al 01-10-2026",
+  "url": "https://www.salute.gov.it/new/sites/default/files/2026-10/Strutture_di_ricovero_attive%20al%2001-10-2026.xlsx",
+  "reference_date": "2026-10-01",
+  "region_rows": 130,
+  "distinct_structures": 108,
+  "license_note": "Dataset pubblicato come Open data dal Ministero della Salute; indicare fonte e versione. Verificare condizioni specifiche prima del riuso commerciale.",
+  "national_rows": 1374,
+  "type_counts": {
+    "Ospedale a gestione diretta": 42,
+    "Casa di cura privata non accreditata": 3,
+    "Casa di cura privata accreditata": 59,
+    "Azienda Ospedaliera": 13,
+    "Ospedale classificato o assimilato ai sensi dell'art. 1, ultimo comma, della Legge 132/1968": 4,
+    "IRCCS privato": 1,
+    "Azienda Ospedaliera universitaria integrata con il Servizio Sanitario Nazionale": 2,
+    "IRCCS pubblico": 2,
+    "Azienda Ospedaliera integrata con l'Università": 4
+  },
+  "unresolved_nature": 0
+}

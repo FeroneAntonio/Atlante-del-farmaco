@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e21">
+  <meta name="description" content="Health. Analisi del percorso regolatorio e clinico dei farmaci della Regione Campania.">
+  <title>Analisi · Health</title>
+  <link rel="icon" href="/static/mark.svg?v=e8b47698ba64" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css?v=47251a564b58">
+  <link rel="stylesheet" href="/static/site.css?v=45d29182d6e5">
+  <script src="/static/app.js?v=69432ec90973" defer></script>
+  <script src="/static/navigation.js?v=e03bf25a8f1c" defer></script>
+  <link rel="stylesheet" href="/static/assistant-widget.css?v=39235a9f8f9b">
+  <script src="/static/assistant-widget.js?v=6e001e81f252" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenuto">Vai alle analisi</a>
+<header class="site-header course-nav">
+    <a class="brand" href="/"><img src="/static/mark.svg?v=e8b47698ba64" width="31" height="31" alt="">Health</a>
+    <nav aria-label="Navigazione principale" class="macro-nav">
+      <details name="health-menu"><summary>Progetto universitario</summary><ul>
+        <li><a href="/#idea">L’idea del progetto</a></li><li><a href="/#dato">Il percorso del dato</a></li>
+        <li><a href="/schema-er">Schema E‑R</a></li><li><a href="/schema-er#relazionale">Schema relazionale e DDL</a></li>
+        <li><a href="/#fonti">Fonti della traccia</a></li>
+      </ul></details>
+      <details name="health-menu"><summary>Farmaci</summary><ul>
+        <li><a href="/percorsi">Percorso regolatorio</a></li><li><a href="/workspace#updates">Versioni degli atti</a></li>
+        <li><a href="/workspace#centers">Centri di cura</a></li><li><a href="/workspace#assistant">Assistente</a></li>
+      </ul></details>
+      <a href="/farmacie">Farmacie</a><a href="/ricerca">Farmaci in sviluppo</a>
+      <a href="/analisi" data-analytics-link hidden>Scrivania analisi</a>
+    </nav>
+    <a class="course-account" id="account-link" href="/workspace#personal">Area personale</a>
+  </header>
+<section id="analytics-access" class="section" aria-labelledby="analytics-access-title" aria-live="polite">
+  <h1 id="analytics-access-title">Scrivania analisi</h1>
+  <p id="analytics-access-message">Verifica dei permessi in corso…</p>
+  <a class="course-button" href="/workspace#personal">Area personale e protezione</a>
+</section>
+<main id="contenuto" tabindex="-1" hidden>
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">Regione Campania · Dati della traccia</p>
+      <h1>Analisi delle terapie</h1>
+      <p class="intro" id="analytics-structure">Piani terapeutici, erogazioni e spesa in Campania.</p>
+    </div>
+    <div class="reference"><span>Data di osservazione</span><strong id="observed-date">30 settembre 2026</strong><span class="badge" id="connection">Verifica connessione</span></div>
+  </header>
+
+  <div class="error-box" id="error" role="alert" hidden></div>
+  <section class="metrics" aria-label="Indicatori principali">
+    <article><p>Pazienti in terapia</p><strong id="kpi-pazienti">—</strong><small>Persone distinte alla data finale</small></article>
+    <article><p>Piani attivi</p><strong id="kpi-piani">—</strong><small>Emessi e non ancora scaduti</small></article>
+    <article class="metric-accent"><p>Spesa nel periodo</p><strong id="kpi-spesa">—</strong><small>Totale delle erogazioni selezionate</small></article>
+    <article><p>Erogazioni</p><strong id="kpi-erogazioni">—</strong><small>Record distinti, dopo deduplicazione</small></article>
+  </section>
+  <details class="analysis-filters">
+    <summary>Filtri delle analisi <span id="active-filters">Tutte le aree, strutture e ASL</span></summary>
+  <form id="filters" class="filters" aria-label="Filtri delle analisi">
+    <label>Dal<input type="date" name="dal" value="2024-01-01" required></label>
+    <label>Al<input type="date" name="al" value="2026-09-30" required></label>
+    <label>Area terapeutica<select name="area" id="area"><option value="">Tutte le aree</option></select></label>
+    <label>Struttura<select name="struttura" id="struttura"><option value="">Tutte le strutture</option></select></label>
+    <label>ASL di residenza<select name="asl" id="asl"><option value="">Tutte le ASL</option></select></label>
+    <button type="submit">Applica filtri <span aria-hidden="true">↗</span></button>
+  </form>
+  </details>
+  <p id="status" class="status" role="status" aria-live="polite">Connessione al database in corso…</p>
+  <p id="warehouse-refresh" class="description" hidden></p>
+  <section class="overview-grid" aria-label="Andamento e percorso didattico">
+    <article class="panel" id="tempo">
+      <div class="panel-heading"><h2>Spesa mensile</h2><span class="legend"><i></i> Importi in euro</span></div>
+      <div id="timeline-chart" class="line-chart"></div>
+      <details class="timeline-detail">
+        <summary>Tabella mensile delle erogazioni e dei piani</summary>
+        <div id="timeline-table"></div>
+      </details>
+    </article>
+    <aside class="panel overview-model">
+      <h2>Come si calcola</h2>
+      <p>Somma dei costi delle erogazioni, raggruppati per mese.</p>
+      <a href="/schema-er#clinico">Dal piano all’erogazione →</a>
+      <a href="/workspace?esempio=piani#assistant">Interroga i piani attivi →</a>
+    </aside>
+  </section>
+  <nav class="section-nav" aria-label="Sezioni delle analisi">
+    <a href="#spesa">Spesa</a><a href="#tempo">Andamento</a><a href="#conformita">Conformità</a><a href="#regolatorio">Iter regolatorio</a><a href="#autorizzazioni">Autorizzazioni</a><a href="#qualita">Qualità dei dati</a>
+  </nav>
+  <section id="spesa" class="section">
+    <div class="section-heading"><div><h2>Terapie e spesa</h2></div><label class="compact-label">Confronta per<select id="group"><option value="asl">ASL di residenza</option><option value="struttura">Struttura prescrivente</option></select></label></div>
+    <div class="two-columns">
+      <article class="panel"><div class="panel-heading"><h3 id="patients-heading">Spesa per ASL di residenza</h3><span class="badge">Importi in euro</span></div><p class="description">Le barre mostrano la spesa totale. La tabella riporta anche pazienti attivi e spesa media per assistito con erogazioni.</p><div id="patients-chart" class="chart"></div><div id="patients-table"></div></article>
+      <article class="panel"><div class="panel-heading"><h3>Spesa per principio attivo</h3><span id="concentration" class="badge">Primi 5 principi attivi</span></div><p class="description">Importi per principio attivo e area. Le erogazioni orfane restano non attribuibili all’area.</p><div id="spending-chart" class="chart"></div><div id="spending-table"></div></article>
+    </div>
+  </section>
+
+  <section id="conformita" class="section"><div class="section-heading"><div><h2>Conformità dei percorsi</h2></div><label class="compact-label">Confronta per<select id="compliance-group"><option value="struttura">Struttura prescrivente</option><option value="asl">ASL di residenza</option></select></label></div><article class="panel"><p class="description">I piani sono valutati all’emissione. Le erogazioni anche alla data di dispensazione. Le cause possono sovrapporsi, ma ogni evento conta una volta nel totale non conforme.</p><div id="compliance-chart" class="chart"></div><p id="orphan-note" class="notice"></p><div id="compliance-table"></div></article></section>
+  <section id="regolatorio" class="section"><div class="section-heading"><div><h2>Iter regolatorio</h2></div></div><div class="two-columns">
+    <article class="panel"><h3>Tempi di recepimento</h3><p class="description">Media in giorni per area. Si applicano periodo e area terapeutica. Le coppie determina–atto non si moltiplicano per confezione.</p><div id="receipts-chart" class="chart"></div><div id="receipts-table"></div></article>
+    <article class="panel"><div class="panel-heading"><h3>Regione e registri AIFA</h3><span class="badge">Alla data finale</span></div><p class="description">Confronto per struttura e registro. Si applicano struttura e data finale. Una data AIFA mancante resta esplicitamente ignota.</p><div id="registries-summary" class="summary-badges"></div><div id="registries-table"></div></article>
+  </div></section>
+  <section id="autorizzazioni" class="section"><div class="section-heading"><div><h2>Centri autorizzati</h2></div></div><article class="panel"><form id="authorization-search" class="search-form"><label>Principio attivo<input id="principle" placeholder="Es. ivosidenib" maxlength="500" autocomplete="off"></label><label>Codice indicazione<input id="indication" placeholder="Es. IND0198" maxlength="100" autocomplete="off"></label><button type="submit">Verifica autorizzazioni</button></form><p class="description">Autorizzazioni documentate alla data finale, per struttura e indicazione. Il PDF originale è consultabile dalla colonna Atto.</p><div id="authorization-table"></div><button id="more-authorizations" class="button-secondary" type="button" hidden>Carica altre autorizzazioni</button></article></section>
+  <section id="erogazioni-struttura" class="section"><h2>Farmaci erogati e tempi osservati</h2>
+    <article class="panel"><p class="description">Ultime erogazioni per principio attivo e tempo medio dalla prescrizione alla dispensazione. Il calcolo usa lo storico della traccia.</p><div id="dispensing-table"></div></article>
+  </section>
+  <section id="qualita" class="section"><div class="section-heading"><div><h2>Fonti e qualità dei dati</h2></div><span class="badge">Tutti i dati della traccia</span></div><div class="two-columns"><article class="panel"><h3>Fonti caricate</h3><p class="description">Conteggi di record CSV logici, compresi i campi di testo su più righe.</p><div id="sources-table"></div></article><article class="panel"><h3>Registro delle anomalie</h3><p class="description">Lo storico conserva le anomalie. Le nuove scritture sono verificate dai trigger Oracle.</p><div id="issues-table"></div></article></div></section>
+  </main>
+<footer class="course-footer">
+  <span><strong>Health</strong> · Progetto di Basi di Dati · A.A. 2026/2027</span>
+  <nav aria-label="Documentazione">
+    <a href="/schema-er">Schema E‑R</a>
+    <a href="/#fonti">Fonti dei dati</a>
+    <a href="/openapi.json">Specifica API</a>
+  </nav>
+</footer>
+</body>
+</html>

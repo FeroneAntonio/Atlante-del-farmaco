@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e21">
+  <title>Health · Progetto universitario</title>
+  <link rel="icon" href="/static/mark.svg?v=e8b47698ba64" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/site.css?v=45d29182d6e5">
+  <link rel="stylesheet" href="/static/home.css?v=a6bd029c4b94">
+  <script src="/static/navigation.js?v=e03bf25a8f1c" defer></script>
+  <script src="/static/home.js?v=7d8cdf305d5d" defer></script>
+  <link rel="stylesheet" href="/static/assistant-widget.css?v=39235a9f8f9b">
+  <script src="/static/assistant-widget.js?v=6e001e81f252" defer></script>
+</head>
+<body class="home">
+  <a class="macro-skip" href="#contenuto">Vai al contenuto</a>
+  <header class="site-header course-nav">
+    <a class="brand" href="/"><img src="/static/mark.svg?v=e8b47698ba64" width="31" height="31" alt="">Health</a>
+    <nav aria-label="Navigazione principale" class="macro-nav">
+      <details name="health-menu"><summary>Progetto universitario</summary><ul>
+        <li><a href="/#idea">L’idea del progetto</a></li><li><a href="/#dato">Il percorso del dato</a></li>
+        <li><a href="/schema-er">Schema E‑R</a></li><li><a href="/schema-er#relazionale">Schema relazionale e DDL</a></li>
+        <li><a href="/#fonti">Fonti della traccia</a></li>
+      </ul></details>
+      <details name="health-menu"><summary>Farmaci</summary><ul>
+        <li><a href="/percorsi">Percorso regolatorio</a></li><li><a href="/workspace#updates">Versioni degli atti</a></li>
+        <li><a href="/workspace#centers">Centri di cura</a></li><li><a href="/workspace#assistant">Assistente</a></li>
+      </ul></details>
+      <a href="/farmacie">Farmacie</a><a href="/ricerca">Farmaci in sviluppo</a>
+      <a href="/analisi" data-analytics-link hidden>Scrivania analisi</a>
+    </nav>
+    <a class="course-account" id="account-link" href="/workspace#personal">Area personale</a>
+  </header>
+
+  <main id="contenuto">
+    <header class="hero" id="idea">
+      <div class="hero-text">
+        <p class="project-eyebrow reveal">Basi di Dati · A.A. 2026/2027</p>
+        <h1 class="hero-title"><span class="word">Dal</span> <span class="word">dato</span><br><span class="word">alla</span> <em class="word">risposta.</em></h1>
+        <p class="reveal" data-d="500ms">Un progetto universitario per seguire il percorso del farmaco in Campania e capire come una domanda arriva, attraverso il database, a un risultato verificabile.</p>
+        <a class="course-button hero-cta reveal" data-d="650ms" href="#dato">Segui il sentiero del dato <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-graph" data-graph>
+        <svg viewBox="0 0 440 400" role="group" aria-label="Le tabelle dell’esempio IND0019 e le loro chiavi esterne"></svg>
+        <figcaption class="graph-info" aria-live="polite"></figcaption>
+      </figure>
+    </header>
+
+    <section id="dato" class="trail-section" aria-labelledby="trail-title">
+      <div class="section-head reveal">
+        <p class="kicker">Il percorso del dato</p>
+        <h2 id="trail-title">Il sentiero, una tappa alla volta</h2>
+        <p>Dalle fonti della traccia a un numero che puoi verificare: ogni tappa è un passo reale del progetto, con il suo schema e il suo codice.</p>
+      </div>
+
+      <div class="trail" data-trail>
+        <svg class="trail-line" aria-hidden="true"><path class="trail-track"/><path class="trail-progress"/><circle class="trail-walker" r="8"/></svg>
+        <ol class="stops">
+          <li class="stop" data-stop>
+            <span class="marker" aria-hidden="true">1</span>
+            <article class="stop-card">
+              <p class="stop-kicker">Tappa 1 · Fonti</p>
+              <h3>Fonti e tabelle Oracle</h3>
+              <p>I 17 CSV della traccia e gli atti ufficiali vengono importati e normalizzati in 28 tabelle Oracle.</p>
+              <div class="viz viz-sources" aria-hidden="true">
+                <div class="files"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <span class="viz-arrow">→</span>
+                <div class="db"><strong data-count="28">28</strong><small>tabelle</small></div>
+              </div>
+              <a class="stop-link" href="/#fonti">Le fonti della traccia →</a>
+            </article>
+          </li>
+
+          <li class="stop" data-stop>
+            <span class="marker" aria-hidden="true">2</span>
+            <article class="stop-card">
+              <p class="stop-kicker">Tappa 2 · Modello concettuale</p>
+              <h3>Schema E‑R</h3>
+              <p>Entità e associazioni descrivono il dominio: un atto regionale dispone autorizzazioni, ognuna per una struttura e un’indicazione.</p>
+              <svg class="viz viz-er" viewBox="0 0 520 172" aria-hidden="true">
+                <g class="er-lines">
+                  <path d="M120 50 H 132"/><path d="M188 50 H 200"/>
+                  <path d="M320 50 H 332"/><path d="M388 50 H 400"/>
+                  <path d="M260 70 V 82"/><path d="M260 118 V 130"/>
+                </g>
+                <g class="er-ent" data-i="1"><rect x="10" y="30" width="110" height="40" rx="4"/><text x="65" y="55">Atto regionale</text></g>
+                <g class="er-rel" data-i="2"><path d="M160 32 L188 50 L160 68 L132 50 Z"/><text x="160" y="22">dispone</text></g>
+                <g class="er-ent key" data-i="0"><rect x="200" y="30" width="120" height="40" rx="4"/><text x="260" y="47">Autorizzazione</text><text x="260" y="62">regionale</text></g>
+                <g class="er-rel" data-i="2"><path d="M360 32 L388 50 L360 68 L332 50 Z"/><text x="360" y="22">per struttura</text></g>
+                <g class="er-ent" data-i="3"><rect x="400" y="30" width="110" height="40" rx="4"/><text x="455" y="55">Struttura</text></g>
+                <g class="er-rel" data-i="2"><path d="M260 82 L288 100 L260 118 L232 100 Z"/><text x="296" y="104" class="start">per indicazione</text></g>
+                <g class="er-ent" data-i="3"><rect x="205" y="130" width="110" height="40" rx="4"/><text x="260" y="155">Indicazione</text></g>
+                <g class="card" data-i="4">
+                  <text x="124" y="82" class="start">(0,N)</text><text x="196" y="82" class="end">(1,1)</text>
+                  <text x="324" y="82" class="start">(1,1)</text><text x="396" y="82" class="end">(0,N)</text>
+                  <text x="252" y="80" class="end">(1,1)</text><text x="252" y="128" class="end">(0,N)</text>
+                </g>
+              </svg>
+              <a class="stop-link" href="/schema-er">Il diagramma completo →</a>
+            </article>
+          </li>
+
+          <li class="stop" data-stop>
+            <span class="marker" aria-hidden="true">3</span>
+            <article class="stop-card">
+              <p class="stop-kicker">Tappa 3 · Modello logico</p>
+              <h3>Schema relazionale</h3>
+              <p>Ogni associazione diventa una chiave esterna. Nel DDL ci sono 34 vincoli <code>REFERENCES</code> che tengono insieme i record.</p>
+              <div class="viz viz-rel" aria-hidden="true">
+                <table class="mini">
+                  <caption>autorizzazione</caption>
+                  <tr class="pk"><td>id</td><td>PK</td></tr>
+                  <tr class="fk" data-i="1"><td>atto_id</td><td>FK → atto</td></tr>
+                  <tr class="fk" data-i="2"><td>struttura_codice</td><td>FK → struttura</td></tr>
+                  <tr class="fk" data-i="3"><td>indicazione_codice</td><td>FK → indicazione</td></tr>
+                  <tr><td>data_inizio</td><td></td></tr>
+                  <tr><td>data_fine</td><td></td></tr>
+                </table>
+                <div class="mini-side">
+                  <table class="mini small" data-i="2"><caption>struttura</caption><tr class="pk"><td>codice</td><td>PK</td></tr><tr><td>denominazione</td><td></td></tr><tr><td>comune</td><td></td></tr></table>
+                  <table class="mini small" data-i="3"><caption>indicazione</caption><tr class="pk"><td>codice</td><td>PK</td></tr><tr><td>area</td><td></td></tr><tr><td>registro_codice</td><td>FK</td></tr></table>
+                </div>
+              </div>
+              <a class="stop-link" href="/schema-er#relazionale">Tabelle e chiavi →</a>
+            </article>
+          </li>
+
+          <li class="stop" data-stop>
+            <span class="marker" aria-hidden="true">4</span>
+            <article class="stop-card">
+              <p class="stop-kicker">Tappa 4 · Oracle</p>
+              <h3>DDL e vincoli</h3>
+              <p>Lo schema si traduce in SQL: chiavi, controlli sulle date, vincoli di unicità e un trigger contro i periodi sovrapposti garantiscono che un’autorizzazione sia coerente.</p>
+              <pre class="viz viz-ddl" aria-label="Estratto del DDL della tabella autorizzazione"><code data-type>CREATE TABLE autorizzazione (
+  id NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  atto_id NUMBER NOT NULL REFERENCES atto,
+  struttura_codice VARCHAR2(100) NOT NULL REFERENCES struttura,
+  indicazione_codice VARCHAR2(100) NOT NULL REFERENCES indicazione,
+  data_inizio DATE NOT NULL,
+  data_fine DATE,
+  CHECK (data_fine IS NULL OR data_fine &gt;= data_inizio),
+  UNIQUE (atto_id, struttura_codice, indicazione_codice, data_inizio)
+)</code></pre>
+              <a class="stop-link" href="/schema-er#relazionale">Leggi il DDL Oracle →</a>
+            </article>
+          </li>
+
+          <li class="stop" data-stop>
+            <span class="marker" aria-hidden="true">5</span>
+            <article class="stop-card">
+              <p class="stop-kicker">Tappa 5 · Linguaggio naturale</p>
+              <h3>Domanda in italiano</h3>
+              <p>Qwen interpreta la domanda e ne ricava l’intento e i parametri. Non scrive SQL: sceglie una query già scritta e verificata.</p>
+              <div class="viz viz-ask" aria-hidden="true">
+                <p class="bubble">Quanti centri sono autorizzati per IND0019 al 30 settembre 2026?</p>
+                <ul class="chips">
+                  <li data-i="1">intento: <b>centri autorizzati</b></li>
+                  <li data-i="2">:indicazione = <b>IND0019</b></li>
+                  <li data-i="3">:al = <b>2026-09-30</b></li>
+                </ul>
+              </div>
+              <a class="stop-link" href="/workspace?esempio=centri#assistant">Prova l’assistente →</a>
+            </article>
+          </li>
+
+          <li class="stop stop-final" data-stop id="prova-oracle">
+            <span class="marker" aria-hidden="true">6</span>
+            <article class="stop-card" aria-labelledby="proof-title">
+              <p class="stop-kicker">Tappa 6 · Risultato</p>
+              <h3 id="proof-title">Dalla query alla risposta</h3>
+              <p>Quanti centri risultano autorizzati per l’indicazione IND0019 di Cabozantinib al 30 settembre 2026? Il backend lega i parametri ed esegue su Oracle.</p>
+              <div class="data-proof">
+                <button id="project-query" class="course-button" type="button">Esegui su Oracle</button>
+                <p class="answer"><span class="answer-number" id="project-count" aria-hidden="true">—</span><span id="project-answer" role="status">Esempio sui dati della traccia.</span></p>
+                <details id="project-sql" hidden><summary>Leggi il SQL eseguito e i parametri</summary><pre><code id="project-source"></code></pre></details>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="project-section drug-section" aria-labelledby="farmaco-title">
+      <div class="section-head reveal">
+        <p class="kicker">Dall’Europa alla Campania</p>
+        <h2 id="farmaco-title">Il percorso del farmaco</h2>
+        <p>Ogni farmaco fa lo stesso viaggio: dall’Europa all’Italia, fino all’atto della Regione che autorizza i centri. Tocca una tappa, trascina l’ampolla o lascia che faccia il viaggio da sola.</p>
+      </div>
+      <div class="journey" data-journey>
+        <div class="journey-track">
+          <div class="journey-rail" aria-hidden="true"><span class="journey-fill"></span></div>
+          <ol class="journey-stops" aria-label="Tappe del percorso">
+            <li><button type="button" class="jstop" data-step="0" aria-controls="journey-panel"><span class="jdot" aria-hidden="true"></span><span class="jname">Medicinale</span><span class="jwhen">Azienda</span></button></li>
+            <li><button type="button" class="jstop" data-step="1" aria-controls="journey-panel"><span class="jdot" aria-hidden="true"></span><span class="jname">Parere EMA</span><span class="jwhen">EMA</span></button></li>
+            <li><button type="button" class="jstop" data-step="2" aria-controls="journey-panel"><span class="jdot" aria-hidden="true"></span><span class="jname">Decisione UE</span><span class="jwhen">Commissione UE</span></button></li>
+            <li><button type="button" class="jstop" data-step="3" aria-controls="journey-panel"><span class="jdot" aria-hidden="true"></span><span class="jname">Determina AIFA</span><span class="jwhen">AIFA</span></button></li>
+            <li><button type="button" class="jstop" data-step="4" aria-controls="journey-panel"><span class="jdot" aria-hidden="true"></span><span class="jname">Gazzetta Ufficiale</span><span class="jwhen">Italia</span></button></li>
+            <li><button type="button" class="jstop" data-step="5" aria-controls="journey-panel"><span class="jdot" aria-hidden="true"></span><span class="jname">Atto regionale</span><span class="jwhen">Regione</span></button></li>
+          </ol>
+          <div class="vial" aria-hidden="true">
+            <svg viewBox="0 0 44 80">
+              <defs><clipPath id="vial-body"><path d="M14 22 V 62 a 8 8 0 0 0 16 0 V 22 Z"/></clipPath></defs>
+              <rect class="vial-cap" x="12" y="2" width="20" height="9" rx="3"/>
+              <rect class="vial-neck" x="15" y="11" width="14" height="11" rx="2"/>
+              <g clip-path="url(#vial-body)">
+                <g class="vial-liquid"><path class="vial-wave" d="M-30 0 q 7.5 -4 15 0 t 15 0 t 15 0 t 15 0 t 15 0 t 15 0 V 60 H -30 Z"/></g>
+                <circle class="bubble" cx="19" cy="64" r="1.6"/><circle class="bubble b2" cx="25" cy="66" r="1.2"/><circle class="bubble b3" cx="22" cy="65" r="1"/>
+              </g>
+              <path class="vial-glass" d="M14 22 V 62 a 8 8 0 0 0 16 0 V 22"/>
+              <path class="vial-shine" d="M18 28 V 58"/>
+            </svg>
+            <span class="drops"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <div class="journey-panel" id="journey-panel" aria-live="polite"></div>
+        <div class="journey-controls">
+          <button type="button" class="jbtn" data-prev aria-label="Tappa precedente">←</button>
+          <button type="button" class="jbtn play" data-play>▶ Fai il viaggio</button>
+          <button type="button" class="jbtn" data-next aria-label="Tappa successiva">→</button>
+        </div>
+      </div>
+      <a class="course-button outline" href="/percorsi">Cerca il percorso di un farmaco →</a>
+    </section>
+
+    <section class="project-section" aria-labelledby="tools-title">
+      <div class="section-head reveal">
+        <h2 id="tools-title">Cosa puoi fare</h2>
+      </div>
+      <nav class="project-links" aria-label="Strumenti Health">
+        <a class="reveal" data-d="0ms" href="/farmacie"><strong>Trova una farmacia</strong><span>Consulta mappa, distanza e disponibilità documentata.</span><i aria-hidden="true">→</i></a>
+        <a class="reveal" data-d="120ms" href="/ricerca"><strong>Farmaci in sviluppo</strong><span>Consulta fasi, sedi e date del registro degli studi.</span><i aria-hidden="true">→</i></a>
+        <a class="reveal" data-d="240ms" href="/workspace#assistant"><strong>Chiedi a Health</strong><span>Verifica i centri e leggi la query usata.</span><i aria-hidden="true">→</i></a>
+      </nav>
+    </section>
+
+    <section id="fonti" class="project-section" aria-labelledby="sources-title">
+      <div class="section-head reveal">
+        <h2 id="sources-title">Fonti e modello</h2>
+        <p>Oracle integra i 17 CSV della traccia e gli atti ufficiali inclusi. Piani, prescrizioni ed erogazioni sono dati sintetici dell’esercitazione.</p>
+      </div>
+      <div class="course-actions reveal"><a class="course-button outline" href="/schema-er">Schema E‑R</a><a class="course-button outline" href="/schema-er#relazionale">Tabelle e chiavi</a><a class="course-button outline" href="/workspace#updates">Registro delle versioni</a></div>
+    </section>
+  </main>
+  <footer class="course-footer"><span>Health · Progetto di Basi di Dati</span><nav aria-label="Documentazione"><a href="/schema-er">Schema e DDL Oracle</a><a href="/percorsi">Percorsi</a></nav></footer>
+</body>
+</html>

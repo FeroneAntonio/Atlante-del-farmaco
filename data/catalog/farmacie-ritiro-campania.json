@@ -1,0 +1,4578 @@
+{
+  "verificato_il": "2026-12-10",
+  "sedi": {
+    "na1-24": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 24 · Chiaia, Posillipo, San Ferdinando",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Michelangelo Schipa 9",
+      "telefono": "0812547256",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=24"
+    },
+    "na1-25": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 25 · Bagnoli, Fuorigrotta",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Francesco Degni 25",
+      "telefono": "0812548036",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=24"
+    },
+    "na1-26": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 26 · Pianura, Soccavo",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Canonico Scherillo 12",
+      "telefono": "0812548003",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=24"
+    },
+    "na1-27": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 27 · Arenella, Vomero",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via San Gennaro ad Antignano 42",
+      "telefono": "0812549710",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=24"
+    },
+    "na1-28": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 28 · Chiaiano, Piscinola, Marianella, Scampia",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via O. Zuccarini, Presidio M. Sciuti",
+      "telefono": "0812549021",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=24"
+    },
+    "na1-29": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 29 · Colli Aminei, San Carlo all’Arena, Stella",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via San Gennaro dei Poveri 25",
+      "telefono": "0812545157",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=24"
+    },
+    "na1-30": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 30 · Miano, Secondigliano, San Pietro a Patierno",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Vico Valente 31",
+      "telefono": "0812546275",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=24"
+    },
+    "na1-31": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 31 · Avvocata, Montecalvario, Pendino, Mercato, San Giuseppe, Porto",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Amerigo Vespucci 9, secondo piano",
+      "telefono": "0812542305",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=25"
+    },
+    "na1-32": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 32 · Barra, San Giovanni, Ponticelli",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Chiaromonte, Presidio Napoli Est",
+      "telefono": "0812544019",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=25"
+    },
+    "na1-33": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 33 · Vicaria, San Lorenzo, Poggioreale",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Piazza Nazionale 95",
+      "telefono": "0812549119",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=25"
+    },
+    "na1-73": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 73 · Isola di Capri",
+      "comune": "Capri",
+      "provincia": "NA",
+      "indirizzo": "Piazzale Anacapri 3, Farmacia P.O. Capilupi",
+      "telefono": "0818381217",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=25"
+    },
+    "na1-sgb": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "San Giovanni Bosco",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Filippo Maria Briganti 255",
+      "telefono": "0812545202",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=26"
+    },
+    "na1-mare": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale del Mare",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Enrico Russo",
+      "telefono": "08118775055",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=26"
+    },
+    "na1-pellegrini": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale dei Pellegrini",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Portamedina alla Pignasecca 41",
+      "telefono": "0812543347",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=26"
+    },
+    "na1-sanpaolo": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale San Paolo",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Terracina 219",
+      "telefono": "0812547929",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=26"
+    },
+    "na1-loreto": {
+      "ente": "ASL Napoli 1 Centro",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale Santa Maria di Loreto",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Marina 13",
+      "telefono": "0812542707",
+      "note": "",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/7593254/carta%2Bdei%2Bservizi%2Basl%2B1%2BUltima%2B12.03.2024.pdf/ca1ab98d-dd17-93bd-0032-e57e86ca8863?t=1768468953925#page=26"
+    },
+    "ischia": {
+      "ente": "ASL Napoli 2 Nord",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Servizio Farmaceutico Territoriale",
+      "comune": "Ischia",
+      "provincia": "NA",
+      "indirizzo": "Via Alfredo De Luca 20",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19251&id_oggetto=13"
+    },
+    "na3-48": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 48",
+      "comune": "Brusciano",
+      "provincia": "NA",
+      "indirizzo": "Piazza San Giovanni 219",
+      "telefono": "08118436515",
+      "note": "",
+      "fonte": "https://aslnapoli3sud.it/it/web/guest/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-nord"
+    },
+    "na3-49": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 49",
+      "comune": "Nola",
+      "provincia": "NA",
+      "indirizzo": "Via San Francesco, ex Enpas",
+      "telefono": "08118437221",
+      "note": "",
+      "fonte": "https://aslnapoli3sud.it/it/web/guest/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-nord"
+    },
+    "na3-50/51": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 50/51",
+      "comune": "Cercola",
+      "provincia": "NA",
+      "indirizzo": "Via Cupa Travi 2",
+      "telefono": "08118435946",
+      "note": "",
+      "fonte": "https://aslnapoli3sud.it/it/web/guest/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-nord"
+    },
+    "na3-52": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 52",
+      "comune": "Ottaviano",
+      "provincia": "NA",
+      "indirizzo": "Via G. Di Prisco 212",
+      "telefono": "08118436790",
+      "note": "",
+      "fonte": "https://aslnapoli3sud.it/it/web/guest/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-nord"
+    },
+    "na3-54": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 54",
+      "comune": "San Giorgio a Cremano",
+      "provincia": "NA",
+      "indirizzo": "Via Cappiello snc",
+      "telefono": "0815509237",
+      "note": "",
+      "fonte": "https://aslnapoli3sud.it/it/web/guest/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-nord"
+    },
+    "na3-34": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 34",
+      "comune": "Portici",
+      "provincia": "NA",
+      "indirizzo": "Piazzale Gradoni 26",
+      "telefono": "08118435277",
+      "note": "",
+      "fonte": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+    },
+    "na3-53": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 53",
+      "comune": "Castellammare di Stabia",
+      "provincia": "NA",
+      "indirizzo": "Via S. Allende, ex Inam",
+      "telefono": "08118433428",
+      "note": "",
+      "fonte": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+    },
+    "na3-55": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 55",
+      "comune": "Ercolano",
+      "provincia": "NA",
+      "indirizzo": "Via Marittima 3",
+      "telefono": "08118435138",
+      "note": "",
+      "fonte": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+    },
+    "na3-56": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 56",
+      "comune": "Torre Annunziata",
+      "provincia": "NA",
+      "indirizzo": "Via Fusco 12",
+      "telefono": "08118434242",
+      "note": "",
+      "fonte": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+    },
+    "na3-57": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 57",
+      "comune": "Torre del Greco",
+      "provincia": "NA",
+      "indirizzo": "Via Marconi 66",
+      "telefono": "08118434520",
+      "note": "",
+      "fonte": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+    },
+    "na3-58": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 58",
+      "comune": "Gragnano",
+      "provincia": "NA",
+      "indirizzo": "Via M. Spagnuolo, sede indicata dall’ASL",
+      "telefono": "08118432839",
+      "note": "",
+      "fonte": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+    },
+    "na3-59": {
+      "ente": "ASL Napoli 3 Sud",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 59",
+      "comune": "Sant’Agnello",
+      "provincia": "NA",
+      "indirizzo": "Via Balsamo 16",
+      "telefono": "08118432231",
+      "note": "",
+      "fonte": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+    },
+    "sa-nocera": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 60 e 62",
+      "comune": "Nocera Inferiore",
+      "provincia": "SA",
+      "indirizzo": "Via Giovanni Falcone 60",
+      "telefono": "0819212335",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-scafati": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 61",
+      "comune": "Scafati",
+      "provincia": "SA",
+      "indirizzo": "Via Passanti, ospedale",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-cava": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 63",
+      "comune": "Cava de’ Tirreni",
+      "provincia": "SA",
+      "indirizzo": "Via G. Palatucci 73",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-ravello": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 63",
+      "comune": "Ravello",
+      "provincia": "SA",
+      "indirizzo": "Via Civita 42, Castiglione",
+      "telefono": "0894455851",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-eboli": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 64",
+      "comune": "Eboli",
+      "provincia": "SA",
+      "indirizzo": "Via Sacro Cuore, poliambulatorio",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-colliano": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 64",
+      "comune": "Colliano",
+      "provincia": "SA",
+      "indirizzo": "Via Nazionale 13, Bagni",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-buccino": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 64",
+      "comune": "Buccino",
+      "provincia": "SA",
+      "indirizzo": "Località Braida",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-battipaglia": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 65",
+      "comune": "Battipaglia",
+      "provincia": "SA",
+      "indirizzo": "Via Generale Gonzaga 70",
+      "telefono": "0828674511",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-salerno": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 66",
+      "comune": "Salerno",
+      "provincia": "SA",
+      "indirizzo": "Via Leucosia 18",
+      "telefono": "089694261",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-san-severino": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 67",
+      "comune": "Mercato San Severino",
+      "provincia": "SA",
+      "indirizzo": "Corso Umberto I",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-giffoni": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 68",
+      "comune": "Giffoni Valle Piana",
+      "provincia": "SA",
+      "indirizzo": "Via Pistilli",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-pontecagnano": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 68",
+      "comune": "Pontecagnano Faiano",
+      "provincia": "SA",
+      "indirizzo": "Via R. Sanzio 25",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-roccadaspide": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 69",
+      "comune": "Roccadaspide",
+      "provincia": "SA",
+      "indirizzo": "Via Marconi",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-capaccio": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 69",
+      "comune": "Capaccio Paestum",
+      "provincia": "SA",
+      "indirizzo": "Via Italia 61, Capaccio Scalo",
+      "telefono": "08289426725",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-vallo": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 70",
+      "comune": "Vallo della Lucania",
+      "provincia": "SA",
+      "indirizzo": "Via M. Mainenti 8, poliambulatorio",
+      "telefono": "0974711652",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-agropoli": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 70",
+      "comune": "Agropoli",
+      "provincia": "SA",
+      "indirizzo": "Contrada Marrotta, ospedale",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-sapri": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 71",
+      "comune": "Sapri",
+      "provincia": "SA",
+      "indirizzo": "Via San Marco",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-palinuro": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 71",
+      "comune": "Centola",
+      "provincia": "SA",
+      "indirizzo": "Località Santagata, Palinuro",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "sa-sala": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 72",
+      "comune": "Sala Consilina",
+      "provincia": "SA",
+      "indirizzo": "Via De Marsico, ex Tribunale",
+      "telefono": "0975526533",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2494_ritiro-farmaci-dispositivi-e-presidi-medici-nelle-farmacie-distrettuali-e-ospedaliere-dove-e-quandoh.html"
+    },
+    "bn-benevento": {
+      "ente": "ASL Benevento",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Farmacia territoriale di Benevento",
+      "comune": "Benevento",
+      "provincia": "BN",
+      "indirizzo": "Via Trieste e Trento 4",
+      "telefono": "0824323738",
+      "note": "",
+      "fonte": "https://www.aslbenevento.it/servizio-strutturale/farmacia-territoriale-di-benevento"
+    },
+    "bn-cerreto": {
+      "ente": "ASL Benevento",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Farmacia territoriale di Cerreto Sannita",
+      "comune": "Cerreto Sannita",
+      "provincia": "BN",
+      "indirizzo": "",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica"
+    },
+    "bn-morcone": {
+      "ente": "ASL Benevento",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Farmacia territoriale di Morcone",
+      "comune": "Morcone",
+      "provincia": "BN",
+      "indirizzo": "",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica"
+    },
+    "bn-santagata": {
+      "ente": "ASL Benevento",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Farmacia territoriale di Sant’Agata de’ Goti",
+      "comune": "Sant’Agata de’ Goti",
+      "provincia": "BN",
+      "indirizzo": "",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslbenevento.it/servizio-strutturale/farmacia-territoriale-di-santagata-dei-goti"
+    },
+    "avellino": {
+      "ente": "ASL Avellino",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Farmacia territoriale",
+      "comune": "Avellino",
+      "provincia": "AV",
+      "indirizzo": "Via degli Imbimbo 10/12",
+      "telefono": "0825292189",
+      "note": "Serve i distretti di Avellino, Atripalda, Baiano e Monteforte.",
+      "fonte": "https://www.aslavellino.it/index.php/it/azienda/l-amministrazione/servizi-centrali/area-sanitaria/u-o-c-farmacia"
+    },
+    "aversa": {
+      "ente": "ASL Caserta",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "P.O. di Aversa · percorso oncologico",
+      "comune": "Aversa",
+      "provincia": "CE",
+      "indirizzo": "Via Gramsci 1",
+      "telefono": "",
+      "note": "Per i pazienti seguiti dall’oncologia di Aversa, secondo il piano terapeutico. Il recapito per l’accesso è nel sito ASL.",
+      "fonte": "https://portalesalute.aslcaserta.it/servizi-asl-caserta/oncologia/"
+    },
+    "cotugno": {
+      "ente": "AORN Ospedali dei Colli",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale Domenico Cotugno",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Quagliariello 54",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.ospedalideicolli.it/ospedale/cotugno/"
+    },
+    "federico": {
+      "ente": "AOU Federico II",
+      "tipo": "Centro di riferimento",
+      "nome": "Centro regionale per la fibrosi cistica",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Sergio Pansini 5",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.policlinico.unina.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F1%252F1%252FD.e1f69c654a00910f953d/P/BLOB%3AID%3D5126/E/pdf?mode=download#page=3"
+    },
+    "na-federico-farmacia": {
+      "ente": "AOU Federico II",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Policlinico Federico II",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Sergio Pansini 5",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.policlinico.unina.it/archivio_documenti/deldisp_ftp/2024/Allegati/228006.pdf#page=3"
+    },
+    "na-cardarelli-farmacia": {
+      "ente": "AORN Antonio Cardarelli",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale Antonio Cardarelli",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Antonio Cardarelli 9",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.indicepa.gov.it/ipa-portale/consultazione/indirizzo-sede/ricerca-ente/elenco-unita-organizzative/460/ente/scheda-unita-organizzativa/2RC9R0"
+    },
+    "av-moscati-farmacia": {
+      "ente": "AORN San Giuseppe Moscati",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Città Ospedaliera San Giuseppe Moscati",
+      "comune": "Avellino",
+      "provincia": "AV",
+      "indirizzo": "Contrada Amoretta",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aornmoscati.it/wp-content/uploads/2025/04/ALLEGATO-B1-1.pdf#page=10"
+    },
+    "ce-santanna-farmacia": {
+      "ente": "AORN Sant’Anna e San Sebastiano",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale Sant’Anna e San Sebastiano",
+      "comune": "Caserta",
+      "provincia": "CE",
+      "indirizzo": "Via Tescione, edificio F, piano −1",
+      "telefono": "0823232108",
+      "note": "",
+      "fonte": "https://www.ospedale.caserta.it/farmacia.htm"
+    },
+    "ce-aversa-farmacia": {
+      "ente": "ASL Caserta",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale San Giuseppe Moscati di Aversa",
+      "comune": "Aversa",
+      "provincia": "CE",
+      "indirizzo": "Via Gramsci 1",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://portalesalute.aslcaserta.it/farmacie-asl-caserta/farmacia-presidio-ospedaliero-aversa/"
+    },
+    "bn-sanpio-farmacia": {
+      "ente": "AORN San Pio",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale San Pio · presidio Rummo",
+      "comune": "Benevento",
+      "provincia": "BN",
+      "indirizzo": "Padiglione Santa Teresa, piano terra",
+      "telefono": "082457224",
+      "note": "",
+      "fonte": "https://www.aosanpio.it/dipartimento/servizi-sanitari-e-organizzativi/farmacia/"
+    },
+    "sa-eboli-farmacia": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale Maria SS. Addolorata",
+      "comune": "Eboli",
+      "provincia": "SA",
+      "indirizzo": "",
+      "telefono": "0828362221",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/archivio2_come-fare-per_0_121.html"
+    },
+    "ce-teano-farmacia": {
+      "ente": "ASL Caserta",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 14 · Teano e Sessa Aurunca",
+      "comune": "Teano",
+      "provincia": "CE",
+      "indirizzo": "Via Roma",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://portalesalute.aslcaserta.it/farmacie-asl-caserta/farmacia-distretto-14-teano-e-sessa-aurunca/"
+    },
+    "na-pascale-farmacia": {
+      "ente": "IRCCS Istituto Nazionale Tumori Pascale",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Istituto Nazionale Tumori Pascale",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Edificio degenze, piano −1",
+      "telefono": "08117770265",
+      "note": "",
+      "fonte": "https://newportal.istitutotumori.na.it/direzione-generale/direzione-sanitaria/sc-farmacia-ospedaliera/"
+    },
+    "av-ariano-farmacia": {
+      "ente": "ASL Avellino",
+      "tipo": "Farmacia interdistrettuale",
+      "nome": "Farmacia del presidio di Ariano Irpino",
+      "comune": "Ariano Irpino",
+      "provincia": "AV",
+      "indirizzo": "Presidio ospedaliero di Ariano Irpino",
+      "telefono": "0825877293",
+      "note": "Per gli assistiti del distretto di Ariano Irpino.",
+      "fonte": "https://www.aslavellino.it/index.php/it/azienda/strutture/distretti-sanitari/ariano-irpino-ds-01/presidio-sanitario-di-vallata"
+    },
+    "sa-battipaglia-po": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale Santa Maria della Speranza",
+      "comune": "Battipaglia",
+      "provincia": "SA",
+      "indirizzo": "",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2457_dipartimento-farmaceutico.html"
+    },
+    "sa-polla-po": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale Luigi Curto",
+      "comune": "Polla",
+      "provincia": "SA",
+      "indirizzo": "",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2457_dipartimento-farmaceutico.html"
+    },
+    "sa-sapri-po": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale dell’Immacolata",
+      "comune": "Sapri",
+      "provincia": "SA",
+      "indirizzo": "Via Giuseppe Verdi",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2457_dipartimento-farmaceutico.html"
+    },
+    "sa-vallo-po": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale San Luca",
+      "comune": "Vallo della Lucania",
+      "provincia": "SA",
+      "indirizzo": "",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/pagina2457_dipartimento-farmaceutico.html"
+    },
+    "sa-pagani-po": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale Andrea Tortora",
+      "comune": "Pagani",
+      "provincia": "SA",
+      "indirizzo": "Via Alcide De Gasperi 14",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/archivio10_notizie-e-comunicati_0_1717.html"
+    },
+    "sa-scafati-po": {
+      "ente": "ASL Salerno",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale Mauro Scarlato",
+      "comune": "Scafati",
+      "provincia": "SA",
+      "indirizzo": "Via Passanti",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://www.aslsalerno.it/archivio10_notizie-e-comunicati_0_1717.html"
+    },
+    "sa-ruggi-farmacia": {
+      "ente": "AOU San Giovanni di Dio e Ruggi d’Aragona",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale San Giovanni di Dio e Ruggi d’Aragona",
+      "comune": "Salerno",
+      "provincia": "SA",
+      "indirizzo": "Via San Leonardo",
+      "telefono": "",
+      "note": "",
+      "fonte": "https://sangiovannieruggi.patisweb.it/page/40/details/10078/farmacia-aziendale.html"
+    },
+    "na-monaldi-farmacia": {
+      "ente": "AORN Ospedali dei Colli",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Ospedale Vincenzo Monaldi",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Leonardo Bianchi · edificio principale, zona verde, piano terra",
+      "telefono": "",
+      "note": "La farmacia indica l’ingresso nella parte posteriore sinistra dell’edificio.",
+      "fonte": "https://www.ospedalideicolli.it/farmacia/"
+    },
+    "na2-38": {
+      "ente": "ASL Napoli 2 Nord",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 38 · Servizio farmaceutico territoriale",
+      "comune": "Marano di Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Mario Musella",
+      "telefono": "0815768270",
+      "note": "",
+      "fonte": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+    },
+    "av-santangelo-farmacia": {
+      "ente": "ASL Avellino",
+      "tipo": "Farmacia distrettuale",
+      "nome": "Distretto 03 · Farmacia interdistrettuale al P.O. Gabriele Criscuoli",
+      "comune": "Sant’Angelo dei Lombardi",
+      "provincia": "AV",
+      "indirizzo": "Via San Pietro · Località Quadrivio",
+      "telefono": "0827277326",
+      "note": "",
+      "fonte": "https://www.aslavellino.it/index.php/it/azienda/strutture/distretti-sanitari/Sant-Angelo-dei-Lombardi-DS-03"
+    },
+    "na-pausilipon-farmacia": {
+      "ente": "AORN Santobono Pausilipon",
+      "tipo": "Farmacia ospedaliera",
+      "nome": "Pausilipon · Farmacia ospedaliera",
+      "comune": "Napoli",
+      "provincia": "NA",
+      "indirizzo": "Via Posillipo 226 · piano -2",
+      "telefono": "0812205470",
+      "note": "",
+      "fonte": "https://www.santobonopausilipon.it/staff-di-direzione-sanitaria/s-c-farmacia/"
+    }
+  },
+  "percorsi": [
+    {
+      "aic": [
+        "032166047",
+        "033283033",
+        "033283045",
+        "034091037",
+        "034091064",
+        "034091076",
+        "034091088",
+        "034091138",
+        "034091165",
+        "035418021",
+        "035418060",
+        "040949051",
+        "040949087",
+        "042921027",
+        "042921066",
+        "043217013",
+        "043217025",
+        "043527011",
+        "043527023",
+        "043527035",
+        "043527050",
+        "043527074",
+        "043860028",
+        "045615010",
+        "045615022",
+        "045615046",
+        "045673023",
+        "047868017",
+        "047973096",
+        "048202028",
+        "048478034",
+        "048593026",
+        "048818013",
+        "048818025",
+        "049041078",
+        "049158025",
+        "049210230",
+        "049299023",
+        "049544012",
+        "049544024",
+        "050111018",
+        "050111020",
+        "050246014",
+        "050247016",
+        "050247030",
+        "050249010",
+        "050249034",
+        "050322015",
+        "050360092",
+        "050361017",
+        "050361043",
+        "050441029",
+        "050449014",
+        "050545084",
+        "050654033",
+        "050690041",
+        "050690142",
+        "050739022",
+        "050739034",
+        "050867011",
+        "051210033",
+        "052118027"
+      ],
+      "sedi": [
+        "na-federico-farmacia",
+        "na-cardarelli-farmacia",
+        "na1-mare",
+        "na1-sanpaolo",
+        "av-moscati-farmacia",
+        "ce-santanna-farmacia",
+        "ce-aversa-farmacia",
+        "bn-sanpio-farmacia",
+        "sa-eboli-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Primo ciclo · farmacia dell’ospedale che ha prescritto",
+      "note": "Per la sclerosi multipla ritira il primo ciclo presso la farmacia del centro che ha emesso il piano terapeutico. Il PDTA indica la stessa farmacia per il primo ciclo al rinnovo o se il piano viene modificato.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/pdta-sclerosi-multipla-2024.pdf#page=64",
+      "edizione": "PDTA Campania 2024",
+      "documenti": [
+        {
+          "titolo": "Centri regionali per la sclerosi multipla",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/pdta-sclerosi-multipla-2024.pdf#page=25"
+        },
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "048440010"
+      ],
+      "sedi": [
+        "na-federico-farmacia",
+        "na-cardarelli-farmacia",
+        "na1-mare",
+        "na1-sanpaolo",
+        "av-moscati-farmacia",
+        "ce-santanna-farmacia",
+        "ce-aversa-farmacia",
+        "bn-sanpio-farmacia",
+        "sa-eboli-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Avvio di Mayzent · farmacia dell’ospedale che ha prescritto",
+      "note": "Per questa confezione di titolazione segui le indicazioni della farmacia del centro che ha emesso il piano terapeutico.",
+      "fonte": "https://www.sifoweb.it/images/pdf/attivita/sezioni-regionali/campania/pdf/normativa/mayzent.pdf#page=2",
+      "edizione": "Nota Regione Campania 05/05/2021",
+      "documenti": [
+        {
+          "titolo": "Regola regionale sul primo ciclo",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/pdta-sclerosi-multipla-2024.pdf#page=64"
+        },
+        {
+          "titolo": "Centri regionali per la sclerosi multipla",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/pdta-sclerosi-multipla-2024.pdf#page=25"
+        },
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "048440034"
+      ],
+      "sedi": [
+        "na-federico-farmacia",
+        "na-cardarelli-farmacia",
+        "na1-mare",
+        "na1-sanpaolo",
+        "av-moscati-farmacia",
+        "ce-santanna-farmacia",
+        "ce-aversa-farmacia",
+        "bn-sanpio-farmacia",
+        "sa-eboli-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Primo ciclo di mantenimento di Mayzent · farmacia dell’ospedale che ha prescritto",
+      "note": "Per la prima erogazione di mantenimento con questa confezione, il riferimento è la farmacia del centro che ha emesso il piano terapeutico.",
+      "fonte": "https://www.sifoweb.it/images/pdf/attivita/sezioni-regionali/campania/pdf/normativa/mayzent.pdf#page=2",
+      "edizione": "Nota Regione Campania 05/05/2021",
+      "documenti": [
+        {
+          "titolo": "Regola regionale sul primo ciclo",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/pdta-sclerosi-multipla-2024.pdf#page=64"
+        },
+        {
+          "titolo": "Centri regionali per la sclerosi multipla",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/pdta-sclerosi-multipla-2024.pdf#page=25"
+        },
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "040548113"
+      ],
+      "sedi": [
+        "na-federico-farmacia",
+        "na-cardarelli-farmacia",
+        "na1-mare",
+        "na1-sanpaolo",
+        "av-moscati-farmacia",
+        "ce-santanna-farmacia",
+        "ce-aversa-farmacia",
+        "bn-sanpio-farmacia",
+        "sa-eboli-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Primo ciclo di Sativex · farmacia dell’ospedale che ha prescritto",
+      "note": "Ritira il primo ciclo presso la farmacia del centro che ha emesso il piano terapeutico. Il PDTA prevede questa possibilità anche al rinnovo senza modifiche.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/pdta-sclerosi-multipla-2024.pdf#page=65",
+      "edizione": "PDTA Campania 2024",
+      "documenti": [
+        {
+          "titolo": "Centri regionali per la sclerosi multipla",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/pdta-sclerosi-multipla-2024.pdf#page=25"
+        },
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "040548113"
+      ],
+      "sedi": [
+        "av-ariano-farmacia",
+        "avellino",
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ce-teano-farmacia",
+        "na1-24",
+        "na1-25",
+        "na1-26",
+        "na1-27",
+        "na1-28",
+        "na1-29",
+        "na1-30",
+        "na1-31",
+        "na1-32",
+        "na1-33",
+        "na1-73",
+        "ischia",
+        "na3-34",
+        "na3-48",
+        "na3-49",
+        "na3-50/51",
+        "na3-52",
+        "na3-53",
+        "na3-54",
+        "na3-55",
+        "na3-56",
+        "na3-57",
+        "na3-58",
+        "na3-59",
+        "sa-nocera",
+        "sa-scafati",
+        "sa-cava",
+        "sa-ravello",
+        "sa-eboli",
+        "sa-colliano",
+        "sa-buccino",
+        "sa-battipaglia",
+        "sa-salerno",
+        "sa-san-severino",
+        "sa-giffoni",
+        "sa-pontecagnano",
+        "sa-roccadaspide",
+        "sa-capaccio",
+        "sa-vallo",
+        "sa-agropoli",
+        "sa-sapri",
+        "sa-palinuro",
+        "sa-sala"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Cicli successivi di Sativex · farmacia del distretto di appartenenza",
+      "note": "Per i cicli successivi rivolgiti alla farmacia del tuo distretto ASL. Se il distretto ha più sportelli, verifica quale serve il tuo comune.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/pdta-sclerosi-multipla-2024.pdf#page=65",
+      "edizione": "PDTA Campania 2024",
+      "documenti": [
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "049429032"
+      ],
+      "sedi": [
+        "av-ariano-farmacia",
+        "avellino",
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ce-teano-farmacia",
+        "na1-24",
+        "na1-25",
+        "na1-26",
+        "na1-27",
+        "na1-28",
+        "na1-29",
+        "na1-30",
+        "na1-31",
+        "na1-32",
+        "na1-33",
+        "na1-73",
+        "ischia",
+        "na3-34",
+        "na3-48",
+        "na3-49",
+        "na3-50/51",
+        "na3-52",
+        "na3-53",
+        "na3-54",
+        "na3-55",
+        "na3-56",
+        "na3-57",
+        "na3-58",
+        "na3-59",
+        "sa-nocera",
+        "sa-scafati",
+        "sa-cava",
+        "sa-ravello",
+        "sa-eboli",
+        "sa-colliano",
+        "sa-buccino",
+        "sa-battipaglia",
+        "sa-salerno",
+        "sa-san-severino",
+        "sa-giffoni",
+        "sa-pontecagnano",
+        "sa-roccadaspide",
+        "sa-capaccio",
+        "sa-vallo",
+        "sa-agropoli",
+        "sa-sapri",
+        "sa-palinuro",
+        "sa-sala"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Prosecuzione di Kesimpta · farmacia del distretto di residenza",
+      "note": "Per la prosecuzione della terapia il PDTA indica la farmacia del distretto ASL di residenza. Se il distretto ha più sportelli, verifica quale serve il tuo comune.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/pdta-sclerosi-multipla-2024.pdf#page=64",
+      "edizione": "PDTA Campania 2024",
+      "documenti": [
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        },
+        {
+          "titolo": "AIC della confezione · SoReSa 25/11/2026",
+          "url": "https://portale.soresa.it/sites/default/files/determinazioni/pdf/Determinazione%20n.295%20%20del%2025%20novembre%202026_signed.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "044928012",
+        "044928024",
+        "044928036",
+        "044928048",
+        "045445018",
+        "045445032",
+        "045494010"
+      ],
+      "sedi": [
+        "ce-santanna-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Epatite C · farmacia ospedaliera per i pazienti del centro",
+      "note": "Per il ritiro rivolgiti a questa farmacia se il piano per l’epatite C è stato emesso dal centro dello stesso ospedale.",
+      "fonte": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=213544&DOCUMENT_ID=00141588#page=38",
+      "edizione": "Atto aziendale Caserta 2023",
+      "documenti": [
+        {
+          "titolo": "PDTA regionale per l’epatite C",
+          "url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=171081&DOCUMENT_ID=114508#page=8"
+        },
+        {
+          "titolo": "Centri autorizzati · Registro AIFA",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "044929014"
+      ],
+      "sedi": [
+        "ce-santanna-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Epatite C · farmacia ospedaliera per i pazienti del centro",
+      "note": "Per il ritiro rivolgiti a questa farmacia se il piano per l’epatite C è stato emesso dal centro dello stesso ospedale.",
+      "fonte": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=213544&DOCUMENT_ID=00141588#page=38",
+      "edizione": "Atto aziendale Caserta 2023",
+      "documenti": [
+        {
+          "titolo": "Prontuario terapeutico regionale · Zepatier",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/p-t-r-aggiornamento-ottobre-2025.pdf#page=5"
+        },
+        {
+          "titolo": "Centri autorizzati · Registro AIFA",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "044928012",
+        "044928024",
+        "044928036",
+        "044928048",
+        "045445018",
+        "045445032",
+        "045494010"
+      ],
+      "sedi": [
+        "cotugno"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Epatite C · farmacia ospedaliera per i pazienti del centro",
+      "note": "Per il ritiro rivolgiti a questa farmacia se il piano per l’epatite C è stato emesso dal centro dello stesso ospedale.",
+      "fonte": "https://www.ospedalideicolli.it/wp-content/themes/whitelight/xml/pubblicazione/DL33/Allegati/34021.pdf#page=35",
+      "edizione": "Erogazioni Cotugno 2024",
+      "documenti": [
+        {
+          "titolo": "PDTA regionale per l’epatite C",
+          "url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=171081&DOCUMENT_ID=114508#page=8"
+        },
+        {
+          "titolo": "Centri autorizzati · Registro AIFA",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "044929014"
+      ],
+      "sedi": [
+        "cotugno"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Epatite C · farmacia ospedaliera per i pazienti del centro",
+      "note": "Per il ritiro rivolgiti a questa farmacia se il piano per l’epatite C è stato emesso dal centro dello stesso ospedale.",
+      "fonte": "https://www.ospedalideicolli.it/wp-content/themes/whitelight/xml/pubblicazione/DL33/Allegati/34021.pdf#page=35",
+      "edizione": "Erogazioni Cotugno 2024",
+      "documenti": [
+        {
+          "titolo": "Prontuario terapeutico regionale · Zepatier",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/p-t-r-aggiornamento-ottobre-2025.pdf#page=5"
+        },
+        {
+          "titolo": "Centri autorizzati · Registro AIFA",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "046773014"
+      ],
+      "sedi": [
+        "cotugno"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Biktarvy · farmacia ospedaliera del Cotugno",
+      "note": "Per gli assistiti seguiti dal centro HIV del Cotugno. La delibera identifica l’AIC di questa confezione e la relazione aziendale documenta il servizio di distribuzione diretta per l’HIV.",
+      "fonte": "https://www.ospedalideicolli.it/wp-content/themes/whitelight/xml/pubblicazione/DL33/Allegati/34021.pdf#page=35",
+      "edizione": "Erogazioni Cotugno 2024",
+      "documenti": [
+        {
+          "titolo": "AIC della confezione e richiesta della farmacia Cotugno",
+          "url": "https://www.ospedalideicolli.it/wp-content/themes/whitelight/xml/pubblicazione/Art37/Allegati/191013.pdf"
+        },
+        {
+          "titolo": "Confezione commercializzata · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "048610012"
+      ],
+      "sedi": [
+        "na-pascale-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Primo ciclo di Nubeqa · farmacia del Pascale",
+      "note": "Il percorso documentato riguarda il primo ciclo prescritto dal GOM prostata del Pascale per carcinoma prostatico non metastatico, resistente alla castrazione e ad alto rischio.",
+      "fonte": "https://www.sifoweb.it/images/pdf/attivita/sezioni-regionali/campania/pdf/normativa/nubeqa.pdf#page=1",
+      "edizione": "Nota Regione Campania 21/04/2021",
+      "documenti": [
+        {
+          "titolo": "GOM prostata · Istituto Pascale",
+          "url": "https://newportal.istitutotumori.na.it/qualita/"
+        },
+        {
+          "titolo": "Confezioni commercializzate · AIFA",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "038016010",
+        "038016022",
+        "038016034",
+        "038016046",
+        "038016059",
+        "038016073",
+        "038016085",
+        "038016097",
+        "038016109",
+        "038016111",
+        "042226050",
+        "042226086",
+        "042226112",
+        "042226151",
+        "042226175",
+        "042233027",
+        "042233054",
+        "042233080",
+        "042233116",
+        "042549016",
+        "042549030",
+        "042923021",
+        "042923045",
+        "042927018",
+        "042927020",
+        "042927032",
+        "042927044",
+        "042927057",
+        "042927069",
+        "042927071",
+        "042927083",
+        "043023035",
+        "043023062",
+        "043023098",
+        "043524026",
+        "043524065",
+        "043620018",
+        "043620020",
+        "043693011",
+        "043693023",
+        "043693050",
+        "043693062",
+        "043693086",
+        "043693100",
+        "043782022",
+        "043782046",
+        "043794027",
+        "043794041",
+        "044200018",
+        "044200020",
+        "044480022",
+        "044729034",
+        "044729046",
+        "045060011",
+        "045060023",
+        "045106022",
+        "045106046",
+        "045106061",
+        "045172107",
+        "045172121",
+        "045172145",
+        "045181017",
+        "045181029",
+        "045181031",
+        "045198025",
+        "045198049",
+        "045198052",
+        "045198064",
+        "045198076",
+        "045267010",
+        "045612013",
+        "045618030",
+        "045618042",
+        "045618055",
+        "045618067",
+        "045690017",
+        "045690029",
+        "045690056",
+        "045690068",
+        "045690070",
+        "046645014",
+        "046645026",
+        "046645038",
+        "047091107",
+        "047091121",
+        "047091145",
+        "047197013",
+        "047197037",
+        "047198015",
+        "047198027",
+        "048057018",
+        "048057057",
+        "048057071",
+        "048312019",
+        "048961015",
+        "048961027",
+        "048961039",
+        "049155017",
+        "049155031",
+        "049155043",
+        "049316019",
+        "049316033",
+        "049316058",
+        "049358068",
+        "049358106",
+        "049358118",
+        "049358132",
+        "049358169",
+        "049361013",
+        "049361025",
+        "049373018",
+        "049430034",
+        "049430046",
+        "049620014",
+        "049620038",
+        "049782016",
+        "049792029",
+        "049858018",
+        "049967019",
+        "050167028",
+        "050167042",
+        "050646013",
+        "050646025",
+        "050710019",
+        "050756016",
+        "050756028",
+        "050756030",
+        "050889017",
+        "050942061",
+        "050967025",
+        "050967052",
+        "050977014",
+        "050977026",
+        "050977038"
+      ],
+      "sedi": [
+        "ce-santanna-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Oncologia ed ematologia · sportello AFE dell’ospedale di Caserta",
+      "note": "Lo sportello di assistenza farmaceutica esterna consegna la terapia domiciliare ai pazienti con prescrizione di un centro autorizzato dell’ospedale. Il ritiro vale per l’indicazione del piano terapeutico.",
+      "fonte": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=213544&DOCUMENT_ID=00141588#page=38",
+      "edizione": "Atto aziendale Caserta 2023",
+      "documenti": [
+        {
+          "titolo": "AIFA · Registro dei centri abilitati",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "042233027",
+        "042233054",
+        "042233080",
+        "042233116",
+        "042549016",
+        "042549030",
+        "042923021",
+        "042923045",
+        "043023035",
+        "043023062",
+        "043023098",
+        "043524026",
+        "043524065",
+        "043782022",
+        "043782046",
+        "043794027",
+        "043794041",
+        "044200018",
+        "044200020",
+        "044480022",
+        "044729034",
+        "044729046",
+        "045060011",
+        "045060023",
+        "045106022",
+        "045106046",
+        "045106061",
+        "045172107",
+        "045172121",
+        "045172145",
+        "045267010",
+        "045618030",
+        "045618042",
+        "045618055",
+        "045618067",
+        "045690017",
+        "045690029",
+        "045690056",
+        "045690068",
+        "045690070",
+        "046645014",
+        "046645026",
+        "046645038",
+        "047091107",
+        "047091121",
+        "047091145",
+        "047197013",
+        "047197037",
+        "047198015",
+        "047198027",
+        "048057018",
+        "048057057",
+        "048057071",
+        "048961015",
+        "048961027",
+        "048961039",
+        "049316019",
+        "049316033",
+        "049316058",
+        "049358068",
+        "049358106",
+        "049358118",
+        "049358132",
+        "049358169",
+        "049361013",
+        "049361025",
+        "049792029",
+        "049858018",
+        "049967019",
+        "050167028",
+        "050167042",
+        "050646013",
+        "050646025",
+        "050710019",
+        "050756016",
+        "050756028",
+        "050756030",
+        "051058028"
+      ],
+      "sedi": [
+        "ce-aversa-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Oncologia · farmacia dell’Ospedale Moscati di Aversa",
+      "note": "Per i pazienti seguiti dall’oncologia di Aversa. Presenta la lettera di dimissione o il piano della terapia domiciliare e segui le indicazioni del reparto sullo sportello.",
+      "fonte": "https://portalesalute.aslcaserta.it/servizi-asl-caserta/oncologia/",
+      "edizione": "ASL Caserta · servizio di oncologia",
+      "documenti": [
+        {
+          "titolo": "AIFA · Registro dei centri abilitati",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "038016010",
+        "038016022",
+        "038016034",
+        "038016046",
+        "038016059",
+        "038016073",
+        "038016085",
+        "038016097",
+        "038016109",
+        "038016111",
+        "042927018",
+        "042927020",
+        "042927032",
+        "042927044",
+        "042927057",
+        "042927069",
+        "042927071",
+        "042927083",
+        "045181017",
+        "045181029",
+        "045181031",
+        "049430034",
+        "049430046"
+      ],
+      "sedi": [
+        "sa-nocera",
+        "sa-scafati",
+        "sa-cava",
+        "sa-ravello",
+        "sa-eboli",
+        "sa-colliano",
+        "sa-buccino",
+        "sa-battipaglia",
+        "sa-salerno",
+        "sa-san-severino",
+        "sa-giffoni",
+        "sa-pontecagnano",
+        "sa-roccadaspide",
+        "sa-capaccio",
+        "sa-vallo",
+        "sa-agropoli",
+        "sa-sapri",
+        "sa-palinuro",
+        "sa-sala"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Mieloma multiplo · farmacia del distretto ASL Salerno",
+      "note": "Per chi è seguito dall’Ematologia del Tortora di Pagani: il reparto invia il piano della terapia orale alla farmacia territoriale competente, che comunica come ritirare la confezione.",
+      "fonte": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12482#page=30",
+      "edizione": "ASL Salerno · percorso del mieloma",
+      "documenti": [
+        {
+          "titolo": "AIFA · Registro dei centri abilitati",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "ASL Salerno · indirizzi e orari degli sportelli",
+          "url": "https://www.aslsalerno.it/pagina2494_dove-e-quando.html"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043794027",
+        "043794041",
+        "048057018",
+        "048057057",
+        "048057071"
+      ],
+      "sedi": [
+        "sa-pagani-po"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Primo ciclo oncologico · farmacia del Tortora di Pagani",
+      "note": "Per gli assistiti con piano prescritto dall’oncologia del Tortora. Presenta la prescrizione specialistica alla farmacia indicata dall’ospedale.",
+      "fonte": "https://www.aslsalerno.it/pagina2493_ritiro-farmaci-dispositivi-e-presidi-medici.html",
+      "edizione": "ASL Salerno · distribuzione diretta",
+      "documenti": [
+        {
+          "titolo": "ASL Salerno · elenco centri prescrittori, 6° aggiornamento 2026",
+          "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12651"
+        },
+        {
+          "titolo": "AIFA · Registro dei centri abilitati",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043827029",
+        "043827043"
+      ],
+      "sedi": [
+        "sa-eboli-farmacia",
+        "sa-scafati-po"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Primo ciclo di Ofev · farmacia dell’ospedale che ha prescritto",
+      "note": "Per chi ha ricevuto il piano per una malattia interstiziale fibrosante progressiva da uno dei due presidi. L’ASL indica il primo ciclo presso la farmacia del centro che ha prescritto.",
+      "fonte": "https://www.aslsalerno.it/pagina2493_ritiro-farmaci-dispositivi-e-presidi-medici.html",
+      "edizione": "ASL Salerno · distribuzione diretta",
+      "documenti": [
+        {
+          "titolo": "ASL Salerno · elenco centri prescrittori, 6° aggiornamento 2026",
+          "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12651"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "041271154",
+        "041271166",
+        "041271178",
+        "049638036",
+        "049638048",
+        "049638113",
+        "050042011",
+        "050042023",
+        "050042098",
+        "050055033",
+        "050055045",
+        "050055096",
+        "050095013",
+        "050095304",
+        "050191105",
+        "050191129",
+        "050191143",
+        "050489119",
+        "050764012",
+        "050764051"
+      ],
+      "sedi": [
+        "sa-eboli-farmacia",
+        "sa-battipaglia-po",
+        "sa-vallo-po",
+        "sa-polla-po",
+        "sa-sapri-po"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Primo ciclo di pirfenidone · farmacia dell’ospedale che ha prescritto",
+      "note": "Per la fibrosi polmonare idiopatica, quando il piano è emesso da un centro pubblico di uno dei presidi indicati. Il centro conferma lo sportello per il primo ciclo.",
+      "fonte": "https://www.aslsalerno.it/pagina2493_ritiro-farmaci-dispositivi-e-presidi-medici.html",
+      "edizione": "ASL Salerno · distribuzione diretta",
+      "documenti": [
+        {
+          "titolo": "ASL Salerno · elenco centri prescrittori, 6° aggiornamento 2026",
+          "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12651"
+        },
+        {
+          "titolo": "Regione Campania · protocollo per la fibrosi polmonare idiopatica",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/fibrosi-polmonare-idiopatica.pdf#page=28"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "041271154",
+        "041271166",
+        "041271178",
+        "043827029",
+        "043827043",
+        "049638036",
+        "049638048",
+        "049638113",
+        "050042011",
+        "050042023",
+        "050042098",
+        "050055033",
+        "050055045",
+        "050055096",
+        "050095013",
+        "050095304",
+        "050191105",
+        "050191129",
+        "050191143",
+        "050489119",
+        "050764012",
+        "050764051"
+      ],
+      "sedi": [
+        "sa-nocera",
+        "sa-scafati",
+        "sa-cava",
+        "sa-ravello",
+        "sa-eboli",
+        "sa-colliano",
+        "sa-buccino",
+        "sa-battipaglia",
+        "sa-salerno",
+        "sa-san-severino",
+        "sa-giffoni",
+        "sa-pontecagnano",
+        "sa-roccadaspide",
+        "sa-capaccio",
+        "sa-vallo",
+        "sa-agropoli",
+        "sa-sapri",
+        "sa-palinuro",
+        "sa-sala"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Prosecuzione per la fibrosi polmonare · farmacia del distretto ASL Salerno",
+      "note": "Per i residenti assistiti dall’ASL Salerno con piano emesso da un centro pubblico. Ritira la terapia domiciliare presso la farmacia del tuo distretto secondo il piano; il servizio ti indica la sede se il distretto ha più sportelli.",
+      "fonte": "https://www.aslsalerno.it/pagina2493_ritiro-farmaci-dispositivi-e-presidi-medici.html",
+      "edizione": "ASL Salerno · distribuzione diretta",
+      "documenti": [
+        {
+          "titolo": "ASL Salerno · elenco centri prescrittori, 6° aggiornamento 2026",
+          "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12651"
+        },
+        {
+          "titolo": "Regione Campania · protocollo per la fibrosi polmonare idiopatica",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/fibrosi-polmonare-idiopatica.pdf#page=28"
+        },
+        {
+          "titolo": "ASL Salerno · indirizzi e orari degli sportelli",
+          "url": "https://www.aslsalerno.it/pagina2494_dove-e-quando.html"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "039056039",
+        "039056041",
+        "047417011",
+        "047417047",
+        "047417100"
+      ],
+      "sedi": [
+        "na-federico-farmacia",
+        "av-moscati-farmacia",
+        "na-cardarelli-farmacia",
+        "sa-ruggi-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Angioedema ereditario · primo ciclo presso la farmacia del presidio che ha prescritto",
+      "note": "Per la prevenzione dell’angioedema ereditario, ritira il primo ciclo presso la farmacia del presidio della rete che ha emesso il piano terapeutico.",
+      "fonte": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=210881&DOCUMENT_ID=00140003#page=7",
+      "edizione": "Regione Campania · PDTA angioedema",
+      "documenti": [
+        {
+          "titolo": "Presidi regionali · allegato 1",
+          "url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=210881&DOCUMENT_ID=00140003#page=9"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "039056039",
+        "039056041",
+        "047417011",
+        "047417047",
+        "047417100"
+      ],
+      "sedi": [
+        "sa-nocera",
+        "sa-scafati",
+        "sa-cava",
+        "sa-ravello",
+        "sa-eboli",
+        "sa-colliano",
+        "sa-buccino",
+        "sa-battipaglia",
+        "sa-salerno",
+        "sa-san-severino",
+        "sa-giffoni",
+        "sa-pontecagnano",
+        "sa-roccadaspide",
+        "sa-capaccio",
+        "sa-vallo",
+        "sa-agropoli",
+        "sa-sapri",
+        "sa-palinuro",
+        "sa-sala",
+        "avellino",
+        "av-ariano-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Angioedema ereditario · prosecuzione presso la farmacia territoriale",
+      "note": "Dopo il primo ciclo, la Regione assegna la prosecuzione al servizio farmaceutico della ASL di appartenenza. Scegli lo sportello del tuo distretto fra quelli riportati e verifica la sede con l’ASL.",
+      "fonte": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=210881&DOCUMENT_ID=00140003#page=7",
+      "edizione": "Regione Campania · PDTA angioedema",
+      "documenti": [
+        {
+          "titolo": "ASL Salerno · indirizzi e orari degli sportelli",
+          "url": "https://www.aslsalerno.it/pagina2494_dove-e-quando.html"
+        },
+        {
+          "titolo": "ASL Avellino · distribuzione diretta e distretti serviti",
+          "url": "https://www.aslavellino.it/index.php/it/azienda/l-amministrazione/servizi-centrali/area-sanitaria/u-o-c-farmacia"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043519053",
+        "048984013"
+      ],
+      "sedi": [
+        "na-federico-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Kaftrio e Kalydeco · primo ciclo presso la farmacia del Federico II",
+      "note": "Percorso per i pazienti con piano terapeutico del Centro regionale per la fibrosi cistica del Federico II.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/kaftrio-signed.pdf",
+      "edizione": "Nota Regione Campania",
+      "documenti": [
+        {
+          "titolo": "Percorso regionale per l’avvio della terapia domiciliare",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/ipharmazine-122021-211231.pdf#page=2"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043519053",
+        "048984013"
+      ],
+      "sedi": [
+        "sa-nocera",
+        "sa-scafati",
+        "sa-cava",
+        "sa-ravello",
+        "sa-eboli",
+        "sa-colliano",
+        "sa-buccino",
+        "sa-battipaglia",
+        "sa-salerno",
+        "sa-san-severino",
+        "sa-giffoni",
+        "sa-pontecagnano",
+        "sa-roccadaspide",
+        "sa-capaccio",
+        "sa-vallo",
+        "sa-agropoli",
+        "sa-sapri",
+        "sa-palinuro",
+        "sa-sala",
+        "avellino",
+        "av-ariano-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Kaftrio e Kalydeco · prosecuzione presso la farmacia della ASL di residenza",
+      "note": "Per la fibrosi cistica, dopo il primo ciclo la Regione assegna le consegne successive al servizio farmaceutico della ASL di residenza, secondo il piano del centro regionale.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/kaftrio-signed.pdf",
+      "edizione": "Nota Regione Campania",
+      "documenti": [
+        {
+          "titolo": "ASL Salerno · indirizzi e orari degli sportelli",
+          "url": "https://www.aslsalerno.it/pagina2494_dove-e-quando.html"
+        },
+        {
+          "titolo": "ASL Avellino · distribuzione diretta e distretti serviti",
+          "url": "https://www.aslavellino.it/index.php/it/azienda/l-amministrazione/servizi-centrali/area-sanitaria/u-o-c-farmacia"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043519053",
+        "047307018"
+      ],
+      "sedi": [
+        "na-federico-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Symkevi e Kalydeco · primo ciclo presso la farmacia del Federico II",
+      "note": "Percorso per i pazienti con piano terapeutico del Centro regionale per la fibrosi cistica del Federico II.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/symkevi-signed.pdf",
+      "edizione": "Nota Regione Campania",
+      "documenti": [
+        {
+          "titolo": "Percorso regionale per l’avvio della terapia domiciliare",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/ipharmazine-122021-211231.pdf#page=2"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043519053",
+        "047307018"
+      ],
+      "sedi": [
+        "sa-nocera",
+        "sa-scafati",
+        "sa-cava",
+        "sa-ravello",
+        "sa-eboli",
+        "sa-colliano",
+        "sa-buccino",
+        "sa-battipaglia",
+        "sa-salerno",
+        "sa-san-severino",
+        "sa-giffoni",
+        "sa-pontecagnano",
+        "sa-roccadaspide",
+        "sa-capaccio",
+        "sa-vallo",
+        "sa-agropoli",
+        "sa-sapri",
+        "sa-palinuro",
+        "sa-sala",
+        "avellino",
+        "av-ariano-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Symkevi e Kalydeco · prosecuzione presso la farmacia della ASL di residenza",
+      "note": "Per la fibrosi cistica, dopo il primo ciclo la Regione assegna le consegne successive al servizio farmaceutico della ASL di residenza, secondo il piano del centro regionale.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/symkevi-signed.pdf",
+      "edizione": "Nota Regione Campania",
+      "documenti": [
+        {
+          "titolo": "ASL Salerno · indirizzi e orari degli sportelli",
+          "url": "https://www.aslsalerno.it/pagina2494_dove-e-quando.html"
+        },
+        {
+          "titolo": "ASL Avellino · distribuzione diretta e distretti serviti",
+          "url": "https://www.aslavellino.it/index.php/it/azienda/l-amministrazione/servizi-centrali/area-sanitaria/u-o-c-farmacia"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "044560047",
+        "044560050",
+        "044560062"
+      ],
+      "sedi": [
+        "na-federico-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Orkambi · primo ciclo presso la farmacia del Federico II",
+      "note": "Percorso per i pazienti con piano terapeutico del Centro regionale per la fibrosi cistica del Federico II.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/orkambi-signed.pdf",
+      "edizione": "Nota Regione Campania",
+      "documenti": [
+        {
+          "titolo": "Percorso regionale per l’avvio della terapia domiciliare",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/ipharmazine-122021-211231.pdf#page=2"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "044560047",
+        "044560050",
+        "044560062"
+      ],
+      "sedi": [
+        "sa-nocera",
+        "sa-scafati",
+        "sa-cava",
+        "sa-ravello",
+        "sa-eboli",
+        "sa-colliano",
+        "sa-buccino",
+        "sa-battipaglia",
+        "sa-salerno",
+        "sa-san-severino",
+        "sa-giffoni",
+        "sa-pontecagnano",
+        "sa-roccadaspide",
+        "sa-capaccio",
+        "sa-vallo",
+        "sa-agropoli",
+        "sa-sapri",
+        "sa-palinuro",
+        "sa-sala",
+        "avellino",
+        "av-ariano-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Orkambi · prosecuzione presso la farmacia della ASL di residenza",
+      "note": "Per la fibrosi cistica, dopo il primo ciclo la Regione assegna le consegne successive al servizio farmaceutico della ASL di residenza, secondo il piano del centro regionale.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/orkambi-signed.pdf",
+      "edizione": "Nota Regione Campania",
+      "documenti": [
+        {
+          "titolo": "ASL Salerno · indirizzi e orari degli sportelli",
+          "url": "https://www.aslsalerno.it/pagina2494_dove-e-quando.html"
+        },
+        {
+          "titolo": "ASL Avellino · distribuzione diretta e distretti serviti",
+          "url": "https://www.aslavellino.it/index.php/it/azienda/l-amministrazione/servizi-centrali/area-sanitaria/u-o-c-farmacia"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043519038",
+        "043519040"
+      ],
+      "sedi": [
+        "na-federico-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Kalydeco granulato · primo ciclo presso la farmacia del Federico II",
+      "note": "Percorso per i pazienti con piano terapeutico del Centro regionale per la fibrosi cistica del Federico II.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/kalydeco-granulato-signed.pdf",
+      "edizione": "Nota Regione Campania",
+      "documenti": [
+        {
+          "titolo": "Percorso regionale per l’avvio della terapia domiciliare",
+          "url": "https://www.regione.campania.it/sites/default/assets/asset/documents/ipharmazine-122021-211231.pdf#page=2"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043519038",
+        "043519040"
+      ],
+      "sedi": [
+        "sa-nocera",
+        "sa-scafati",
+        "sa-cava",
+        "sa-ravello",
+        "sa-eboli",
+        "sa-colliano",
+        "sa-buccino",
+        "sa-battipaglia",
+        "sa-salerno",
+        "sa-san-severino",
+        "sa-giffoni",
+        "sa-pontecagnano",
+        "sa-roccadaspide",
+        "sa-capaccio",
+        "sa-vallo",
+        "sa-agropoli",
+        "sa-sapri",
+        "sa-palinuro",
+        "sa-sala",
+        "avellino",
+        "av-ariano-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Kalydeco granulato · prosecuzione presso la farmacia della ASL di residenza",
+      "note": "Per la fibrosi cistica, dopo il primo ciclo la Regione assegna le consegne successive al servizio farmaceutico della ASL di residenza, secondo il piano del centro regionale.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/kalydeco-granulato-signed.pdf",
+      "edizione": "Nota Regione Campania",
+      "documenti": [
+        {
+          "titolo": "ASL Salerno · indirizzi e orari degli sportelli",
+          "url": "https://www.aslsalerno.it/pagina2494_dove-e-quando.html"
+        },
+        {
+          "titolo": "ASL Avellino · distribuzione diretta e distretti serviti",
+          "url": "https://www.aslavellino.it/index.php/it/azienda/l-amministrazione/servizi-centrali/area-sanitaria/u-o-c-farmacia"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "044202012",
+        "044202036",
+        "044202075",
+        "044202101",
+        "044202137"
+      ],
+      "sedi": [
+        "sa-eboli-farmacia",
+        "sa-polla-po",
+        "sa-sapri-po"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Primo ciclo di Jinarc · farmacia dell’ospedale che ha prescritto",
+      "note": "Per il rene policistico autosomico dominante, dopo visita specialistica o dimissione da uno dei presidi indicati, rivolgiti alla farmacia del presidio che ha emesso il piano terapeutico.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/jinarc-2020.pdf#page=2",
+      "edizione": "Nota Regione Campania · distribuzione diretta",
+      "documenti": [
+        {
+          "titolo": "ASL Salerno · elenco centri prescrittori, 6° aggiornamento 2026",
+          "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12651"
+        },
+        {
+          "titolo": "ASL Salerno · primo ciclo e modalità di ritiro",
+          "url": "https://www.aslsalerno.it/pagina2493_ritiro-farmaci-dispositivi-e-presidi-medici.html"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "038016010",
+        "038016022",
+        "038016034",
+        "038016046",
+        "038016059",
+        "038016073",
+        "038016085",
+        "038016097",
+        "038016109",
+        "038016111",
+        "042226050",
+        "042226086",
+        "042226112",
+        "042226151",
+        "042226175",
+        "042233027",
+        "042233054",
+        "042233080",
+        "042233116",
+        "042549016",
+        "042549030",
+        "042923021",
+        "042923045",
+        "042927018",
+        "042927020",
+        "042927032",
+        "042927044",
+        "042927057",
+        "042927069",
+        "042927071",
+        "042927083",
+        "043023035",
+        "043023062",
+        "043023098",
+        "043524026",
+        "043524065",
+        "043620018",
+        "043620020",
+        "043693011",
+        "043693023",
+        "043693050",
+        "043693062",
+        "043693086",
+        "043693100",
+        "043782022",
+        "043782046",
+        "043794027",
+        "043794041",
+        "044200018",
+        "044200020",
+        "044480022",
+        "044729034",
+        "044729046",
+        "045060011",
+        "045060023",
+        "045106022",
+        "045106046",
+        "045106061",
+        "045172107",
+        "045172121",
+        "045172145",
+        "045181017",
+        "045181029",
+        "045181031",
+        "045198025",
+        "045198049",
+        "045198052",
+        "045198064",
+        "045198076",
+        "045267010",
+        "045612013",
+        "045618030",
+        "045618042",
+        "045618055",
+        "045618067",
+        "045690017",
+        "045690029",
+        "045690056",
+        "045690068",
+        "045690070",
+        "046645014",
+        "046645026",
+        "046645038",
+        "047091107",
+        "047091121",
+        "047091145",
+        "047197013",
+        "047197037",
+        "047198015",
+        "047198027",
+        "048057018",
+        "048057057",
+        "048057071",
+        "048215014",
+        "048215026",
+        "048215040",
+        "048961015",
+        "048961027",
+        "048961039",
+        "049155017",
+        "049155031",
+        "049155043",
+        "049316019",
+        "049316033",
+        "049316058",
+        "049358068",
+        "049358106",
+        "049358118",
+        "049358132",
+        "049358169",
+        "049361013",
+        "049361025",
+        "049430034",
+        "049430046",
+        "049782016",
+        "049792029",
+        "049858018",
+        "049967019",
+        "050167028",
+        "050167042",
+        "050646013",
+        "050646025",
+        "050710019",
+        "050756016",
+        "050756028",
+        "050756030",
+        "050942061",
+        "051058028"
+      ],
+      "sedi": [
+        "na-pascale-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Primo ciclo oncologico o ematologico · sportello del Pascale",
+      "note": "Lo sportello di distribuzione esterna del Pascale consegna il primo ciclo di terapia domiciliare di fascia H con ricetta specialistica non ripetibile, quando il piano è emesso da un centro dell’istituto abilitato per il medicinale.",
+      "fonte": "https://newportal.istitutotumori.na.it/direzione-generale/direzione-sanitaria/sc-farmacia-ospedaliera/",
+      "edizione": "IRCCS Pascale · Farmacia ospedaliera",
+      "documenti": [
+        {
+          "titolo": "AIFA · centri abilitati al 27/11/2026",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        },
+        {
+          "titolo": "Procedura Pascale · ritiro alla dimissione",
+          "url": "https://newportal.istitutotumori.na.it/Portale/wp-content/uploads/POG-29-Corretta-gestione-dei-farmaci-LASA-Rev00-25.09.2020.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "051028049",
+        "051028126",
+        "051028203",
+        "051028280",
+        "051116010",
+        "051116034",
+        "051116059",
+        "051116073",
+        "051116111",
+        "051116150",
+        "051354037",
+        "051354049",
+        "051354076",
+        "051354088",
+        "051354114",
+        "051354126",
+        "051354153",
+        "051354165",
+        "051356020",
+        "051356069",
+        "051356107",
+        "051356145",
+        "051363048",
+        "051363087",
+        "051363125",
+        "051363164",
+        "051376059",
+        "051376061",
+        "051376111",
+        "051376123",
+        "051376174",
+        "051376186",
+        "051376236",
+        "051376248",
+        "051750038",
+        "051750154",
+        "051750279",
+        "051750394"
+      ],
+      "sedi": [
+        "na-pascale-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Pomalidomide per il mieloma · primo ciclo al Pascale",
+      "note": "Per il ritiro del primo ciclo con piano per il mieloma multiplo emesso dal Pascale, rivolgiti allo sportello di distribuzione esterna. La farmacia verifica la confezione autorizzata per il piano.",
+      "fonte": "https://newportal.istitutotumori.na.it/direzione-generale/direzione-sanitaria/sc-farmacia-ospedaliera/",
+      "edizione": "IRCCS Pascale · Farmacia ospedaliera",
+      "documenti": [
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        },
+        {
+          "titolo": "AIFA · centri abilitati al 27/11/2026",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "AIFA · formulazioni Viatris, Accord, Sandoz e Teva",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-16"
+        },
+        {
+          "titolo": "AIFA · formulazioni Glenmark",
+          "url": "https://www.aifa.gov.it/en/-/aggiornamento-registro-multifarmaco-ppp-farmaci-sottoposti-programma-prevenzione-gravidanza-1"
+        },
+        {
+          "titolo": "AIFA · formulazioni EG",
+          "url": "https://www.aifa.gov.it/en/-/aggiornamento-registro-multifarmaco-ppp-farmaci-sottoposti-programma-prevenzione-gravidanza"
+        },
+        {
+          "titolo": "AIFA · formulazioni Zentiva e lenalidomide Sandoz",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-17"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "051028049",
+        "051028126",
+        "051028203",
+        "051028280",
+        "051116010",
+        "051116034",
+        "051116059",
+        "051116073",
+        "051116111",
+        "051116150",
+        "051354037",
+        "051354049",
+        "051354076",
+        "051354088",
+        "051354114",
+        "051354126",
+        "051354153",
+        "051354165",
+        "051356020",
+        "051356069",
+        "051356107",
+        "051356145",
+        "051363048",
+        "051363087",
+        "051363125",
+        "051363164",
+        "051376059",
+        "051376061",
+        "051376111",
+        "051376123",
+        "051376174",
+        "051376186",
+        "051376236",
+        "051376248",
+        "051750038",
+        "051750154",
+        "051750279",
+        "051750394"
+      ],
+      "sedi": [
+        "na3-53",
+        "na3-57",
+        "na3-58"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Pomalidomide per il mieloma · farmacia del distretto ASL Napoli 3 Sud",
+      "note": "Per la prosecuzione domiciliare quando il piano assegna la distribuzione diretta alla farmacia del distretto di residenza. Questi sportelli sono pubblicati dall’ASL per la distribuzione dei farmaci di fascia H agli assistiti aventi diritto.",
+      "fonte": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud",
+      "edizione": "ASL Napoli 3 Sud · assistenza farmaceutica distrettuale",
+      "documenti": [
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        },
+        {
+          "titolo": "AIFA · formulazioni Viatris, Accord, Sandoz e Teva",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-16"
+        },
+        {
+          "titolo": "AIFA · formulazioni Glenmark",
+          "url": "https://www.aifa.gov.it/en/-/aggiornamento-registro-multifarmaco-ppp-farmaci-sottoposti-programma-prevenzione-gravidanza-1"
+        },
+        {
+          "titolo": "AIFA · formulazioni EG",
+          "url": "https://www.aifa.gov.it/en/-/aggiornamento-registro-multifarmaco-ppp-farmaci-sottoposti-programma-prevenzione-gravidanza"
+        },
+        {
+          "titolo": "AIFA · formulazioni Zentiva e lenalidomide Sandoz",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-17"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "051028049",
+        "051028126",
+        "051028203",
+        "051028280",
+        "051116010",
+        "051116034",
+        "051116059",
+        "051116073",
+        "051116111",
+        "051116150",
+        "051354037",
+        "051354049",
+        "051354076",
+        "051354088",
+        "051354114",
+        "051354126",
+        "051354153",
+        "051354165",
+        "051356020",
+        "051356069",
+        "051356107",
+        "051356145",
+        "051363048",
+        "051363087",
+        "051363125",
+        "051363164",
+        "051376059",
+        "051376061",
+        "051376111",
+        "051376123",
+        "051376174",
+        "051376186",
+        "051376236",
+        "051376248",
+        "051750038",
+        "051750154",
+        "051750279",
+        "051750394"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Pomalidomide per il mieloma · farmacia territoriale ASL Benevento",
+      "note": "Per i residenti assistiti dall’ASL Benevento in continuità con il piano specialistico, quando la consegna successiva alla dimissione è assegnata alla farmacia territoriale. Rivolgiti al punto che serve il tuo distretto.",
+      "fonte": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica",
+      "edizione": "ASL Benevento · assistenza farmaceutica",
+      "documenti": [
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        },
+        {
+          "titolo": "AIFA · formulazioni Viatris, Accord, Sandoz e Teva",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-16"
+        },
+        {
+          "titolo": "AIFA · formulazioni Glenmark",
+          "url": "https://www.aifa.gov.it/en/-/aggiornamento-registro-multifarmaco-ppp-farmaci-sottoposti-programma-prevenzione-gravidanza-1"
+        },
+        {
+          "titolo": "AIFA · formulazioni EG",
+          "url": "https://www.aifa.gov.it/en/-/aggiornamento-registro-multifarmaco-ppp-farmaci-sottoposti-programma-prevenzione-gravidanza"
+        },
+        {
+          "titolo": "AIFA · formulazioni Zentiva e lenalidomide Sandoz",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-17"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "045986039",
+        "045986080",
+        "045986130",
+        "045986181",
+        "045986231",
+        "048350021",
+        "048350045",
+        "048350084",
+        "048350108",
+        "048350122",
+        "048350146",
+        "048750044",
+        "048750083",
+        "048750107",
+        "048750145",
+        "049522042"
+      ],
+      "sedi": [
+        "na-pascale-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Lenalidomide per il mieloma · primo ciclo al Pascale",
+      "note": "Per il ritiro del primo ciclo con piano per il mieloma multiplo emesso dal Pascale, rivolgiti allo sportello di distribuzione esterna. La farmacia verifica la confezione autorizzata per il piano.",
+      "fonte": "https://newportal.istitutotumori.na.it/direzione-generale/direzione-sanitaria/sc-farmacia-ospedaliera/",
+      "edizione": "IRCCS Pascale · Farmacia ospedaliera",
+      "documenti": [
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        },
+        {
+          "titolo": "AIFA · centri abilitati al 27/11/2026",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "AIFA · lenalidomide OLPHA",
+          "url": "https://www.aifa.gov.it/en/-/aggiornamento-registro-multifarmaco-ppp-farmaci-sottoposti-a-programma-prevenzione-gravidanza-lenalidomide"
+        },
+        {
+          "titolo": "AIFA · lenalidomide Zentiva",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-1"
+        },
+        {
+          "titolo": "AIFA · lenalidomide Sandoz",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-17"
+        },
+        {
+          "titolo": "AIFA · prescrizione dei generici nel registro PPP",
+          "url": "https://www.aifa.gov.it/-/modifica-registri-darzalex-/-empliciti-/-kyprolis-/-ninlaro"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "045986039",
+        "045986080",
+        "045986130",
+        "045986181",
+        "045986231",
+        "048350021",
+        "048350045",
+        "048350084",
+        "048350108",
+        "048350122",
+        "048350146",
+        "048750044",
+        "048750083",
+        "048750107",
+        "048750145",
+        "049522042"
+      ],
+      "sedi": [
+        "na3-53",
+        "na3-57",
+        "na3-58"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Lenalidomide per il mieloma · farmacia del distretto ASL Napoli 3 Sud",
+      "note": "Per la prosecuzione domiciliare quando il piano assegna la distribuzione diretta alla farmacia del distretto di residenza. Questi sportelli sono pubblicati dall’ASL per la distribuzione dei farmaci di fascia H agli assistiti aventi diritto.",
+      "fonte": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud",
+      "edizione": "ASL Napoli 3 Sud · assistenza farmaceutica distrettuale",
+      "documenti": [
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        },
+        {
+          "titolo": "AIFA · lenalidomide OLPHA",
+          "url": "https://www.aifa.gov.it/en/-/aggiornamento-registro-multifarmaco-ppp-farmaci-sottoposti-a-programma-prevenzione-gravidanza-lenalidomide"
+        },
+        {
+          "titolo": "AIFA · lenalidomide Zentiva",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-1"
+        },
+        {
+          "titolo": "AIFA · lenalidomide Sandoz",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-17"
+        },
+        {
+          "titolo": "AIFA · prescrizione dei generici nel registro PPP",
+          "url": "https://www.aifa.gov.it/-/modifica-registri-darzalex-/-empliciti-/-kyprolis-/-ninlaro"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "045986039",
+        "045986080",
+        "045986130",
+        "045986181",
+        "045986231",
+        "048350021",
+        "048350045",
+        "048350084",
+        "048350108",
+        "048350122",
+        "048350146",
+        "048750044",
+        "048750083",
+        "048750107",
+        "048750145",
+        "049522042"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Lenalidomide per il mieloma · farmacia territoriale ASL Benevento",
+      "note": "Per i residenti assistiti dall’ASL Benevento in continuità con il piano specialistico, quando la consegna successiva alla dimissione è assegnata alla farmacia territoriale. Rivolgiti al punto che serve il tuo distretto.",
+      "fonte": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica",
+      "edizione": "ASL Benevento · assistenza farmaceutica",
+      "documenti": [
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        },
+        {
+          "titolo": "AIFA · lenalidomide OLPHA",
+          "url": "https://www.aifa.gov.it/en/-/aggiornamento-registro-multifarmaco-ppp-farmaci-sottoposti-a-programma-prevenzione-gravidanza-lenalidomide"
+        },
+        {
+          "titolo": "AIFA · lenalidomide Zentiva",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-1"
+        },
+        {
+          "titolo": "AIFA · lenalidomide Sandoz",
+          "url": "https://www.aifa.gov.it/-/aggiornamento-registro-multifarmaco-ppp-per-i-farmaci-sottoposti-a-programma-di-prevenzione-della-gravidanza-17"
+        },
+        {
+          "titolo": "AIFA · prescrizione dei generici nel registro PPP",
+          "url": "https://www.aifa.gov.it/-/modifica-registri-darzalex-/-empliciti-/-kyprolis-/-ninlaro"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "035609027",
+        "035609041",
+        "036982015",
+        "036982039",
+        "038528028",
+        "038528042",
+        "039598026",
+        "042590051",
+        "042590125",
+        "043079021",
+        "043079045",
+        "043174022",
+        "043333018",
+        "043333044",
+        "043333057",
+        "043333071",
+        "043333083",
+        "043333107",
+        "043333119",
+        "043333133",
+        "043333145",
+        "043919024",
+        "043919063",
+        "044094011",
+        "044094023",
+        "044204042",
+        "044204093",
+        "044615033",
+        "044673034",
+        "044876050",
+        "044876187",
+        "044887026",
+        "044887038",
+        "044887040",
+        "044887053",
+        "044887065",
+        "044887077",
+        "044887089",
+        "044887091",
+        "044887103",
+        "045112036",
+        "045184049",
+        "045248046",
+        "046559023",
+        "046559047",
+        "047049061",
+        "047049147",
+        "048081018",
+        "048081032",
+        "048211027",
+        "051889044"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ischia",
+        "na2-38",
+        "na3-34",
+        "na3-53",
+        "na3-55",
+        "na3-56",
+        "na3-57",
+        "na3-58",
+        "na3-59"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Ipertensione arteriosa polmonare idiopatica · farmacia del distretto",
+      "note": "Se il piano del presidio della rete prevede la distribuzione diretta di questa confezione per l’ipertensione arteriosa polmonare idiopatica, rivolgiti alla farmacia della tua ASL. Lo sportello dipende dal distretto di residenza.",
+      "fonte": "https://www.ospedalideicolli.it/malattie-rare-campania/wp-content/uploads/sites/2/2021/01/Ipertensione-polmonare-arteriosa-idiopatica.pdf#page=25",
+      "edizione": "Regione Campania · percorso di distribuzione",
+      "documenti": [
+        {
+          "titolo": "Medicinali per il trattamento · protocollo regionale",
+          "url": "https://www.ospedalideicolli.it/malattie-rare-campania/wp-content/uploads/sites/2/2021/01/Ipertensione-polmonare-arteriosa-idiopatica.pdf#page=22"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        },
+        {
+          "titolo": "ASL Benevento · quattro punti di distribuzione diretta",
+          "url": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica"
+        },
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale per gli assistiti",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "ASL Napoli 3 Sud · sportelli e farmaci di fascia H, A-PHT e malattie rare",
+          "url": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "035609027",
+        "035609041",
+        "036982015",
+        "038528028",
+        "038528042",
+        "039598026",
+        "042590051",
+        "042590125",
+        "043079021",
+        "043079045",
+        "043174022",
+        "043333018",
+        "043333044",
+        "043333057",
+        "043333071",
+        "043333083",
+        "043333107",
+        "043333119",
+        "043333133",
+        "043333145",
+        "043919024",
+        "043919063",
+        "044094011",
+        "044094023",
+        "044204042",
+        "044204093",
+        "044615033",
+        "044673034",
+        "044876050",
+        "044876187",
+        "045112036",
+        "045184049",
+        "045248046",
+        "046559023",
+        "046559047",
+        "047049061",
+        "047049147",
+        "048081018",
+        "048081032",
+        "048211027",
+        "051889044"
+      ],
+      "sedi": [
+        "na-monaldi-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Ipertensione arteriosa polmonare idiopatica · primo ciclo al Monaldi",
+      "note": "Per un piano emesso da un centro autorizzato del Monaldi, lo sportello consegna i farmaci del proprio prontuario dopo visita o dimissione, secondo le indicazioni del reparto.",
+      "fonte": "https://www.ospedalideicolli.it/farmacia/",
+      "edizione": "AORN Ospedali dei Colli · Farmacia Monaldi",
+      "documenti": [
+        {
+          "titolo": "Prontuario terapeutico · terapie per IAP",
+          "url": "https://www.ospedalideicolli.it/wp-content/uploads/PTO-COLLI-2019.pdf#page=12"
+        },
+        {
+          "titolo": "Regione Campania · centri della rete",
+          "url": "https://www.ospedalideicolli.it/malattie-rare-campania/wp-content/uploads/sites/2/2021/01/Ipertensione-polmonare-arteriosa-idiopatica.pdf#page=21"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "037421118",
+        "037421144",
+        "037421171"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ischia",
+        "na2-38"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Exjade per la talassemia · farmacia territoriale",
+      "note": "Il servizio farmaceutico della ASL consegna le terapie per il morbo di Cooley agli assistiti aventi diritto. Presenta il piano del centro per il sovraccarico di ferro nella talassemia allo sportello competente per il tuo distretto.",
+      "fonte": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica",
+      "edizione": "ASL Benevento e ASL Napoli 2 Nord · distribuzione diretta",
+      "documenti": [
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale per gli assistiti",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "EMA · indicazione autorizzata per la talassemia",
+          "url": "https://www.ema.europa.eu/it/medicines/human/EPAR/exjade"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "034525016",
+        "034525028",
+        "034525042"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ischia",
+        "na2-38"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Ferriprox per la talassemia · farmacia territoriale",
+      "note": "Il servizio farmaceutico della ASL consegna le terapie per il morbo di Cooley agli assistiti aventi diritto. Presenta il piano del centro per il sovraccarico di ferro nella talassemia allo sportello competente per il tuo distretto.",
+      "fonte": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica",
+      "edizione": "ASL Benevento e ASL Napoli 2 Nord · distribuzione diretta",
+      "documenti": [
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale per gli assistiti",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "EMA · indicazione autorizzata per la talassemia",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/ferriprox"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "048432025",
+        "048432064",
+        "048432102"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ischia",
+        "na2-38"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Deferasirox Accord per la talassemia · farmacia territoriale",
+      "note": "Il servizio farmaceutico della ASL consegna le terapie per il morbo di Cooley agli assistiti aventi diritto. Presenta il piano del centro per il sovraccarico di ferro nella talassemia allo sportello competente per il tuo distretto.",
+      "fonte": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica",
+      "edizione": "ASL Benevento e ASL Napoli 2 Nord · distribuzione diretta",
+      "documenti": [
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale per gli assistiti",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "EMA · indicazione autorizzata per la talassemia",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/deferasirox-accord"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "048252011",
+        "048252062",
+        "048252112"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ischia",
+        "na2-38"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Deferasirox Mylan per la talassemia · farmacia territoriale",
+      "note": "Il servizio farmaceutico della ASL consegna le terapie per il morbo di Cooley agli assistiti aventi diritto. Presenta il piano del centro per il sovraccarico di ferro nella talassemia allo sportello competente per il tuo distretto.",
+      "fonte": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica",
+      "edizione": "ASL Benevento e ASL Napoli 2 Nord · distribuzione diretta",
+      "documenti": [
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale per gli assistiti",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "EMA · indicazione autorizzata per la talassemia",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/deferasirox-mylan"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043519053",
+        "048984013"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ischia",
+        "na2-38",
+        "na3-34",
+        "na3-53",
+        "na3-55",
+        "na3-56",
+        "na3-57",
+        "na3-58",
+        "na3-59"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Kaftrio e Kalydeco per la fibrosi cistica · sportelli ASL di residenza",
+      "note": "Dopo il primo ciclo, la Regione assegna la prosecuzione al servizio farmaceutico territoriale di residenza. Il piano del centro regionale identifica la confezione prescritta e l’ASL indica lo sportello competente.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/kaftrio-signed.pdf#page=2",
+      "edizione": "Regione Campania · nota di dispensazione",
+      "documenti": [
+        {
+          "titolo": "ASL Benevento · quattro punti di distribuzione diretta",
+          "url": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica"
+        },
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale per gli assistiti",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "ASL Napoli 3 Sud · sportelli e farmaci di fascia H, A-PHT e malattie rare",
+          "url": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043519053",
+        "047307018"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ischia",
+        "na2-38",
+        "na3-34",
+        "na3-53",
+        "na3-55",
+        "na3-56",
+        "na3-57",
+        "na3-58",
+        "na3-59"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Symkevi e Kalydeco per la fibrosi cistica · sportelli ASL di residenza",
+      "note": "Dopo il primo ciclo, la Regione assegna la prosecuzione al servizio farmaceutico territoriale di residenza. Il piano del centro regionale identifica la confezione prescritta e l’ASL indica lo sportello competente.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/symkevi-signed.pdf#page=2",
+      "edizione": "Regione Campania · nota di dispensazione",
+      "documenti": [
+        {
+          "titolo": "ASL Benevento · quattro punti di distribuzione diretta",
+          "url": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica"
+        },
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale per gli assistiti",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "ASL Napoli 3 Sud · sportelli e farmaci di fascia H, A-PHT e malattie rare",
+          "url": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "044560047",
+        "044560050",
+        "044560062"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ischia",
+        "na2-38",
+        "na3-34",
+        "na3-53",
+        "na3-55",
+        "na3-56",
+        "na3-57",
+        "na3-58",
+        "na3-59"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Orkambi per la fibrosi cistica · sportelli ASL di residenza",
+      "note": "Dopo il primo ciclo, la Regione assegna la prosecuzione al servizio farmaceutico territoriale di residenza. Il piano del centro regionale identifica la confezione prescritta e l’ASL indica lo sportello competente.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/orkambi-signed.pdf#page=2",
+      "edizione": "Regione Campania · nota di dispensazione",
+      "documenti": [
+        {
+          "titolo": "ASL Benevento · quattro punti di distribuzione diretta",
+          "url": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica"
+        },
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale per gli assistiti",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "ASL Napoli 3 Sud · sportelli e farmaci di fascia H, A-PHT e malattie rare",
+          "url": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "043519038",
+        "043519040"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ischia",
+        "na2-38",
+        "na3-34",
+        "na3-53",
+        "na3-55",
+        "na3-56",
+        "na3-57",
+        "na3-58",
+        "na3-59"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Kalydeco granulato per la fibrosi cistica · sportelli ASL di residenza",
+      "note": "Dopo il primo ciclo, la Regione assegna la prosecuzione al servizio farmaceutico territoriale di residenza. Il piano del centro regionale identifica la confezione prescritta e l’ASL indica lo sportello competente.",
+      "fonte": "https://www.regione.campania.it/sites/default/assets/asset/documents/kalydeco-granulato-signed.pdf#page=2",
+      "edizione": "Regione Campania · nota di dispensazione",
+      "documenti": [
+        {
+          "titolo": "ASL Benevento · quattro punti di distribuzione diretta",
+          "url": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica"
+        },
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale per gli assistiti",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "ASL Napoli 3 Sud · sportelli e farmaci di fascia H, A-PHT e malattie rare",
+          "url": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "041663030",
+        "051912018"
+      ],
+      "sedi": [
+        "na-monaldi-farmacia",
+        "av-moscati-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Amiloidosi cardiaca da transtiretina · farmacia del centro per il primo ciclo",
+      "note": "Per il primo ciclo domiciliare con piano di un centro abilitato del Monaldi o del Moscati di Avellino. La farmacia del presidio verifica la confezione indicata nel piano.",
+      "fonte": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=233082&DOCUMENT_ID=00152307#page=64",
+      "edizione": "Regione Campania · PDTA amiloidosi",
+      "documenti": [
+        {
+          "titolo": "Regione Campania · presidi della rete e terapie",
+          "url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=233082&DOCUMENT_ID=00152307#page=51"
+        },
+        {
+          "titolo": "AIFA · centri abilitati al 27/11/2026",
+          "url": "https://www.aifa.gov.it/strutture-sanitarie-abilitate-dagli-approvatori-regionali2"
+        },
+        {
+          "titolo": "AIFA · riclassificazione e AIC di Beyonttra",
+          "url": "https://www.aifa.gov.it/documents/20142/847786/Determina_Pres-1540-2025_BEYONTTRA.pdf#page=3"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "041663016",
+        "041663030",
+        "051912018"
+      ],
+      "sedi": [
+        "bn-benevento",
+        "bn-cerreto",
+        "bn-morcone",
+        "bn-santagata",
+        "ischia",
+        "na2-38",
+        "na3-34",
+        "na3-53",
+        "na3-55",
+        "na3-56",
+        "na3-57",
+        "na3-58",
+        "na3-59"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Amiloidosi da transtiretina · prosecuzione presso la farmacia territoriale",
+      "note": "Dopo il primo ciclo, il PDTA assegna le consegne successive dei farmaci di fascia H per uso domiciliare alla farmacia territoriale della ASL di appartenenza. Rivolgiti allo sportello del tuo distretto.",
+      "fonte": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=233082&DOCUMENT_ID=00152307#page=64",
+      "edizione": "Regione Campania · PDTA amiloidosi",
+      "documenti": [
+        {
+          "titolo": "Regione Campania · terapie per l’amiloidosi da transtiretina",
+          "url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=233082&DOCUMENT_ID=00152307#page=54"
+        },
+        {
+          "titolo": "AIFA · riclassificazione e AIC di Beyonttra",
+          "url": "https://www.aifa.gov.it/documents/20142/847786/Determina_Pres-1540-2025_BEYONTTRA.pdf#page=3"
+        },
+        {
+          "titolo": "ASL Benevento · quattro punti di distribuzione diretta",
+          "url": "https://www.aslbenevento.it/unita-operativa/assistenza-farmaceutica"
+        },
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale per gli assistiti",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "ASL Napoli 3 Sud · sportelli e farmaci di fascia H, A-PHT e malattie rare",
+          "url": "https://www.aslnapoli3sud.it/it/dipartimento-farmaceutico/u.o.c.-assistenza-farmaceutica-distrettuale-area-sud"
+        },
+        {
+          "titolo": "AIFA · elenco delle confezioni commercializzate",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "048984013",
+        "048984025",
+        "048984037",
+        "048984049"
+      ],
+      "sedi": [
+        "federico"
+      ],
+      "tipo": "percorso",
+      "note": "La determina AIFA inserisce il medicinale nel percorso del Prontuario ospedale-territorio. Il Federico II è il centro regionale di riferimento per la fibrosi cistica: contattalo per sapere quale farmacia eroga la confezione secondo il tuo piano.",
+      "fonte": "https://www.aifa.gov.it/documents/20142/961234/Determina_Pres-168-2026_KAFTRIO-ivacaftor-tezacaftor-elexacaftor.pdf#page=5",
+      "edizione": "12/02/2026"
+    },
+    {
+      "aic": [
+        "026844098",
+        "026844163",
+        "026844175",
+        "026844187",
+        "026844199",
+        "026844201",
+        "026844213",
+        "026844225",
+        "026844237",
+        "026844249",
+        "026844252",
+        "026844264",
+        "026844276",
+        "026844340",
+        "026844353",
+        "026844365",
+        "026844377",
+        "026863148",
+        "026863151",
+        "026863163",
+        "026863175",
+        "026863187",
+        "026863199",
+        "026962047",
+        "026962050",
+        "026962062",
+        "027772033",
+        "027772096",
+        "027772108",
+        "027772110",
+        "027772122",
+        "027865106",
+        "027865118",
+        "029552027",
+        "029552039",
+        "033306061",
+        "033306073",
+        "034506028",
+        "034527010",
+        "034527034",
+        "034527059",
+        "034527073",
+        "034527097",
+        "034527109",
+        "034527111",
+        "034527123",
+        "034527135",
+        "034527147",
+        "034527150",
+        "034527162",
+        "034527174",
+        "034527186",
+        "034527198",
+        "034527200",
+        "034527212",
+        "034527224",
+        "034527236",
+        "034527248",
+        "035219017",
+        "035219029",
+        "035410075",
+        "035410226",
+        "035683034",
+        "035683046",
+        "035683061",
+        "035683085",
+        "036560011",
+        "037106010",
+        "037106022",
+        "037106034",
+        "037106046",
+        "037106059",
+        "037106061",
+        "037106073",
+        "037106085",
+        "037106097",
+        "037106109",
+        "037106111",
+        "037106123",
+        "037106135",
+        "037106147",
+        "037106150",
+        "037106162",
+        "037106174",
+        "037106186",
+        "039125012",
+        "039125024",
+        "039125036",
+        "039125048",
+        "039125051",
+        "039125063",
+        "039125075",
+        "039125087",
+        "039481015",
+        "039481054",
+        "039481092",
+        "039481104",
+        "039481128",
+        "040158014",
+        "040158026",
+        "040158038",
+        "040158040",
+        "040158053",
+        "040158077",
+        "040158089",
+        "040158091",
+        "040158103",
+        "040158115",
+        "040158127",
+        "043615018",
+        "043615020",
+        "043615032",
+        "043615044",
+        "043615057",
+        "043615069",
+        "043615071",
+        "043615083",
+        "043615119",
+        "043615121",
+        "043615133",
+        "043615145",
+        "043615172",
+        "043615184",
+        "043615196",
+        "043615208",
+        "043615210",
+        "043615222",
+        "043615234",
+        "043615246",
+        "043615259",
+        "043615261",
+        "043615273",
+        "043615285",
+        "043615297",
+        "043615309",
+        "043615311",
+        "043615323",
+        "043615335",
+        "043615347",
+        "043615350",
+        "043615362",
+        "045253010",
+        "045253022",
+        "051594012"
+      ],
+      "sedi": [],
+      "tipo": "condizionale",
+      "note": "La Regione prevede la distribuzione diretta per le indicazioni della legge 648/96 e per quelle negli elenchi di uso consolidato. Chiedi al servizio farmaceutico della tua ASL se la prescrizione rientra in questo percorso e dove ritirarla.",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/377655/ELENCO%2BFARMACI%2BDPC%2Bal%2B02-2026.pdf/1b3dc12d-93c1-be7d-a2ef-6c67d6331157?t=1771840065974",
+      "edizione": "Febbraio 2026"
+    },
+    {
+      "aic": [
+        "037221076",
+        "037221088"
+      ],
+      "sedi": [],
+      "tipo": "condizionale",
+      "note": "La Regione prevede la distribuzione diretta del medicinale originatore nei casi opportunamente documentati. Il servizio farmaceutico ASL verifica i requisiti e indica la sede.",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/377655/ELENCO%2BFARMACI%2BDPC%2Bal%2B02-2026.pdf/1b3dc12d-93c1-be7d-a2ef-6c67d6331157?t=1771840065974#page=7",
+      "edizione": "Febbraio 2026"
+    },
+    {
+      "aic": [
+        "044648044"
+      ],
+      "sedi": [],
+      "tipo": "condizionale",
+      "note": "Per la confezione da tre penne il documento regionale prevede la distribuzione diretta per EGPA e HES. Chiedi al servizio farmaceutico ASL dove ritirarla con il tuo piano.",
+      "fonte": "https://www.aslnapoli1centro.it/documents/20121/377655/ELENCO%2BFARMACI%2BDPC%2Bal%2B02-2026.pdf/1b3dc12d-93c1-be7d-a2ef-6c67d6331157?t=1771840065974#page=10",
+      "edizione": "Febbraio 2026"
+    },
+    {
+      "aic": [
+        "045494022"
+      ],
+      "sedi": [
+        "cotugno"
+      ],
+      "tipo": "percorso",
+      "note": "L’ospedale documenta l’erogazione di antivirali per l’epatite C nel 2024. Il documento riporta il gruppo terapeutico. Chiedi alla farmacia se gestisce questo AIC per il tuo piano.",
+      "fonte": "https://www.ospedalideicolli.it/wp-content/themes/whitelight/xml/pubblicazione/DL33/Allegati/34021.pdf#page=35",
+      "edizione": "Attività 2024"
+    },
+    {
+      "aic": [
+        "023308188",
+        "023564216",
+        "023564228",
+        "024744070",
+        "024748042",
+        "025841089",
+        "025841103",
+        "026600078",
+        "026600080",
+        "028687010",
+        "028687022",
+        "028687034",
+        "029250077",
+        "029250089",
+        "029447087",
+        "029447099",
+        "029447101",
+        "029447113",
+        "033535055",
+        "033535067",
+        "033535079",
+        "033535081",
+        "033657038",
+        "033866043",
+        "033866056",
+        "033866068",
+        "033866070",
+        "034421038",
+        "034421040",
+        "034421053",
+        "034421065",
+        "034421077",
+        "034421089",
+        "036160152",
+        "036160164",
+        "036160176",
+        "036160188",
+        "036160190",
+        "036160202",
+        "037148032",
+        "038324036",
+        "038541025",
+        "038541037",
+        "039385036",
+        "039385048",
+        "040092025",
+        "040112056",
+        "040112068",
+        "041649017",
+        "041649029",
+        "041799038",
+        "043034014",
+        "043153016",
+        "043153028",
+        "043153030",
+        "043153042",
+        "043153055",
+        "043153067",
+        "043534015",
+        "043534027",
+        "043534039",
+        "043534041",
+        "043534054",
+        "043534066",
+        "043534080",
+        "043796010",
+        "043796022",
+        "043796034",
+        "043796046",
+        "043796059",
+        "044563017",
+        "044563029",
+        "044563056",
+        "044563068",
+        "044563070",
+        "044563082",
+        "044726040",
+        "044726089",
+        "044726103",
+        "044726127",
+        "044726141",
+        "044726166",
+        "044888016",
+        "044888028",
+        "044888030",
+        "044888042",
+        "044888055",
+        "044891024",
+        "044891036",
+        "044891048",
+        "045255027",
+        "045255039",
+        "045255041",
+        "045255054",
+        "045255078",
+        "045488018",
+        "045488020",
+        "045488032",
+        "045936022",
+        "045936061",
+        "045936109",
+        "045936147",
+        "046130011",
+        "046130023",
+        "046130035",
+        "046130047",
+        "046130062",
+        "047418025",
+        "047418037",
+        "047418049",
+        "047418052",
+        "047418114",
+        "048083012",
+        "048083024",
+        "048083036",
+        "048083048",
+        "048083051",
+        "048083063",
+        "050298013",
+        "050298025",
+        "050298037"
+      ],
+      "sedi": [
+        "sa-ruggi-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Malattie emorragiche congenite · prima consegna al Ruggi",
+      "note": "Per la prima consegna della terapia domiciliare prescritta dal centro per adulti di questo presidio. Lo sportello consegna la confezione indicata nel piano terapeutico della rete MEC. Le consegne successive spettano alla farmacia territoriale di residenza.",
+      "fonte": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=13",
+      "edizione": "Regione Campania · protocollo MEC, § 4.1",
+      "documenti": [
+        {
+          "titolo": "Regione Campania · rete dei centri MEC",
+          "url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=225309&DOCUMENT_ID=00147528"
+        },
+        {
+          "titolo": "Presidio · sede del centro MEC",
+          "url": "https://sangiovannieruggi.patisweb.it/media/sangiovannieruggi/file_archive/Servizi%20Erogati/Carta%20dei%20Servizi/URP-Carta%20dei%20servizi%202024.pdf#page=34"
+        },
+        {
+          "titolo": "Presidio · sede della farmacia",
+          "url": "https://sangiovannieruggi.patisweb.it/page/40/details/10078/farmacia-aziendale.html"
+        },
+        {
+          "titolo": "Regione Campania · principi attivi del protocollo MEC",
+          "url": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=6"
+        },
+        {
+          "titolo": "Regione Campania · ATC del piano terapeutico SINFONIA MEC",
+          "url": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=16"
+        },
+        {
+          "titolo": "AIFA · confezioni e codici AIC commercializzati",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "023308188",
+        "023564216",
+        "023564228",
+        "024744070",
+        "024748042",
+        "025841089",
+        "025841103",
+        "026600078",
+        "026600080",
+        "028687010",
+        "028687022",
+        "028687034",
+        "029250077",
+        "029250089",
+        "029447087",
+        "029447099",
+        "029447101",
+        "029447113",
+        "033535055",
+        "033535067",
+        "033535079",
+        "033535081",
+        "033657038",
+        "033866043",
+        "033866056",
+        "033866068",
+        "033866070",
+        "034421038",
+        "034421040",
+        "034421053",
+        "034421065",
+        "034421077",
+        "034421089",
+        "036160152",
+        "036160164",
+        "036160176",
+        "036160188",
+        "036160190",
+        "036160202",
+        "037148032",
+        "038324036",
+        "038541025",
+        "038541037",
+        "039385036",
+        "039385048",
+        "040092025",
+        "040112056",
+        "040112068",
+        "041649017",
+        "041649029",
+        "041799038",
+        "043034014",
+        "043153016",
+        "043153028",
+        "043153030",
+        "043153042",
+        "043153055",
+        "043153067",
+        "043534015",
+        "043534027",
+        "043534039",
+        "043534041",
+        "043534054",
+        "043534066",
+        "043534080",
+        "043796010",
+        "043796022",
+        "043796034",
+        "043796046",
+        "043796059",
+        "044563017",
+        "044563029",
+        "044563056",
+        "044563068",
+        "044563070",
+        "044563082",
+        "044726040",
+        "044726089",
+        "044726103",
+        "044726127",
+        "044726141",
+        "044726166",
+        "044888016",
+        "044888028",
+        "044888030",
+        "044888042",
+        "044888055",
+        "044891024",
+        "044891036",
+        "044891048",
+        "045255027",
+        "045255039",
+        "045255041",
+        "045255054",
+        "045255078",
+        "045488018",
+        "045488020",
+        "045488032",
+        "045936022",
+        "045936061",
+        "045936109",
+        "045936147",
+        "046130011",
+        "046130023",
+        "046130035",
+        "046130047",
+        "046130062",
+        "047418025",
+        "047418037",
+        "047418049",
+        "047418052",
+        "047418114",
+        "048083012",
+        "048083024",
+        "048083036",
+        "048083048",
+        "048083051",
+        "048083063",
+        "050298013",
+        "050298025",
+        "050298037"
+      ],
+      "sedi": [
+        "av-moscati-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Malattie emorragiche congenite · prima consegna al Moscati di Avellino",
+      "note": "Per la prima consegna della terapia domiciliare prescritta dal centro per adulti di questo presidio. Lo sportello consegna la confezione indicata nel piano terapeutico della rete MEC. Le consegne successive spettano alla farmacia territoriale di residenza.",
+      "fonte": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=13",
+      "edizione": "Regione Campania · protocollo MEC, § 4.1",
+      "documenti": [
+        {
+          "titolo": "Regione Campania · rete dei centri MEC",
+          "url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=225309&DOCUMENT_ID=00147528"
+        },
+        {
+          "titolo": "Presidio · sede del centro MEC",
+          "url": "https://www.malattierare.gov.it/centri_cura/per_malattia/216/8737"
+        },
+        {
+          "titolo": "Presidio · sede della farmacia",
+          "url": "https://www.aornmoscati.it/wp-content/uploads/2025/04/ALLEGATO-B1-1.pdf#page=10"
+        },
+        {
+          "titolo": "Regione Campania · principi attivi del protocollo MEC",
+          "url": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=6"
+        },
+        {
+          "titolo": "Regione Campania · ATC del piano terapeutico SINFONIA MEC",
+          "url": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=16"
+        },
+        {
+          "titolo": "AIFA · confezioni e codici AIC commercializzati",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "023308188",
+        "023564216",
+        "023564228",
+        "024744070",
+        "024748042",
+        "025841089",
+        "025841103",
+        "026600078",
+        "026600080",
+        "028687010",
+        "028687022",
+        "028687034",
+        "029250077",
+        "029250089",
+        "029447087",
+        "029447099",
+        "029447101",
+        "029447113",
+        "033535055",
+        "033535067",
+        "033535079",
+        "033535081",
+        "033657038",
+        "033866043",
+        "033866056",
+        "033866068",
+        "033866070",
+        "034421038",
+        "034421040",
+        "034421053",
+        "034421065",
+        "034421077",
+        "034421089",
+        "036160152",
+        "036160164",
+        "036160176",
+        "036160188",
+        "036160190",
+        "036160202",
+        "037148032",
+        "038324036",
+        "038541025",
+        "038541037",
+        "039385036",
+        "039385048",
+        "040092025",
+        "040112056",
+        "040112068",
+        "041649017",
+        "041649029",
+        "041799038",
+        "043034014",
+        "043153016",
+        "043153028",
+        "043153030",
+        "043153042",
+        "043153055",
+        "043153067",
+        "043534015",
+        "043534027",
+        "043534039",
+        "043534041",
+        "043534054",
+        "043534066",
+        "043534080",
+        "043796010",
+        "043796022",
+        "043796034",
+        "043796046",
+        "043796059",
+        "044563017",
+        "044563029",
+        "044563056",
+        "044563068",
+        "044563070",
+        "044563082",
+        "044726040",
+        "044726089",
+        "044726103",
+        "044726127",
+        "044726141",
+        "044726166",
+        "044888016",
+        "044888028",
+        "044888030",
+        "044888042",
+        "044888055",
+        "044891024",
+        "044891036",
+        "044891048",
+        "045255027",
+        "045255039",
+        "045255041",
+        "045255054",
+        "045255078",
+        "045488018",
+        "045488020",
+        "045488032",
+        "045936022",
+        "045936061",
+        "045936109",
+        "045936147",
+        "046130011",
+        "046130023",
+        "046130035",
+        "046130047",
+        "046130062",
+        "047418025",
+        "047418037",
+        "047418049",
+        "047418052",
+        "047418114",
+        "048083012",
+        "048083024",
+        "048083036",
+        "048083048",
+        "048083051",
+        "048083063",
+        "050298013",
+        "050298025",
+        "050298037"
+      ],
+      "sedi": [
+        "na-pausilipon-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Malattie emorragiche congenite · prima consegna al Pausilipon",
+      "note": "Per la prima consegna della terapia domiciliare prescritta dal centro pediatrico di questo presidio. Lo sportello consegna la confezione indicata nel piano terapeutico della rete MEC. Le consegne successive spettano alla farmacia territoriale di residenza.",
+      "fonte": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=13",
+      "edizione": "Regione Campania · protocollo MEC, § 4.1",
+      "documenti": [
+        {
+          "titolo": "Regione Campania · rete dei centri MEC",
+          "url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=225309&DOCUMENT_ID=00147528"
+        },
+        {
+          "titolo": "Presidio · sede del centro MEC",
+          "url": "https://www.santobonopausilipon.it/dipartimenti-sanitari/dipartimento-di-oncologia/u-o-s-d-medicina-trasfusionale/"
+        },
+        {
+          "titolo": "Presidio · sede della farmacia",
+          "url": "https://www.santobonopausilipon.it/staff-di-direzione-sanitaria/s-c-farmacia/"
+        },
+        {
+          "titolo": "Regione Campania · principi attivi del protocollo MEC",
+          "url": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=6"
+        },
+        {
+          "titolo": "Regione Campania · ATC del piano terapeutico SINFONIA MEC",
+          "url": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=16"
+        },
+        {
+          "titolo": "AIFA · confezioni e codici AIC commercializzati",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "023308188",
+        "023564216",
+        "023564228",
+        "024744070",
+        "024748042",
+        "025841089",
+        "025841103",
+        "026600078",
+        "026600080",
+        "028687010",
+        "028687022",
+        "028687034",
+        "029250077",
+        "029250089",
+        "029447087",
+        "029447099",
+        "029447101",
+        "029447113",
+        "033535055",
+        "033535067",
+        "033535079",
+        "033535081",
+        "033657038",
+        "033866043",
+        "033866056",
+        "033866068",
+        "033866070",
+        "034421038",
+        "034421040",
+        "034421053",
+        "034421065",
+        "034421077",
+        "034421089",
+        "036160152",
+        "036160164",
+        "036160176",
+        "036160188",
+        "036160190",
+        "036160202",
+        "037148032",
+        "038324036",
+        "038541025",
+        "038541037",
+        "039385036",
+        "039385048",
+        "040092025",
+        "040112056",
+        "040112068",
+        "041649017",
+        "041649029",
+        "041799038",
+        "043034014",
+        "043153016",
+        "043153028",
+        "043153030",
+        "043153042",
+        "043153055",
+        "043153067",
+        "043534015",
+        "043534027",
+        "043534039",
+        "043534041",
+        "043534054",
+        "043534066",
+        "043534080",
+        "043796010",
+        "043796022",
+        "043796034",
+        "043796046",
+        "043796059",
+        "044563017",
+        "044563029",
+        "044563056",
+        "044563068",
+        "044563070",
+        "044563082",
+        "044726040",
+        "044726089",
+        "044726103",
+        "044726127",
+        "044726141",
+        "044726166",
+        "044888016",
+        "044888028",
+        "044888030",
+        "044888042",
+        "044888055",
+        "044891024",
+        "044891036",
+        "044891048",
+        "045255027",
+        "045255039",
+        "045255041",
+        "045255054",
+        "045255078",
+        "045488018",
+        "045488020",
+        "045488032",
+        "045936022",
+        "045936061",
+        "045936109",
+        "045936147",
+        "046130011",
+        "046130023",
+        "046130035",
+        "046130047",
+        "046130062",
+        "047418025",
+        "047418037",
+        "047418049",
+        "047418052",
+        "047418114",
+        "048083012",
+        "048083024",
+        "048083036",
+        "048083048",
+        "048083051",
+        "048083063",
+        "050298013",
+        "050298025",
+        "050298037"
+      ],
+      "sedi": [
+        "avellino",
+        "av-ariano-farmacia",
+        "av-santangelo-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Malattie emorragiche congenite · prosecuzione presso ASL Avellino",
+      "note": "Dopo la prima consegna del centro, la farmacia territoriale del distretto di residenza consegna la confezione prevista dal piano terapeutico domiciliare della rete MEC.",
+      "fonte": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=13",
+      "edizione": "Regione Campania · protocollo MEC, § 4.1",
+      "documenti": [
+        {
+          "titolo": "ASL Avellino · tre sedi di distribuzione per le malattie rare",
+          "url": "https://www.aslavellino.it/index.php/it/azienda/l-amministrazione/servizi-centrali/area-sanitaria/u-o-c-farmacia"
+        },
+        {
+          "titolo": "ASL Avellino · sportello del distretto 03",
+          "url": "https://www.aslavellino.it/index.php/it/azienda/strutture/distretti-sanitari/Sant-Angelo-dei-Lombardi-DS-03"
+        },
+        {
+          "titolo": "Regione Campania · principi attivi del protocollo MEC",
+          "url": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=6"
+        },
+        {
+          "titolo": "Regione Campania · ATC del piano terapeutico SINFONIA MEC",
+          "url": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=16"
+        },
+        {
+          "titolo": "AIFA · confezioni e codici AIC commercializzati",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "023308188",
+        "023564216",
+        "023564228",
+        "024744070",
+        "024748042",
+        "025841089",
+        "025841103",
+        "026600078",
+        "026600080",
+        "028687010",
+        "028687022",
+        "028687034",
+        "029250077",
+        "029250089",
+        "029447087",
+        "029447099",
+        "029447101",
+        "029447113",
+        "033535055",
+        "033535067",
+        "033535079",
+        "033535081",
+        "033657038",
+        "033866043",
+        "033866056",
+        "033866068",
+        "033866070",
+        "034421038",
+        "034421040",
+        "034421053",
+        "034421065",
+        "034421077",
+        "034421089",
+        "036160152",
+        "036160164",
+        "036160176",
+        "036160188",
+        "036160190",
+        "036160202",
+        "037148032",
+        "038324036",
+        "038541025",
+        "038541037",
+        "039385036",
+        "039385048",
+        "040092025",
+        "040112056",
+        "040112068",
+        "041649017",
+        "041649029",
+        "041799038",
+        "043034014",
+        "043153016",
+        "043153028",
+        "043153030",
+        "043153042",
+        "043153055",
+        "043153067",
+        "043534015",
+        "043534027",
+        "043534039",
+        "043534041",
+        "043534054",
+        "043534066",
+        "043534080",
+        "043796010",
+        "043796022",
+        "043796034",
+        "043796046",
+        "043796059",
+        "044563017",
+        "044563029",
+        "044563056",
+        "044563068",
+        "044563070",
+        "044563082",
+        "044726040",
+        "044726089",
+        "044726103",
+        "044726127",
+        "044726141",
+        "044726166",
+        "044888016",
+        "044888028",
+        "044888030",
+        "044888042",
+        "044888055",
+        "044891024",
+        "044891036",
+        "044891048",
+        "045255027",
+        "045255039",
+        "045255041",
+        "045255054",
+        "045255078",
+        "045488018",
+        "045488020",
+        "045488032",
+        "045936022",
+        "045936061",
+        "045936109",
+        "045936147",
+        "046130011",
+        "046130023",
+        "046130035",
+        "046130047",
+        "046130062",
+        "047418025",
+        "047418037",
+        "047418049",
+        "047418052",
+        "047418114",
+        "048083012",
+        "048083024",
+        "048083036",
+        "048083048",
+        "048083051",
+        "048083063",
+        "050298013",
+        "050298025",
+        "050298037"
+      ],
+      "sedi": [
+        "ischia",
+        "na2-38"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Malattie emorragiche congenite · prosecuzione presso ASL Napoli 2 Nord",
+      "note": "Dopo la prima consegna del centro, la farmacia territoriale del distretto di residenza consegna la confezione prevista dal piano terapeutico domiciliare della rete MEC.",
+      "fonte": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=13",
+      "edizione": "Regione Campania · protocollo MEC, § 4.1",
+      "documenti": [
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale a Ischia",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19251&id_oggetto=13"
+        },
+        {
+          "titolo": "ASL Napoli 2 Nord · distribuzione territoriale a Marano",
+          "url": "https://trasparenza.aslnapoli2nord.it/index.php?id_cat=0&id_doc=19279&id_oggetto=13"
+        },
+        {
+          "titolo": "Regione Campania · principi attivi del protocollo MEC",
+          "url": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=6"
+        },
+        {
+          "titolo": "Regione Campania · ATC del piano terapeutico SINFONIA MEC",
+          "url": "https://www.aslavellino.it/images/malattie_rare/2025/dd_coagulazione/protocollo_difetti_coagulazione.pdf#page=16"
+        },
+        {
+          "titolo": "AIFA · confezioni e codici AIC commercializzati",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "026697058",
+        "026697146",
+        "026697159",
+        "030081057",
+        "030081095",
+        "031984014",
+        "031984026",
+        "031984038",
+        "033999020",
+        "034092015",
+        "034499018",
+        "034499020",
+        "035187032",
+        "035187044",
+        "035187069",
+        "035565011",
+        "035565035",
+        "036196069",
+        "036196083",
+        "036585014",
+        "036585026",
+        "036644019",
+        "036716013",
+        "037634021",
+        "037634060",
+        "037634072",
+        "038312017",
+        "038312031",
+        "038312043",
+        "038312056",
+        "038312068",
+        "038703029",
+        "040485029",
+        "040485082",
+        "041389026",
+        "041664018",
+        "041711019",
+        "042057012",
+        "042161048",
+        "042161113",
+        "042454052",
+        "042645046",
+        "042815011",
+        "043195015",
+        "043195039",
+        "043195078",
+        "043359013",
+        "043429024",
+        "043618014",
+        "043618038",
+        "043685092",
+        "043776018",
+        "044101018",
+        "044113013",
+        "044318018",
+        "044373076",
+        "044559019",
+        "044584011",
+        "044669012",
+        "044696045",
+        "044715023",
+        "044715035",
+        "044865018",
+        "044865032",
+        "044930016",
+        "045061140",
+        "045061165",
+        "045097159",
+        "045219019",
+        "045229010",
+        "045250370",
+        "045250432",
+        "045348036",
+        "045354040",
+        "045660014",
+        "045670015",
+        "045775018",
+        "045929066",
+        "045929092",
+        "046104016",
+        "046225049",
+        "046290021",
+        "046290033",
+        "046638019",
+        "046773053",
+        "047067018",
+        "047421019",
+        "047426010",
+        "047978061",
+        "048058010",
+        "048058034",
+        "048365023",
+        "048365035",
+        "049362015",
+        "051336016",
+        "051758011"
+      ],
+      "sedi": [
+        "cotugno"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Terapia orale per HIV · distribuzione diretta al Cotugno",
+      "note": "Per le persone in carico all’Infettivologia del Cotugno con prescrizione nel Day Service P490. La farmacia del presidio consegna la confezione orale indicata nel piano terapeutico dopo la visita.",
+      "fonte": "https://www.ospedalideicolli.it/wp-content/themes/whitelight/xml/pubblicazione/DL33/Allegati/34021.pdf#page=35",
+      "edizione": "AORN Ospedali dei Colli · Relazione sulla performance 2024",
+      "documenti": [
+        {
+          "titolo": "Regione Campania · PDTA HIV/AIDS e principi attivi antiretrovirali",
+          "url": "https://www.acopcampania.it/wp-content/uploads/2024/10/All.DD-863-DEL-30-09-2024.pdf#page=25"
+        },
+        {
+          "titolo": "Regione Campania · modalità di consegna delle confezioni orali",
+          "url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=229237&DOCUMENT_ID=00149855#page=15"
+        },
+        {
+          "titolo": "AIFA · confezioni e codici AIC commercializzati",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "036694014",
+        "036694026",
+        "045679014",
+        "048105011",
+        "050501016"
+      ],
+      "sedi": [
+        "avellino",
+        "av-ariano-farmacia",
+        "av-santangelo-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Malattia di Wilson · prosecuzione presso le farmacie dell’ASL Avellino",
+      "note": "Per le consegne successive alla prima di trientina o zinco acetato prescritti dal centro per la malattia di Wilson. Il ritiro avviene allo sportello della ASL competente per la residenza.",
+      "fonte": "https://www.ospedalideicolli.it/wp-content/uploads/sites/2/2023/08/PDTA-MALATTIA-DI-WILSON.pdf#page=32",
+      "edizione": "Regione Campania · PDTA per la malattia di Wilson",
+      "documenti": [
+        {
+          "titolo": "Regione Campania · medicinali previsti dal protocollo",
+          "url": "https://www.ospedalideicolli.it/wp-content/uploads/sites/2/2023/08/PDTA-MALATTIA-DI-WILSON.pdf#page=30"
+        },
+        {
+          "titolo": "ASL Avellino · sportelli per la distribuzione diretta",
+          "url": "https://www.aslavellino.it/index.php/it/azienda/l-amministrazione/servizi-centrali/area-sanitaria/u-o-c-farmacia"
+        },
+        {
+          "titolo": "AIFA · confezioni e codici AIC commercializzati",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    },
+    {
+      "aic": [
+        "049370012"
+      ],
+      "sedi": [
+        "avellino",
+        "av-ariano-farmacia",
+        "av-santangelo-farmacia"
+      ],
+      "tipo": "dispensazione",
+      "titolo": "Risdiplam per SMA · ritiro presso le farmacie dell’ASL Avellino",
+      "note": "Per gli assistiti con risdiplam prescritto dal centro SMA. Il protocollo assegna la consegna alla farmacia territoriale competente per la residenza.",
+      "fonte": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=233083&DOCUMENT_ID=00152307#page=38",
+      "edizione": "Regione Campania · PDTA atrofia muscolare spinale",
+      "documenti": [
+        {
+          "titolo": "ASL Avellino · sportelli per la distribuzione diretta",
+          "url": "https://www.aslavellino.it/index.php/it/azienda/l-amministrazione/servizi-centrali/area-sanitaria/u-o-c-farmacia"
+        },
+        {
+          "titolo": "AIFA · confezioni e codici AIC commercializzati",
+          "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+        }
+      ]
+    }
+  ],
+  "confezioni_specialistiche_rr": [
+    "032166047",
+    "033283033",
+    "033283045",
+    "034091037",
+    "034091064",
+    "034091076",
+    "034091088",
+    "034091138",
+    "034091165",
+    "035418021",
+    "035418060",
+    "039056039",
+    "039056041",
+    "042921027",
+    "043217013",
+    "043217025",
+    "043527011",
+    "043527023",
+    "043527035",
+    "043527050",
+    "043527074",
+    "043860028",
+    "045673023",
+    "047417011",
+    "047417047",
+    "047417100",
+    "050111018",
+    "050111020",
+    "050246014",
+    "050247016",
+    "050247030",
+    "050249010",
+    "050249034",
+    "050322015",
+    "050360092",
+    "050361017",
+    "050361043",
+    "050441029",
+    "050449014",
+    "050545084",
+    "050654033",
+    "050690041",
+    "050690142",
+    "050739022",
+    "050739034",
+    "050867011",
+    "051210033",
+    "052118027"
+  ]
+}

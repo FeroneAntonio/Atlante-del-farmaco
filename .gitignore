@@ -1,0 +1,12 @@
+.venv/
+.env
+health/static/farmacie-google-config.json
+__pycache__/
+*.pyc
+.pytest_cache/
+data/Health.zip
+data/materiali/
+data/traccia.pdf
+work/
+dist/
+*.egg-info/

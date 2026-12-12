@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e21">
+  <meta name="description" content="Schema E-R del progetto Health con cardinalità minime e massime per ogni relazione.">
+  <title>Schema E-R · Health</title>
+  <link rel="icon" type="image/svg+xml" href="/static/mark.svg?v=e8b47698ba64">
+  <link rel="stylesheet" href="/static/workspace.css?v=ed1d8710779c">
+  <link rel="stylesheet" href="/static/site.css?v=45d29182d6e5">
+  <link rel="stylesheet" href="/static/schema-er.css?v=6427f4dd8b7b">
+  <script src="/static/schema-er.js?v=71fed3a7a6a2" defer></script>
+  <script src="/static/navigation.js?v=e03bf25a8f1c" defer></script>
+  <link rel="stylesheet" href="/static/assistant-widget.css?v=39235a9f8f9b">
+  <script src="/static/assistant-widget.js?v=6e001e81f252" defer></script>
+</head>
+<body>
+  <a class="skip" href="#er-main">Vai allo schema</a>
+  <header class="site-header course-nav">
+    <a class="brand" href="/"><img src="/static/mark.svg?v=e8b47698ba64" width="31" height="31" alt="">Health</a>
+    <nav aria-label="Navigazione principale" class="macro-nav">
+      <details name="health-menu"><summary>Progetto universitario</summary><ul>
+        <li><a href="/#idea">L’idea del progetto</a></li><li><a href="/#dato">Il percorso del dato</a></li>
+        <li><a href="/schema-er">Schema E‑R</a></li><li><a href="/schema-er#relazionale">Schema relazionale e DDL</a></li>
+        <li><a href="/#fonti">Fonti della traccia</a></li>
+      </ul></details>
+      <details name="health-menu"><summary>Farmaci</summary><ul>
+        <li><a href="/percorsi">Percorso regolatorio</a></li><li><a href="/workspace#updates">Versioni degli atti</a></li>
+        <li><a href="/workspace#centers">Centri di cura</a></li><li><a href="/workspace#assistant">Assistente</a></li>
+      </ul></details>
+      <a href="/farmacie">Farmacie</a><a href="/ricerca">Farmaci in sviluppo</a>
+      <a href="/analisi" data-analytics-link hidden>Scrivania analisi</a>
+    </nav>
+    <a class="course-account" id="account-link" href="/workspace#personal">Area personale</a>
+  </header>
+  <main class="er-page" id="er-main">
+    <header class="er-intro">
+      <div>
+        <p class="eyebrow">Modello dei dati · Health</p>
+        <h1>Schema E‑R</h1>
+        <p class="lead">19 entità e 28 relazioni, con un’associazione ricorsiva e un attributo multivalore, tradotte in 28 tabelle Oracle. Due percorsi collegano cardinalità e chiavi Oracle.</p>
+      </div>
+      <a class="course-button outline" href="#relazionale">Vai al modello relazionale ↓</a>
+    </header>
+    <div class="er-views">
+      <details class="er-view" name="percorso" id="clinico" open>
+        <summary>Paziente, piano ed erogazione</summary>
+        <ol class="er-path"><li class="path-row">
+          <div class="path-entity"><span>paziente</span><code>(0,N)</code></div>
+          <div class="path-relationship">segue piano</div>
+          <div class="path-entity"><code>(1,1)</code><span>piano terapeutico</span></div>
+          <p class="path-fk">Il piano riporta il codice del paziente.</p>
+          
+        </li>
+<li class="path-row">
+          <div class="path-entity"><span>piano terapeutico</span><code>(0,N)</code></div>
+          <div class="path-relationship">genera</div>
+          <div class="path-entity"><code>(1,1)</code><span>prescrizione</span></div>
+          <p class="path-fk">La prescrizione riporta il codice del piano.</p>
+          
+        </li>
+<li class="path-row">
+          <div class="path-entity"><span>prescrizione</span><code>(0,N)</code></div>
+          <div class="path-relationship">evasa con</div>
+          <div class="path-entity"><code>(0,1)</code><span>erogazione</span></div>
+          <p class="path-fk">L’erogazione riporta il codice della prescrizione, se disponibile.</p>
+          <p class="path-note">Il riferimento opzionale conserva in Oracle le erogazioni storiche orfane.</p>
+        </li></ol>
+        <a class="course-button" href="/workspace?esempio=piani#assistant">Verifica i piani attivi con la query →</a>
+      </details>
+      <details class="er-view" name="percorso" id="regolatorio">
+        <summary>Determina, atto e autorizzazione</summary>
+        <ol class="er-path"><li class="path-row">
+          <div class="path-entity"><span>determina aifa</span><code>(0,N)</code></div>
+          <div class="path-relationship">recepita da</div>
+          <div class="path-entity"><code>(0,1)</code><span>atto regionale</span></div>
+          <p class="path-fk">L’atto regionale può richiamare la determina AIFA.</p>
+          
+        </li>
+<li class="path-row">
+          <div class="path-entity"><span>atto regionale</span><code>(0,N)</code></div>
+          <div class="path-relationship">precede</div>
+          <div class="path-entity"><code>(0,N)</code><span>atto regionale</span></div>
+          <p class="path-fk">La tabella delle relazioni tra atti collega l’atto nuovo all’atto che sostituisce o richiama.</p>
+          <p class="path-note">È un’associazione ricorsiva: una sostituzione completa chiude le autorizzazioni dell’atto precedente.</p>
+        </li>
+<li class="path-row">
+          <div class="path-entity"><span>atto regionale</span><code>(0,N)</code></div>
+          <div class="path-relationship">dispone</div>
+          <div class="path-entity"><code>(1,1)</code><span>autorizzazione regionale</span></div>
+          <p class="path-fk">L’autorizzazione riporta l’identificativo dell’atto.</p>
+          
+        </li>
+<li class="path-row">
+          <div class="path-entity"><span>autorizzazione regionale</span><code>(1,1)</code></div>
+          <div class="path-relationship">per struttura</div>
+          <div class="path-entity"><code>(0,N)</code><span>struttura</span></div>
+          <p class="path-fk">L’autorizzazione riporta sempre il codice della struttura.</p>
+          <p class="path-note">Le righe della fonte senza struttura riconciliata restano tra le anomalie dei dati.</p>
+        </li></ol>
+        <a class="course-button" href="/#autorizzazioni">Cerca le autorizzazioni →</a>
+      </details>
+      <details class="er-view" name="percorso" id="panoramica">
+        <summary>Panoramica: entità e relazioni</summary>
+    <figure class="er-board">
+      <div class="er-board-header">
+        <div class="er-details">
+          <h2>Panoramica senza attributi</h2>
+          <div class="er-zoom" aria-label="Zoom panoramica" hidden>
+            <button data-zoom="out" class="secondary" aria-label="Riduci zoom">−</button>
+            <output aria-label="Livello dello zoom">100%</output>
+            <button data-zoom="in" class="secondary" aria-label="Aumenta zoom">+</button>
+            <button data-zoom="fit" class="secondary">Adatta</button>
+            <button data-zoom="normal" class="secondary" aria-label="Dimensione naturale">100%</button>
+          </div>
+          <a href="/static/schema-er-panoramica.svg?v=dcdc2b50b871" class="text-link" download>Scarica SVG ↓</a>
+        </div>
+        <div class="er-legend">
+          <span><code>(0,N)</code> zero o più</span><span><code>(1,1)</code> esattamente uno</span><span><code>(0,1)</code> zero o uno</span>
+        </div>
+      </div>
+      <div class="er-viewport" tabindex="0" aria-label="Panoramica scorrevole" aria-describedby="er-help-panoramica">
+        <img src="/static/schema-er-panoramica.svg?v=dcdc2b50b871" width="2687" height="2355" alt="Panoramica dello schema E-R di Health: 19 entità e 28 relazioni con le cardinalità, senza attributi.">
+      </div>
+      <figcaption id="er-help-panoramica">
+        <p class="er-board-help">Solo la struttura: 19 entità, 28 relazioni e le loro cardinalità. Gli attributi sono nel diagramma completo; lo schema semplificato li riporta tutti, pronti per le tabelle.</p>
+      </figcaption>
+    </figure>
+      </details>
+      <details class="er-view" name="percorso" id="completo">
+        <summary>Diagramma E‑R completo</summary>
+    <figure class="er-board">
+      <div class="er-board-header">
+        <div class="er-details">
+          <h2>Diagramma completo</h2>
+          <div class="er-zoom" aria-label="Zoom diagramma" hidden>
+            <button id="er-out" data-zoom="out" class="secondary" aria-label="Riduci zoom">−</button>
+            <output aria-label="Livello dello zoom">100%</output>
+            <button id="er-in" data-zoom="in" class="secondary" aria-label="Aumenta zoom">+</button>
+            <button id="er-fit" data-zoom="fit" class="secondary">Adatta</button>
+            <button id="er-normal" data-zoom="normal" class="secondary" aria-label="Dimensione naturale">100%</button>
+          </div>
+          <a href="/static/schema-er.svg?v=5437c34040c9" class="text-link" download>Scarica SVG ↓</a>
+        </div>
+        <div class="er-legend">
+          <span><code>(0,N)</code> zero o più</span><span><code>(1,1)</code> esattamente uno</span><span><code>(0,1)</code> zero o uno</span>
+        </div>
+      </div>
+      <div class="er-viewport" tabindex="0" aria-label="Diagramma scorrevole" aria-describedby="er-help">
+        <img src="/static/schema-er.svg?v=5437c34040c9" width="2687" height="2355" alt="Schema E-R Health con gli attributi di entità e relazioni. Le cardinalità sono riportate anche nell’elenco che segue.">
+      </div>
+      <figcaption id="er-help">
+        <p class="er-board-help">Ogni etichetta indica quante volte un’istanza dell’entità accanto può partecipare alla relazione. Ingrandisci e scorri, oppure consulta l’elenco.</p>
+      </figcaption>
+    </figure>
+      </details>
+      <details class="er-view" name="percorso" id="semplificato">
+        <summary>Diagramma E‑R semplificato</summary>
+        <div class="er-simplify">
+          <p>Il modello relazionale non ammette attributi composti né multivalore. Prima di scrivere le tabelle lo schema concettuale si semplifica: ogni attributo multivalore diventa un’entità, legata all’entità di partenza da una relazione uno a molti; ogni attributo composto si sostituisce con i suoi componenti.</p>
+          <div class="er-simplify-scroll">
+          <table class="er-simplify-table">
+            <caption>Cosa cambia rispetto allo schema concettuale</caption>
+            <thead><tr><th scope="col">Schema concettuale</th><th scope="col">Schema semplificato</th><th scope="col">Tabella Oracle</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>testo atto</strong>: attributo multivalore e composto (pagina, testo) di <em>atto regionale</em>, <code>(0,N)</code></td>
+                <td>Entità <strong>testo atto</strong> (pagina, testo), legata ad <em>atto regionale</em> dalla relazione <strong>contiene</strong>: atto <code>(0,N)</code>, testo <code>(1,1)</code>. Identificatore esterno: numero di pagina più l’atto, segnato dal pallino sulla linea verso <strong>contiene</strong>.</td>
+                <td>Testi degli atti · chiave (Identificativo dell’atto, Numero di pagina)</td>
+              </tr>
+              <tr>
+                <td><strong>gu</strong>: attributo multivalore e composto (serie, numero, data) di <em>determina aifa</em>, nella prima versione dello schema</td>
+                <td>Entità <strong>gazzetta ufficiale</strong>, legata alla determina dalla relazione <strong>pubblicata in</strong>: è già un’entità nel diagramma completo.</td>
+                <td>Pubblicazioni in Gazzetta Ufficiale · la determina ne riporta l’identificativo</td>
+              </tr>
+              <tr>
+                <td>Attributi composti non multivalore</td>
+                <td>Nessuno: non serve alcuna trasformazione.</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="er-counts"><span><strong>20</strong> entità</span><span><strong>29</strong> relazioni</span><span><strong>0</strong> attributi composti o multivalore</span></p>
+        </div>
+    <figure class="er-board">
+      <div class="er-board-header">
+        <div class="er-details">
+          <h2>Diagramma semplificato</h2>
+          <div class="er-zoom" aria-label="Zoom diagramma semplificato" hidden>
+            <button data-zoom="out" class="secondary" aria-label="Riduci zoom">−</button>
+            <output aria-label="Livello dello zoom">100%</output>
+            <button data-zoom="in" class="secondary" aria-label="Aumenta zoom">+</button>
+            <button data-zoom="fit" class="secondary">Adatta</button>
+            <button data-zoom="normal" class="secondary" aria-label="Dimensione naturale">100%</button>
+          </div>
+          <a href="/static/schema-er-semplificato.svg?v=8977eb58eb34" class="text-link" download>Scarica SVG ↓</a>
+        </div>
+        <div class="er-legend">
+          <span><code>(0,N)</code> zero o più</span><span><code>(1,1)</code> esattamente uno</span><span><span class="er-dot" aria-hidden="true">●</span> attributo: identificatore</span><span><span class="er-dot" aria-hidden="true">●</span> sulla linea: identificatore esterno</span><span>Novità: entità <strong>testo atto</strong> e relazione <strong>contiene</strong>, in alto a sinistra</span>
+        </div>
+      </div>
+      <div class="er-viewport" tabindex="0" aria-label="Diagramma semplificato scorrevole" aria-describedby="er-help-semplificato">
+        <img src="/static/schema-er-semplificato.svg?v=8977eb58eb34" width="2687" height="2355" alt="Schema E-R semplificato di Health: come il diagramma completo, con l’entità testo atto al posto dell’attributo multivalore.">
+      </div>
+      <figcaption id="er-help-semplificato">
+        <p class="er-board-help">È il passaggio tra lo schema concettuale e le tabelle. Le 20 entità e le 4 relazioni molti a molti (precede, abilitata a, abilitato a, disponibile) diventano 24 delle 28 tabelle qui sotto; le altre 4 servono al caricamento dei dati. Le relazioni uno a molti diventano chiavi esterne.</p>
+      </figcaption>
+    </figure>
+      </details>
+    </div>
+    <section class="er-index relational-index" id="relazionale" aria-labelledby="relational-heading">
+      <div class="er-index-head">
+        <div>
+          <p class="eyebrow">Implementazione Oracle</p>
+          <h2 id="relational-heading">Schema relazionale</h2>
+          <p class="lead">Le tabelle della traccia, con la chiave primaria e i collegamenti alle altre tabelle.</p>
+        </div>
+        <a class="course-button outline" href="/static/schema-oracle.sql?v=88cde1ff3a5d" download>Scarica lo script Oracle ↓</a>
+      </div>
+      <details><summary>Come leggere nomi e chiavi</summary>
+        <p>La chiave primaria identifica ogni riga. Una chiave esterna collega le colonne indicate alla tabella di destinazione. Le chiavi composte raggruppano più colonne. Se il collegamento è facoltativo, può mancare.</p>
+        <p>Il farmaco è il principio attivo; il nome commerciale (medicinale) è un attributo della confezione. Non ci sono attributi vuoti o ricavabili da altri: il canale di una farmacia dipende dal suo tipo e il codice ATC sta sul principio attivo. La Gazzetta Ufficiale è un’entità, perché lo stesso numero pubblica più determine; l’attributo multivalore testo atto di atto regionale diventa la tabella Testi degli atti. Nel diagramma il pallino pieno indica un attributo identificatore, quello vuoto un attributo semplice. I valori sì/no sono numeri 0/1, compatibili con ogni versione di Oracle.</p>
+      </details>
+      <label hidden>Cerca una tabella o una colonna<input type="search" id="relational-search" placeholder="Es. prescrizione, codice del piano"></label>
+      <label id="relational-filter" hidden><input type="checkbox" id="relational-has-keys"> Mostra solo le tabelle con chiavi esterne</label>
+      <p class="muted" id="relational-matches" role="status"></p>
+      <ul><li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Anomalie dei dati</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Nome del file, Numero di riga → Righe delle fonti (Nome del file, Numero di riga)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Nome del file, Numero di riga, Codice dell’anomalia, Dettaglio</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Confezioni</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice AIC</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Identificativo del principio attivo → Principi attivi (Identificativo)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice AIC, Identificativo del principio attivo, Medicinale, Descrizione, Classe, Regime, Modalità, Canale</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Autorizzazioni europee</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Procedura</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Identificativo del principio attivo → Principi attivi (Identificativo)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Procedura, Identificativo del principio attivo, Medicinale, Data del parere, Esito del parere, Data della decisione, Indicazione</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Determine AIFA</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Identificativo della pubblicazione in Gazzetta Ufficiale → Pubblicazioni in Gazzetta Ufficiale (Identificativo) · facoltativa</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Numero, Data della determina, Tipo, Esito, Identificativo della pubblicazione in Gazzetta Ufficiale</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="3">
+          <h3>Ambiti delle determine</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Identificativo della determina → Determine AIFA (Identificativo)</li><li>Identificativo del principio attivo → Principi attivi (Identificativo) · in alternativa all’indicazione</li><li>Codice dell’indicazione → Indicazioni terapeutiche (Codice) · in alternativa al principio attivo</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Identificativo della determina, Medicinale, Identificativo del principio attivo, Codice dell’indicazione, Classe, Regime, Con registro (0/1)</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Atti regionali</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Identificativo della determina → Determine AIFA (Identificativo) · facoltativa</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Protocollo, Data dell’atto, Tipo, Oggetto, Identificativo della determina, File di origine</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="2">
+          <h3>Relazioni tra atti</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo dell’atto, Identificativo dell’atto precedente, Tipo</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Identificativo dell’atto → Atti regionali (Identificativo)</li><li>Identificativo dell’atto precedente → Atti regionali (Identificativo)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo dell’atto, Identificativo dell’atto precedente, Tipo, Sostituzione completa</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Testi degli atti</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo dell’atto, Numero di pagina</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Identificativo dell’atto → Atti regionali (Identificativo)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo dell’atto, Numero di pagina, Testo · traduce l’attributo multivalore testo atto di atto regionale</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="2">
+          <h3>Indicazioni terapeutiche</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Identificativo del principio attivo → Principi attivi (Identificativo)</li><li>Codice del registro → Registri AIFA (Codice) · facoltativa</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice, Identificativo del principio attivo, Descrizione, Area terapeutica, Codice del registro · vincolo di unicità su codice e principio attivo</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="2">
+          <h3>Abilitazioni ai registri</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Codice del registro → Registri AIFA (Codice)</li><li>Codice della struttura → Strutture sanitarie (Codice)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Codice del registro, Codice della struttura, Denominazione nella fonte, Data di inizio · unica la coppia registro-struttura</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="3">
+          <h3>Autorizzazioni regionali</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Identificativo dell’atto → Atti regionali (Identificativo)</li><li>Codice della struttura → Strutture sanitarie (Codice)</li><li>Codice dell’indicazione → Indicazioni terapeutiche (Codice)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Identificativo dell’atto, Codice della struttura, Denominazione nella fonte, Codice dell’indicazione, Data di inizio, Data di fine</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Farmacie</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Codice della struttura → Strutture sanitarie (Codice) · obbligatoria per le ospedaliere</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice, Denominazione, Tipo, Codice della struttura, ASL · l’ospedaliera ha la struttura, la convenzionata l’ASL; il canale si ricava dal tipo</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="2">
+          <h3>Disponibilità</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice della farmacia, Codice AIC</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Codice della farmacia → Farmacie (Codice)</li><li>Codice AIC → Confezioni (Codice AIC)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice della farmacia, Codice AIC, Quantità, Aggiornata il</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Medici</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Codice della struttura → Strutture sanitarie (Codice)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice, Cognome, Nome, Specializzazione, Codice della struttura</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="2">
+          <h3>Registri dei medici</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice del medico, Codice del registro</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Codice del medico → Medici (Codice)</li><li>Codice del registro → Registri AIFA (Codice)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice del medico, Codice del registro</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Diagnosi</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Codice del paziente → Pazienti (Codice)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Codice del paziente, Data della diagnosi, Codice diagnostico ICD, Descrizione, Area terapeutica</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="4">
+          <h3>Piani terapeutici</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Codice del paziente → Pazienti (Codice)</li><li>Codice del medico → Medici (Codice)</li><li>Codice della struttura → Strutture sanitarie (Codice)</li><li>Codice dell’indicazione → Indicazioni terapeutiche (Codice)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice, Codice del paziente, Codice del medico, Codice della struttura, Codice dell’indicazione, Posologia, Data di emissione, Data di scadenza</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Prescrizioni</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Codice del piano → Piani terapeutici (Codice)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice, Codice del piano, Data di prescrizione, Numero di confezioni</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="3">
+          <h3>Erogazioni</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Codice della prescrizione → Prescrizioni (Codice) · facoltativa</li><li>Codice AIC → Confezioni (Codice AIC)</li><li>Codice della farmacia → Farmacie (Codice)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice, Codice della prescrizione, Riferimento alla fonte, Data di erogazione, Codice AIC, Numero di confezioni, Canale, Costo in euro, Codice della farmacia</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="1">
+          <h3>Visite</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice</dd>
+            <dt>Chiavi esterne</dt><dd><ul class="foreign-keys"><li>Codice del piano → Piani terapeutici (Codice)</li></ul></dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice, Codice del piano, Data della visita, Scala di valutazione, Valore, Nota clinica</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="0">
+          <h3>Informazioni sui dati</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd>Nessuna</dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Impronta dei dati (SHA-256), Data e ora di caricamento, Data di riferimento</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="0">
+          <h3>Controllo delle scritture</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd>Nessuna</dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Etichetta</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="0">
+          <h3>Righe delle fonti</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Nome del file, Numero di riga</dd>
+            <dt>Chiavi esterne</dt><dd>Nessuna</dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Nome del file, Numero di riga, Contenuto della riga</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="0">
+          <h3>Pubblicazioni in Gazzetta Ufficiale</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd>Nessuna</dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Serie, Numero, Data di pubblicazione · unica la terna serie, numero e data</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="0">
+          <h3>Principi attivi</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Identificativo</dd>
+            <dt>Chiavi esterne</dt><dd>Nessuna</dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Identificativo, Nome, Codice ATC</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="0">
+          <h3>Strutture sanitarie</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice</dd>
+            <dt>Chiavi esterne</dt><dd>Nessuna</dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice, Denominazione, Azienda sanitaria, Tipo, Comune, Provincia</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="0">
+          <h3>Registri AIFA</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice</dd>
+            <dt>Chiavi esterne</dt><dd>Nessuna</dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice, Nome</p>
+          </details>
+        </li>
+<li class="er-relation relational-table" data-foreign-keys="0">
+          <h3>Pazienti</h3>
+          <dl class="relational-keys">
+            <dt>Chiave primaria</dt><dd>Codice</dd>
+            <dt>Chiavi esterne</dt><dd>Nessuna</dd>
+          </dl>
+          <details><summary>Campi della tabella</summary>
+            <p class="column-list">Codice, Sesso, Data di nascita, Comune, ASL di residenza</p>
+          </details>
+        </li></ul>
+    </section>
+    <section class="er-index" aria-labelledby="relations-heading">
+      <h2 id="relations-heading">Relazioni e cardinalità</h2>
+      <p class="lead">Le note indicano dove le scelte del modello concettuale e la rappresentazione in Oracle richiedono una distinzione.</p>
+      <label hidden>Cerca un’entità o una relazione<input type="search" id="er-search" placeholder="Es. paziente, redige, erogazione"></label>
+      <p id="er-matches" class="muted" role="status"></p>
+      <ul>
+        <li class="er-relation"><h3>recepita da</h3><dl><div><dt>determina aifa</dt><dd>(0,N)</dd></div><div><dt>atto regionale</dt><dd>(0,1)</dd></div></dl></li>
+<li class="er-relation"><h3>pubblicata in</h3><dl><div><dt>gazzetta ufficiale</dt><dd>(0,N)</dd></div><div><dt>determina aifa</dt><dd>(0,1)</dd></div></dl><p>Un numero della Gazzetta può pubblicare più determine. Una determina può essere registrata anche senza il riferimento alla Gazzetta.</p></li>
+<li class="er-relation"><h3>definisce</h3><dl><div><dt>determina aifa</dt><dd>(0,N)</dd></div><div><dt>ambito aifa</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>riguarda</h3><dl><div><dt>farmaco</dt><dd>(0,N)</dd></div><div><dt>ambito aifa</dt><dd>(0,1)</dd></div></dl><p>Un ambito riguarda il farmaco in generale oppure una sola indicazione, mai entrambi.</p></li>
+<li class="er-relation"><h3>procedura UE</h3><dl><div><dt>farmaco</dt><dd>(0,N)</dd></div><div><dt>autorizzazione ue</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>precede</h3><dl><div><dt>atto regionale (precedente)</dt><dd>(0,N)</dd></div><div><dt>atto regionale (successivo)</dt><dd>(0,N)</dd></div></dl><p>Associazione ricorsiva: l’atto nuovo sostituisce o richiama un atto precedente. Attributi: tipo, sostituzione completa.</p></li>
+<li class="er-relation"><h3>dispone</h3><dl><div><dt>atto regionale</dt><dd>(0,N)</dd></div><div><dt>autorizzazione regionale</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>ha indicazione</h3><dl><div><dt>farmaco</dt><dd>(0,N)</dd></div><div><dt>indicazione</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>su indicazione</h3><dl><div><dt>indicazione</dt><dd>(0,N)</dd></div><div><dt>ambito aifa</dt><dd>(0,1)</dd></div></dl><p>Alternativa a «riguarda»: indicando l’indicazione il farmaco è già noto e non si ripete.</p></li>
+<li class="er-relation"><h3>per indicazione</h3><dl><div><dt>indicazione</dt><dd>(0,N)</dd></div><div><dt>autorizzazione regionale</dt><dd>(1,1)</dd></div></dl><p>Il farmaco autorizzato è quello dell’indicazione.</p></li>
+<li class="er-relation"><h3>per struttura</h3><dl><div><dt>struttura</dt><dd>(0,N)</dd></div><div><dt>autorizzazione regionale</dt><dd>(1,1)</dd></div></dl><p>La struttura è obbligatoria: le righe della fonte senza codice restano tra le anomalie.</p></li>
+<li class="er-relation"><h3>monitora</h3><dl><div><dt>registro aifa</dt><dd>(0,N)</dd></div><div><dt>indicazione</dt><dd>(0,1)</dd></div></dl></li>
+<li class="er-relation"><h3>abilitata a</h3><dl><div><dt>struttura</dt><dd>(0,N)</dd></div><div><dt>registro aifa</dt><dd>(0,N)</dd></div></dl><p>Il collegamento è registrato nella tabella delle abilitazioni, una riga per coppia.</p></li>
+<li class="er-relation"><h3>abilitato a</h3><dl><div><dt>medico</dt><dd>(0,N)</dd></div><div><dt>registro aifa</dt><dd>(0,N)</dd></div></dl><p>Il collegamento è registrato nella tabella dei registri dei medici.</p></li>
+<li class="er-relation"><h3>impiega</h3><dl><div><dt>struttura</dt><dd>(0,N)</dd></div><div><dt>medico</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>sede emissione</h3><dl><div><dt>struttura</dt><dd>(0,N)</dd></div><div><dt>piano terapeutico</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>redige</h3><dl><div><dt>medico</dt><dd>(0,N)</dd></div><div><dt>piano terapeutico</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>per indicazione</h3><dl><div><dt>indicazione</dt><dd>(0,N)</dd></div><div><dt>piano terapeutico</dt><dd>(1,1)</dd></div></dl><p>Il farmaco del piano è quello dell’indicazione.</p></li>
+<li class="er-relation"><h3>segue piano</h3><dl><div><dt>paziente</dt><dd>(0,N)</dd></div><div><dt>piano terapeutico</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>ha diagnosi</h3><dl><div><dt>paziente</dt><dd>(0,N)</dd></div><div><dt>diagnosi</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>ha confezione</h3><dl><div><dt>farmaco</dt><dd>(0,N)</dd></div><div><dt>confezione</dt><dd>(1,1)</dd></div></dl><p>Il nome commerciale (medicinale) è un attributo della confezione.</p></li>
+<li class="er-relation"><h3>genera</h3><dl><div><dt>piano terapeutico</dt><dd>(0,N)</dd></div><div><dt>prescrizione</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>seguito da</h3><dl><div><dt>piano terapeutico</dt><dd>(0,N)</dd></div><div><dt>visita di controllo</dt><dd>(1,1)</dd></div></dl><p>Il paziente della visita è quello del piano.</p></li>
+<li class="er-relation"><h3>evasa con</h3><dl><div><dt>prescrizione</dt><dd>(0,N)</dd></div><div><dt>erogazione</dt><dd>(0,1)</dd></div></dl><p>Il riferimento opzionale conserva in Oracle le erogazioni storiche orfane.</p></li>
+<li class="er-relation"><h3>di confezione</h3><dl><div><dt>confezione</dt><dd>(0,N)</dd></div><div><dt>erogazione</dt><dd>(1,1)</dd></div></dl></li>
+<li class="er-relation"><h3>eroga</h3><dl><div><dt>farmacia</dt><dd>(0,N)</dd></div><div><dt>erogazione</dt><dd>(1,1)</dd></div></dl><p>Il canale dipende dal tipo: diretta nelle farmacie ospedaliere, per conto (DPC) nelle convenzionate.</p></li>
+<li class="er-relation"><h3>disponibile</h3><dl><div><dt>farmacia</dt><dd>(0,N)</dd></div><div><dt>confezione</dt><dd>(0,N)</dd></div></dl><p>Attributi della relazione: quantità e data di aggiornamento.</p></li>
+<li class="er-relation"><h3>interna a</h3><dl><div><dt>struttura</dt><dd>(0,N)</dd></div><div><dt>farmacia</dt><dd>(0,1)</dd></div></dl><p>Una farmacia ospedaliera appartiene sempre a una struttura.</p></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="course-footer">
+  <span><strong>Health</strong> · Progetto di Basi di Dati · A.A. 2026/2027</span>
+  <nav aria-label="Documentazione">
+    <a href="/schema-er">Schema E‑R</a>
+    <a href="/#fonti">Fonti dei dati</a>
+    <a href="/openapi.json">Specifica API</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; }
+#contenuto { max-width: 1440px; margin: auto; padding: 38px var(--site-space) 72px; }
+.data-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: clamp(24px, 5vw, 72px); padding: clamp(24px, 5vw, 66px); border-radius: 20px; color: #f5faf1; background: #102e21; }
+.project-eyebrow { margin: 0; color: #cfe7c7; font-size: .86rem; font-weight: 650; }
+.data-hero h1 { margin: 14px 0 16px; font: 500 clamp(3.2rem, 7vw, 7rem)/.93 var(--site-serif); letter-spacing: -.055em; }
+.data-hero em { color: #d3f879; font-weight: 400; }
+.data-hero p { max-width: 45ch; }
+.data-hero .course-button { color: #102e21; background: #d3f879; border-color: #d3f879; }
+.data-flow { padding: clamp(12px, 2vw, 24px); background: #1b4030; border: 1px solid #54725f; border-radius: 14px; align-self: center; }
+.data-flow h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.data-flow ol { margin: 0; padding: 0; list-style: none; }
+.data-flow li + li { border-top: 1px solid #527261; }
+.data-flow a { display: grid; gap: .15rem; min-height: 54px; padding: 8px; color: #fff; text-decoration: none; }
+.data-flow a:hover strong { text-decoration: underline; }
+.data-flow small { color: #d3e2d4; }
+.project-section { border-bottom: 1px solid var(--site-line); padding: 30px 0; }
+.project-section h2 { margin: 0 0 8px; font: 500 clamp(1.7rem, 3.5vw, 2.6rem)/1.12 var(--site-serif); }
+.project-section p { color: var(--site-muted); }
+.data-proof { padding: 16px; border: 1px solid var(--site-line); border-radius: 10px; background: #fcfdfb; }
+.data-proof pre { overflow-x: auto; padding: 1rem; background: #e8f0e7; border-radius: 6px; }
+.data-proof summary { font-weight: 650; cursor: pointer; }
+.drug-flow { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; list-style: none; }
+.drug-flow li { display: flex; align-items: center; gap: 12px; font-weight: 650; }
+.drug-flow li + li::before { content: '→'; color: var(--site-accent); }
+.project-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.project-links a { display: grid; gap: 6px; min-height: 80px; padding: 16px; border: 1px solid var(--site-line); border-radius: 10px; color: var(--site-ink); background: #fcfdfb; text-decoration: none; }
+.project-links a:hover { background: var(--site-tint); }
+.project-links span { font-size: .9rem; color: var(--site-muted); }
+@media (max-width: 780px) { .data-hero, .project-links { grid-template-columns: minmax(0, 1fr); } }

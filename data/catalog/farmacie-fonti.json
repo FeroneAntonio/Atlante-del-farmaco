@@ -1,0 +1,6 @@
+[
+  {"farmacia":"11671","nome":"Farmacia Alfani Errico, Napoli","url":"https://farmaciaalfani.apotecanatura.it/","tipo":"Verifica sul portale della farmacia"},
+  {"farmacia":"11677","nome":"Farmacia Internicola, Napoli","url":"https://www.farmaciainternicola.it/prenotazioni/index.html","tipo":"Modulo di prenotazione della farmacia"},
+  {"farmacia":"12326","nome":"Farmacia Pifano, Salerno","url":"https://farmaciapifano.it/prenota-prodotto/","tipo":"Modulo di prenotazione della farmacia"},
+  {"farmacia":null,"nome":"Cercafarmaco · Unione Farmacie Informatizzate","url":"https://www.cercafarmaco.it/","tipo":"Giacenze consultabili presso le farmacie aderenti"}
+]

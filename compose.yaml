@@ -1,0 +1,30 @@
+services:
+  oracle:
+    image: ${ORACLE_IMAGE:-container-registry.oracle.com/database/free:latest}
+    environment:
+      ORACLE_PWD: ${ORACLE_SYSTEM_PASSWORD:?impostare ORACLE_SYSTEM_PASSWORD}
+    ports:
+      - "127.0.0.1:1521:1521"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "/opt/oracle/checkDBStatus.sh"]
+      interval: 20s
+      timeout: 10s
+      retries: 30
+    shm_size: 1gb
+  api:
+    build: .
+    profiles: ["app"]
+    volumes:
+      - ./data/materiali:/app/data/materiali:ro
+    env_file: .env
+    environment:
+      ORACLE_DSN: oracle:1521/FREEPDB1
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      oracle:
+        condition: service_healthy
+volumes:
+  oracle_data:

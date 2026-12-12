@@ -1,0 +1,248 @@
+{
+  "fonti": [
+    {
+      "id": "apoteca-11600",
+      "sede": "11600",
+      "nome": "Farmacie dei Golfi • Piazzetta Duca d’Aosta, Napoli",
+      "url": "https://farmaciedeigolfinapoli.apotecanatura.it/home.jsp",
+      "tipo": "Schede pubbliche per AIC e disponibilità di sede",
+      "metodo": "apoteca",
+      "indirizzo_fonte": "PIAZZETTA DUCA D'OSTA, 260, 80132, NAPOLI"
+    },
+    {
+      "id": "apoteca-11875",
+      "sede": "11875",
+      "nome": "Farmacie dei Golfi • Pozzuoli",
+      "url": "https://farmaciedeigolfipozzuoli.apotecanatura.it/home.jsp",
+      "tipo": "Schede pubbliche per AIC e disponibilità di sede",
+      "metodo": "apoteca",
+      "indirizzo_fonte": "VIA SOTTO IL MONTE, 7, 80078, POZZUOLI NAPOLI"
+    },
+    {
+      "id": "apoteca-11801",
+      "sede": "11801",
+      "nome": "Farmacie dei Golfi • Via Bartolo Longo, Napoli",
+      "url": "https://farmaciagiliberti.apotecanatura.it/home.jsp",
+      "tipo": "Schede pubbliche per AIC e disponibilità di sede",
+      "metodo": "apoteca",
+      "indirizzo_fonte": "Via Bartolo Longo, 66/A, 80147, Napoli"
+    },
+    {
+      "id": "apoteca-11671",
+      "sede": "11671",
+      "nome": "Farmacia Alfani • Napoli",
+      "url": "https://farmaciaalfani.apotecanatura.it/home.jsp",
+      "tipo": "Schede pubbliche per AIC e disponibilità di sede",
+      "metodo": "apoteca",
+      "indirizzo_fonte": "VIA CILEA, 122/126, 80127, NAPOLI"
+    },
+    {
+      "id": "montano",
+      "sede": "12259",
+      "nome": "Farmacia Montano Villani • Cava de’ Tirreni",
+      "url": "https://farmaciamontano.apotecanatura.it/home.jsp",
+      "tipo": "Schede pubbliche per AIC e disponibilità di sede",
+      "metodo": "apoteca",
+      "indirizzo_fonte": "VIA FILANGIERI, 2, 84013, CAVA DE' TIRRENI"
+    },
+    {
+      "id": "tafuri",
+      "sede": "11517",
+      "nome": "Farmacia Tafuri • Santa Maria Capua Vetere",
+      "url": "https://farmaciatafuri.apotecanatura.it/home.jsp",
+      "tipo": "Schede pubbliche per AIC, stato da verificare",
+      "metodo": "apoteca",
+      "indirizzo_fonte": "VIA AVEZZANA, 1, 81055, SANTA MARIA CAPUA VETERE"
+    },
+    {
+      "id": "del-daino",
+      "sede": "11183",
+      "nome": "Farmacia Del Daino • Avellino",
+      "url": "https://www.farmaciadeldaino.it/",
+      "tipo": "Prenotazione sul portale della farmacia",
+      "metodo": "collegamento",
+      "indirizzo_fonte": null
+    },
+    {
+      "id": "san-diodato",
+      "sede": "11271",
+      "nome": "Farmacia San Diodato • Benevento",
+      "url": "https://sandiodato.it/la-farmacia/",
+      "tipo": "Contatto e richiesta disponibilità",
+      "metodo": "collegamento",
+      "indirizzo_fonte": null
+    },
+    {
+      "id": "dr-max",
+      "sede": null,
+      "nome": "Dr. Max",
+      "url": "https://www.drmax.it/clicca-e-ritira",
+      "tipo": "Ritiro verificabile sul portale Dr. Max",
+      "metodo": "collegamento",
+      "indirizzo_fonte": null
+    },
+    {
+      "id": "forte-avellino",
+      "sede": "11181",
+      "nome": "Farmacia Forte • Avellino",
+      "url": "https://www.farmaciaforte.it/contatti",
+      "tipo": "Contatti e servizi della farmacia",
+      "metodo": "collegamento",
+      "indirizzo_fonte": null
+    },
+    {
+      "id": "federfarma-benevento",
+      "sede": null,
+      "nome": "Federfarma Benevento",
+      "url": "https://www.federfarmabenevento.it/",
+      "tipo": "Elenco e turni delle farmacie del Sannio",
+      "metodo": "collegamento",
+      "indirizzo_fonte": null
+    },
+    {
+      "id": "san-francesco-macerata",
+      "sede": "11463",
+      "nome": "Farmacia San Francesco • Macerata Campania",
+      "url": "https://www.apotecanatura.it/farmacia/ITHGMOY1LA_00000000/farmacia-san-francesco/",
+      "tipo": "Portale di ritiro indicato dalla farmacia",
+      "metodo": "collegamento",
+      "indirizzo_fonte": null
+    },
+    {
+      "id": "nabtop",
+      "sede": null,
+      "nome": "Nabtop",
+      "url": "https://app.nabtop.com/",
+      "tipo": "Ricerca di disponibilità sul portale delle farmacie aderenti",
+      "metodo": "collegamento",
+      "indirizzo_fonte": null
+    }
+  ],
+  "schede": [
+    {
+      "fonte": "apoteca-11600",
+      "aic": "012745168",
+      "url": "https://farmaciedeigolfinapoli.apotecanatura.it/tachipirina30cpr-div-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11600",
+      "aic": "012745016",
+      "url": "https://farmaciedeigolfinapoli.apotecanatura.it/tachipirinascir-120ml-120mg-5.html"
+    },
+    {
+      "fonte": "apoteca-11600",
+      "aic": "012745028",
+      "url": "https://farmaciedeigolfinapoli.apotecanatura.it/tachipirina10cpr-div-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11600",
+      "aic": "012745055",
+      "url": "https://farmaciedeigolfinapoli.apotecanatura.it/tachipirinabb-10supp-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11600",
+      "aic": "012745182",
+      "url": "https://farmaciedeigolfinapoli.apotecanatura.it/tachipirina16cpr-div-1000mg.html"
+    },
+    {
+      "fonte": "apoteca-11875",
+      "aic": "012745168",
+      "url": "https://farmaciedeigolfipozzuoli.apotecanatura.it/tachipirina30cpr-div-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11875",
+      "aic": "012745016",
+      "url": "https://farmaciedeigolfipozzuoli.apotecanatura.it/tachipirinascir-120ml-120mg-5.html"
+    },
+    {
+      "fonte": "apoteca-11875",
+      "aic": "012745028",
+      "url": "https://farmaciedeigolfipozzuoli.apotecanatura.it/tachipirina10cpr-div-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11875",
+      "aic": "012745055",
+      "url": "https://farmaciedeigolfipozzuoli.apotecanatura.it/tachipirinabb-10supp-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11875",
+      "aic": "012745182",
+      "url": "https://farmaciedeigolfipozzuoli.apotecanatura.it/tachipirina16cpr-div-1000mg.html"
+    },
+    {
+      "fonte": "apoteca-11801",
+      "aic": "012745168",
+      "url": "https://farmaciagiliberti.apotecanatura.it/tachipirina30cpr-div-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11801",
+      "aic": "012745016",
+      "url": "https://farmaciagiliberti.apotecanatura.it/tachipirinascir-120ml-120mg-5.html"
+    },
+    {
+      "fonte": "apoteca-11801",
+      "aic": "012745028",
+      "url": "https://farmaciagiliberti.apotecanatura.it/tachipirina10cpr-div-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11801",
+      "aic": "012745055",
+      "url": "https://farmaciagiliberti.apotecanatura.it/tachipirinabb-10supp-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11801",
+      "aic": "012745182",
+      "url": "https://farmaciagiliberti.apotecanatura.it/tachipirina16cpr-div-1000mg.html"
+    },
+    {
+      "fonte": "apoteca-11671",
+      "aic": "012745168",
+      "url": "https://farmaciaalfani.apotecanatura.it/tachipirina30cpr-div-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11671",
+      "aic": "012745016",
+      "url": "https://farmaciaalfani.apotecanatura.it/tachipirinascir-120ml-120mg-5.html"
+    },
+    {
+      "fonte": "dr-max",
+      "aic": "012745055",
+      "url": "https://www.drmax.it/tachipirina-bb-10supp-500mg"
+    },
+    {
+      "fonte": "montano",
+      "aic": "012745168",
+      "url": "https://farmaciamontano.apotecanatura.it/tachipirina30cpr-div-500mg.html"
+    },
+    {
+      "fonte": "montano",
+      "aic": "012745016",
+      "url": "https://farmaciamontano.apotecanatura.it/tachipirinascir-120ml-120mg-5.html"
+    },
+    {
+      "fonte": "montano",
+      "aic": "012745055",
+      "url": "https://farmaciamontano.apotecanatura.it/tachipirinabb-10supp-500mg.html"
+    },
+    {
+      "fonte": "apoteca-11600",
+      "aic": "025634015",
+      "url": "https://farmaciedeigolfinapoli.apotecanatura.it/nurofen12cpr-riv-200mg-4591.html"
+    },
+    {
+      "fonte": "apoteca-11801",
+      "aic": "025634015",
+      "url": "https://farmaciagiliberti.apotecanatura.it/nurofen12cpr-riv-200mg-4591.html"
+    },
+    {
+      "fonte": "apoteca-11875",
+      "aic": "025634015",
+      "url": "https://farmaciedeigolfipozzuoli.apotecanatura.it/nurofen12cpr-riv-200mg-4591.html"
+    },
+    {
+      "fonte": "tafuri",
+      "aic": "025634015",
+      "url": "https://farmaciatafuri.apotecanatura.it/nurofen12cpr-riv-200mg-4591.html"
+    }
+  ]
+}

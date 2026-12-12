@@ -1,0 +1,42 @@
+[Unit]
+Description=Health isolated PDF validator
+Requires=health-pdf.socket
+After=health-pdf.socket
+
+[Service]
+DynamicUser=yes
+User=health-pdf
+Group=health-pdf
+ExecStart=/usr/bin/env /opt/health-pdf-env/bin/python -I -B /opt/health-pdf-code/pdf_worker.py
+BindReadOnlyPaths=/var/www/clients/client1/web117/private/app/.venv:/opt/health-pdf-env
+BindReadOnlyPaths=/var/www/clients/client1/web117/private/pdf-worker:/opt/health-pdf-code
+InaccessiblePaths=/var/www /home /root
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+PrivateDevices=yes
+TemporaryFileSystem=/tmp:rw,size=16M,nosuid,nodev,noexec
+TemporaryFileSystem=/var/tmp:rw,size=16M,nosuid,nodev,noexec
+TemporaryFileSystem=/run:ro,size=1M,nosuid,nodev,noexec
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX
+UMask=0077
+MemoryMax=512M
+MemorySwapMax=0
+CPUQuota=100%
+TasksMax=32
+LimitNOFILE=64
+Restart=on-failure
+RestartSec=5

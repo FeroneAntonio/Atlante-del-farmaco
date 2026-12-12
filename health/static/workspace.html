@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102e21" />
+    <meta
+      name="description"
+      content="Health Campania: centri, assistente e area personale con fonti verificabili."
+    />
+    <title>Health · Progetto di Basi di Dati</title>
+    <link rel="icon" href="/static/mark.svg?v=e8b47698ba64" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/workspace.css?v=ed1d8710779c" />
+    <link rel="stylesheet" href="/static/site.css?v=45d29182d6e5" />
+  <link rel="stylesheet" href="/static/assistant-widget.css?v=39235a9f8f9b">
+  <script src="/static/assistant-widget.js?v=6e001e81f252" defer></script>
+    <script src="/static/workspace.js?v=d790b0662e33" defer></script>
+    <script src="/static/navigation.js?v=e03bf25a8f1c" defer></script>
+</head>
+  <body>
+    <a class="skip" href="#main">Vai al contenuto</a>
+    <header class="site-header course-nav">
+    <a class="brand" href="/"><img src="/static/mark.svg?v=e8b47698ba64" width="31" height="31" alt="">Health</a>
+    <nav aria-label="Navigazione principale" class="macro-nav">
+      <details name="health-menu"><summary>Progetto universitario</summary><ul>
+        <li><a href="/#idea">L’idea del progetto</a></li><li><a href="/#dato">Il percorso del dato</a></li>
+        <li><a href="/schema-er">Schema E‑R</a></li><li><a href="/schema-er#relazionale">Schema relazionale e DDL</a></li>
+        <li><a href="/#fonti">Fonti della traccia</a></li>
+      </ul></details>
+      <details name="health-menu"><summary>Farmaci</summary><ul>
+        <li><a href="/percorsi">Percorso regolatorio</a></li><li><a href="/workspace#updates">Versioni degli atti</a></li>
+        <li><a href="/workspace#centers">Centri di cura</a></li><li><a href="/workspace#assistant">Assistente</a></li>
+      </ul></details>
+      <a href="/farmacie">Farmacie</a><a href="/ricerca">Farmaci in sviluppo</a>
+      <a href="/analisi" data-analytics-link hidden>Scrivania analisi</a>
+    </nav>
+    <a class="course-account" id="account-link" href="/workspace#personal">Area personale</a>
+  </header>
+    <main id="main" tabindex="-1">
+      <section data-page="updates" class="page-title" hidden>
+        <p class="eyebrow">Registro delle pubblicazioni</p>
+        <h1>Versioni degli atti</h1>
+        <p class="lead">Pubblicazioni e ritiri verificati sulla piattaforma, con fonte e data di efficacia.</p>
+        <div id="publication-updates"></div>
+      </section>
+
+      <section data-page="centers" hidden>
+        <div class="page-title">
+          <p class="eyebrow">Catalogo territoriale</p>
+          <h1>Centri in Campania</h1>
+          <p class="lead">
+            Strutture di ricovero pubbliche e private presenti nell’elenco
+            ministeriale del 1 ottobre 2026. Il catalogo include sedi e codici
+            struttura; non comprende tutti gli ambulatori e i servizi sanitari.
+          </p>
+        </div>
+        <form id="center-search" class="inline-form">
+          <label
+            >Nome o comune<input
+              name="q"
+              placeholder="Cerca una struttura"
+              maxlength="100" /></label
+          ><button type="submit">Cerca ↗</button>
+        </form>
+        <p class="muted">
+          La presenza nel catalogo non dimostra l’autorizzazione a un farmaco.
+          <a href="/percorsi"
+            >Verifica le autorizzazioni documentate nella traccia ↗</a
+          >
+        </p>
+        <p id="center-status" role="status"></p>
+        <div id="center-results" class="center-grid"></div>
+      </section>
+      <section data-page="personal" hidden>
+        <div class="page-title">
+          <p class="eyebrow">Accesso a Health</p>
+          <h1>Area personale</h1>
+          <p class="lead" id="personal-intro">
+            Accedi con email o codice fiscale verificato e password. I dati
+            sanitari reali non sono collegati a questo ambiente.
+          </p>
+        </div>
+        <div id="auth-forms" class="auth-grid">
+          <form id="login-form" class="surface">
+            <h2>Accedi</h2>
+            <label
+              >Email o codice fiscale<input
+                name="identifier"
+                autocomplete="username"
+                required
+                maxlength="254" /></label
+            ><label
+              >Password<input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                maxlength="128" /></label
+            ><label
+              >Codice autenticatore o recupero, se attivo<input
+                name="code"
+                autocomplete="one-time-code"
+                maxlength="40" /></label
+            ><button type="submit">Accedi ↗</button>
+            <p class="muted">
+              Il codice fiscale identifica un profilo verificato. La password
+              protegge l’accesso.
+            </p>
+          </form>
+          <form id="register-form" class="surface" method="post">
+            <h2>Crea un account</h2>
+            <label
+              >Come ti chiami<input
+                name="display_name"
+                required
+                minlength="2"
+                maxlength="120"
+                autocomplete="name" /></label
+            ><label
+              >Email<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                maxlength="254" /></label
+            ><label
+              >Password, almeno 12 caratteri<input
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="12"
+                maxlength="128"
+                required /></label
+            ><label
+              >Profilo di interesse<select name="profile" aria-describedby="register-profile-help">
+                <option value="member">Utente / Paziente</option>
+                <option value="pharmacist">Farmacista</option>
+                <option value="clinician">Medico ospedaliero</option>
+                <option value="director">Direttore di struttura</option>
+              </select></label>
+            <p id="register-profile-help" class="muted">
+              Puoi iscriverti subito. Se hai un invito, puoi attivare il profilo verificato indicato nel codice.
+            </p>
+            <label
+              >Codice invito (opzionale)<input
+                name="invite"
+                maxlength="100"
+                autocomplete="off" /></label
+            ><button type="submit">Crea account</button>
+            <p id="register-error" role="alert" hidden></p>
+          </form>
+        </div>
+        <details id="recovery-panel">
+          <summary>
+            Recupera l’accesso con un codice ricevuto dall’amministratore
+          </summary>
+          <form id="recovery-form" class="surface">
+            <p class="muted">
+              Il referente verifica l’identità e consegna privatamente un codice
+              di 30 minuti. Nessuna email automatica è ancora configurata. Per
+              assistenza: info@rowtech.it.
+            </p>
+            <label
+              >Codice recupero account<input
+                name="token"
+                required
+                minlength="20"
+                maxlength="100"
+                autocomplete="off" /></label
+            ><label
+              >Nuova password<input
+                name="new_password"
+                type="password"
+                minlength="12"
+                maxlength="128"
+                autocomplete="new-password"
+                required /></label
+            ><label
+              >Codice autenticatore o recupero 2FA, se attivo<input
+                name="code"
+                autocomplete="one-time-code"
+                maxlength="40" /></label
+            ><button type="submit">Reimposta password</button>
+          </form>
+        </details>
+        <div id="personal-area" hidden>
+          <div class="account-bar">
+            <div>
+              <h2 id="greeting"></h2>
+              <p id="account-role" class="muted"></p>
+            </div>
+            <button id="logout" class="secondary">Esci</button>
+          </div>
+          <p id="account-profile-guide" class="muted" hidden></p>
+          <a id="director-dashboard" href="/analisi" class="course-button outline" hidden>Apri la scrivania analisi</a>
+          <nav class="tabs" aria-label="Area personale">
+            <button data-tab="searches">Farmacie e ricerche</button
+            ><button data-tab="saved">Salvati</button
+            ><button data-tab="notifications">Avvisi</button
+            ><button data-tab="tickets">Richieste</button
+            ><button data-tab="clinical">Profilo sanitario</button
+            ><button data-tab="delegations">Deleghe</button
+            ><button data-tab="audit">Registro accessi</button
+            ><button data-tab="security">Protezione</button
+            ><button data-tab="staff" id="staff-tab" hidden>Scrivania</button>
+          </nav>
+          <div id="personal-content"></div>
+        </div>
+      </section>
+      <div
+        id="notice"
+        class="notice"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+    </main>
+    <footer class="course-footer">
+  <span><strong>Health</strong> · Progetto di Basi di Dati · A.A. 2026/2027</span>
+  <nav aria-label="Documentazione">
+    <a href="/schema-er">Schema E‑R</a>
+    <a href="/#fonti">Fonti dei dati</a>
+    <a href="/openapi.json">Specifica API</a>
+  </nav>
+</footer>
+  </body>
+</html>

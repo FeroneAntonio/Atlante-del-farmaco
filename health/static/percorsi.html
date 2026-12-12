@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it" class="filo-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#032b1d">
+  <meta name="description" content="Consulta il percorso regolatorio documentato per farmaco e indicazione in Campania.">
+  <title>Patologie e principi attivi · Health</title>
+  <link rel="icon" href="/static/mark.svg?v=e8b47698ba64" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/site.css?v=45d29182d6e5">
+  <link rel="stylesheet" href="/static/percorsi.css?v=5c39da632755">
+  <script src="/static/percorsi.js?v=0fb9b850f624" defer></script>
+  <script src="/static/navigation.js?v=e03bf25a8f1c" defer></script>
+  <link rel="stylesheet" href="/static/assistant-widget.css?v=39235a9f8f9b">
+  <script src="/static/assistant-widget.js?v=6e001e81f252" defer></script>
+</head>
+<body>
+  <a class="path-skip" href="#percorsi">Vai al contenuto</a>
+  <header class="site-header course-nav">
+    <a class="brand" href="/"><img src="/static/mark.svg?v=e8b47698ba64" width="31" height="31" alt="">Health</a>
+    <nav aria-label="Navigazione principale" class="macro-nav">
+      <details name="health-menu"><summary>Progetto universitario</summary><ul>
+        <li><a href="/#idea">L’idea del progetto</a></li><li><a href="/#dato">Il percorso del dato</a></li>
+        <li><a href="/schema-er">Schema E‑R</a></li><li><a href="/schema-er#relazionale">Schema relazionale e DDL</a></li>
+        <li><a href="/#fonti">Fonti della traccia</a></li>
+      </ul></details>
+      <details name="health-menu"><summary>Farmaci</summary><ul>
+        <li><a href="/percorsi">Percorso regolatorio</a></li><li><a href="/workspace#updates">Versioni degli atti</a></li>
+        <li><a href="/workspace#centers">Centri di cura</a></li><li><a href="/workspace#assistant">Assistente</a></li>
+      </ul></details>
+      <a href="/farmacie">Farmacie</a><a href="/ricerca">Farmaci in sviluppo</a>
+      <a href="/analisi" data-analytics-link hidden>Scrivania analisi</a>
+    </nav>
+    <a class="course-account" id="account-link" href="/workspace#personal">Area personale</a>
+  </header>
+  <main class="path-shell" id="percorsi">
+    <section id="path-catalog" class="path-page" aria-labelledby="catalog-heading">
+      <header class="path-page-head">
+        <nav class="path-breadcrumb" aria-label="Percorso"><a href="/">Pagina iniziale</a><span aria-current="page">Percorsi</span></nav>
+        <h1 id="catalog-heading" tabindex="-1">Patologie e principi attivi</h1>
+        <p>Scrivi il nome di una malattia, di un principio attivo o di un medicinale, oppure il codice dell’indicazione. Apri la scheda per seguire il percorso dall’Europa alla Campania.</p>
+      </header>
+      <section class="path-catalog-search" aria-label="Ricerca nel catalogo">
+        <form class="path-catalog-form" id="path-search" autocomplete="off">
+          <label for="path-term">Cerca per patologia o principio attivo</label>
+          <div class="path-catalog-input">
+            <div class="path-combo" id="path-combo">
+              <input id="path-term" type="search" name="q" placeholder="Per esempio: carcinoma della tiroide, cabozantinib, IND0019" maxlength="180" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="path-suggestions">
+              <div id="path-combo-panel" class="path-combo-panel" hidden>
+                <div id="path-combo-filters" class="path-combo-filters" aria-label="Filtra i suggerimenti"></div>
+                <ul id="path-suggestions" class="path-suggestions" role="listbox" aria-label="Suggerimenti"></ul>
+                <p id="path-combo-empty" class="path-fine" hidden>Nessun suggerimento con questo filtro.</p>
+                <div id="path-combo-page" class="path-combo-page" hidden>
+                  <span id="path-combo-range"></span>
+                  <button id="path-combo-prev" type="button">‹ Precedenti</button>
+                  <button id="path-combo-next" type="button">Successivi ›</button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="path-button path-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>Cerca</button>
+          </div>
+        </form>
+        <fieldset id="path-result-filters" class="path-result-filters" hidden><legend>Filtra per tipo</legend></fieldset>
+        <p id="path-search-status" class="path-search-status" role="status"></p>
+        <ul id="path-results" class="path-results"></ul>
+        <button id="path-more" class="path-button" type="button" hidden>Mostra altri risultati</button>
+      </section>
+      <section class="path-sources" aria-labelledby="catalog-sources-heading">
+        <h2 id="catalog-sources-heading">Da dove vengono i dati del catalogo</h2>
+        <ul>
+          <li><strong>EMA e Commissione europea</strong><small>Pareri e decisioni riportati nei dati della traccia</small></li>
+          <li><strong>AIFA e Gazzetta Ufficiale</strong><small>Determine, esiti e date di pubblicazione</small></li>
+          <li><strong>Regione Campania</strong><small>Atti originali e centri per indicazione</small></li>
+        </ul>
+        <a href="/#fonti">Fonti e qualità dei dati</a>
+      </section>
+      <section id="path-example" class="path-card path-example" aria-labelledby="path-example-title">
+        <h2 id="path-example-title">Un percorso da esplorare</h2>
+        <a href="/percorsi?indicazione=IND0019"><span><strong>Cabozantinib</strong><small>Carcinoma differenziato della tiroide · IND0019</small></span><span aria-hidden="true">→</span></a>
+      </section>
+    </section>
+
+    <section id="path-report" class="path-page" aria-label="Scheda regolatoria" hidden>
+      <p id="path-detail-status" role="status" class="path-search-status"></p>
+      <article id="path-detail" class="path-page" hidden>
+        <header class="path-page-head">
+          <nav class="path-breadcrumb" aria-label="Percorso"><a href="/">Pagina iniziale</a><a href="/percorsi#cerca-catalogo" data-catalog>Patologie e principi attivi</a><span id="path-crumb" aria-current="page"></span></nav>
+          <h1 id="path-principle" tabindex="-1"></h1>
+          <p id="path-area" class="path-fine"></p>
+        </header>
+        <section class="path-status-head" id="path-status-head" aria-labelledby="path-status-title">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22c4-2 8-5.5 8-11V5l-8-3-8 3v6c0 5.5 4 9 8 11z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div><p class="path-status-label">Stato regolatorio</p><h2 id="path-status-title" aria-live="polite"></h2><p id="path-reference"></p></div>
+          <form id="path-date-form">
+            <label for="path-date">Situazione alla data</label>
+            <div><input id="path-date" name="al" type="date" required><button class="path-button" type="submit">Applica</button></div>
+          </form>
+        </section>
+        <section class="path-card" aria-labelledby="path-medicine-title"><h2 id="path-medicine-title">Medicinale nelle fonti</h2><p id="path-medicines"></p><p class="path-fine">Il luogo di produzione non è riportato nei file della traccia.</p></section>
+        <section class="path-stack" aria-labelledby="path-steps-title">
+          <h2 id="path-steps-title">Percorso regolatorio</h2>
+          <p class="path-fine">Le fonti europee e italiane documentano il medicinale. Gli atti regionali collegano la singola indicazione ai centri autorizzati.</p>
+          <nav id="path-related" class="path-related" aria-label="Indicazioni dello stesso principio" hidden></nav>
+          <section class="path-card path-ingredient" aria-labelledby="path-ingredient-name">
+            <header><div><h3 id="path-ingredient-name"></h3><p id="path-description" class="path-fine"></p></div><span class="path-badge" id="path-ingredient-badge"></span></header>
+            <ol id="path-stages" class="path-stages" aria-label="Tappe regolatorie"></ol>
+            <div id="path-evidence" class="path-evidence" hidden></div>
+          </section>
+        </section>
+        <section id="path-chronology" class="path-card" aria-labelledby="path-chronology-title">
+          <h2 id="path-chronology-title"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v4m8-4v4M3 9h18M10 22H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4"/><circle cx="17" cy="17" r="5"/><path d="M17 15v2l2 1"/></svg>Tempi dell’iter in Italia</h2>
+          <p id="path-chronology-summary"></p>
+          <ol id="path-dates" class="path-dates" aria-label="Date dell’iter nazionale e regionale"></ol>
+          <p class="path-fine">Le date di questa sequenza si riferiscono alla determina richiamata dal documento regionale quando il collegamento è disponibile.</p>
+        </section>
+        <figure class="path-card path-chart" id="path-chart" aria-labelledby="path-chart-title" hidden>
+          <figcaption><h2 id="path-chart-title">Centri con fonte per provincia</h2></figcaption>
+          <ul id="path-bars" class="path-bars"></ul>
+          <p class="path-fine" id="path-chart-note"></p>
+        </figure>
+        <section class="path-stack" aria-labelledby="path-acts-title"><h2 id="path-acts-title">Atti regionali e fonti</h2><a href="/workspace#updates">Consulta il registro delle versioni degli atti ↗</a><div id="path-acts" class="path-stack"></div></section>
+      </article>
+      <p id="path-detail-return" hidden><a href="/percorsi#cerca-catalogo" data-catalog>Torna alla ricerca</a></p>
+    </section>
+    <noscript><p>Attiva JavaScript per consultare i percorsi e cambiare la data di riferimento.</p></noscript>
+  </main>
+  <footer class="course-footer">
+    <span>Health · Progetto di Basi di Dati</span>
+    <nav aria-label="Documentazione"><a href="/schema-er#regolatorio">Schema regolatorio</a><a href="/#fonti">Fonti e qualità</a></nav>
+  </footer>
+</body>
+</html>

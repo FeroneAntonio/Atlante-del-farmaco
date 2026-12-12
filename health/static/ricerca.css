@@ -1,0 +1,12 @@
+#research-name { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+#research-studies li { display: grid; gap: .3rem; padding: .6rem .8rem; border-inline-start: 2px solid var(--path-halo); }
+#research-studies a { font-weight: 700; justify-self: start; }
+
+.path-shell #research-stages { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 43rem) { .path-shell #research-stages { grid-template-columns: minmax(0, 1fr); } }
+
+.path-shell .path-stage[data-state="inferred"] .path-stage-mark {
+  border-color: var(--path-primary);
+  background: var(--path-tint);
+  color: var(--path-primary);
+}

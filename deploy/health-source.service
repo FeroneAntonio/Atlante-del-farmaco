@@ -1,0 +1,42 @@
+[Unit]
+Description=Health isolated public-source PDF extraction
+Requires=health-source.socket
+After=health-source.socket
+
+[Service]
+DynamicUser=yes
+User=health-source
+Group=health-source
+ExecStart=/usr/bin/env /opt/health-source-env/bin/python -I -B /opt/health-source-code/source_worker.py
+BindReadOnlyPaths=/var/www/clients/client1/web117/private/app/.venv:/opt/health-source-env
+BindReadOnlyPaths=/var/www/clients/client1/web117/private/source-worker/code:/opt/health-source-code
+InaccessiblePaths=/var/www /home /root
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+PrivateDevices=yes
+TemporaryFileSystem=/tmp:rw,size=64M,nosuid,nodev,noexec
+TemporaryFileSystem=/var/tmp:rw,size=64M,nosuid,nodev,noexec
+TemporaryFileSystem=/run:ro,size=1M,nosuid,nodev,noexec
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX
+UMask=0077
+MemoryMax=1G
+MemorySwapMax=0
+CPUQuota=100%
+TasksMax=32
+LimitNOFILE=64
+Restart=on-failure
+RestartSec=5
