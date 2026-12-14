@@ -14,6 +14,7 @@ Progetto universitario di **Basi di Dati** · [Sito](https://health.rowtech.it/)
 | [Dossier per l’orale, PDF](docs/presentazione/Health-dossier-orale.pdf) | Architettura, Oracle, E-R, SQL, transazioni, monitoraggio, AI, voce e traccia da 12 minuti |
 | [Dossier, sorgente Markdown](docs/presentazione/DOSSIER.md) | Testo completo, diagrammi leggibili su GitHub e riferimenti tecnici |
 | [Appendici](docs/presentazione/APPENDICI.md) | Colonne e vincoli delle 28 tabelle, indici, inventario SQL e superfici HTTP |
+| [Guida tecnica per il gruppo](docs/presentazione/GUIDA-TECNICA-APEX-SSH-CODEX.md) | Oracle e APEX, accesso SSH, ruolo di Codex e comandi di installazione, rilascio e verifica |
 | [Laboratorio d’esame](docs/presentazione/LABORATORIO-ORALE.md) | Query da spiegare, casi di concorrenza, dimostrazione dei filtri e piano offline |
 | [Brief copione e studio](docs/presentazione/BRIEF-COPIONE.md) | Tempi, sequenza a cinque voci, obiezioni e dati da citare |
 | [Brief PowerPoint](docs/presentazione/BRIEF-SLIDE.md) · [Brief video](docs/presentazione/BRIEF-VIDEO.md) | Scaletta delle slide, note tecniche e storyboard per le riprese |
