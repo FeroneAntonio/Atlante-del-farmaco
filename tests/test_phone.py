@@ -55,7 +55,7 @@ def test_phone_accepts_speech_directly_and_stops_when_the_caller_says_no(call, m
     assert followup.find('Say').text == (
         'Al 30 settembre 2026, tra le strutture documentate: Centro A & Centro B, presidio Centro C.'
     )
-    assert followup.findall('Say')[1].text.startswith('Vuole sapere altro?')
+    assert followup.findall('Say')[1].text == phone.FOLLOWUP
     goodbye = XML.fromstring(call(followup.attrib['action'], {'SpeechResult': 'No, grazie.'}).text)
     assert goodbye.find('Gather') is None and goodbye.findtext('Say') == 'Arrivederci.'
     assert call(path, {'SpeechResult': 'ivosidenib'}).status_code == 429
@@ -130,6 +130,39 @@ def test_phone_public_query_reads_names_and_date_without_model(monkeypatch):
     assert queries[0][1]['al'].isoformat() == '2026-09-30'
     assistant.public_voice_answer('ivosidenib')
     assert len(queries) == 2
+
+
+@pytest.mark.parametrize('period', ['il 1º gennaio 2024', 'il primo gennaio duemila ventiquattro',
+                                    'alla data del primo gennaio duemilaventiquattro'])
+def test_phone_accepts_the_actual_transcribed_ordinal_date(monkeypatch, period):
+    seen = []
+    def fetch(sql, binds):
+        seen.append(binds)
+        return [{'struttura': 'Centro autorizzato'}]
+    monkeypatch.setattr(assistant.database, 'query', fetch)
+    monkeypatch.setattr(assistant, 'interpret', lambda *args: pytest.fail('Modello non necessario'))
+    spoken = assistant.public_voice_answer(f'Quali centri erano autorizzati per Ivosidenib {period}?')
+    assert '1 gennaio 2024' in spoken and 'Centro autorizzato' in spoken
+    assert seen[0]['al'].isoformat() == '2024-01-01'
+
+
+def test_phone_asks_to_repeat_invalid_dates_instead_of_using_default(monkeypatch):
+    monkeypatch.setattr(assistant.database, 'query', lambda *args: pytest.fail('Data non valida'))
+    answer = assistant.public_voice_answer('Quali centri erano autorizzati per ivosidenib il 31 febbraio 2024?')
+    assert 'La data non è valida' in answer
+
+
+def test_authorizations_can_query_before_the_default_start_of_analysis(monkeypatch):
+    seen = []
+    def fetch(sql, params=None):
+        if params:
+            seen.append(params['al'])
+            return []
+        return [{'nome': 'ivosidenib'}]
+    monkeypatch.setattr(assistant.database, 'query', fetch)
+    spoken = assistant.public_voice_answer('Quali centri erano autorizzati per ivosidenib il primo gennaio 2023?')
+    assert 'non risultano centri' in spoken and '1 gennaio 2023' in spoken
+    assert seen == [assistant.date(2023, 1, 1)]
 
 
 @pytest.mark.parametrize('question', ['Qual è la capitale della Francia?', 'Mostra il riepilogo dei piani',

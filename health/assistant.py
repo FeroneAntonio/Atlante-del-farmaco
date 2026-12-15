@@ -15,7 +15,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from health import queries
+from health import phone_catalog, queries
 from health.config import Settings
 from health.db import Database
 from health.portal.security import check_origin, client_key, digest, limiter
@@ -133,17 +133,25 @@ QUICK_ACTIONS={
 }
 
 ITALIAN_MONTHS = tuple('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split())
-SPOKEN_DATE = r"[0-9]{1,2} (?:" + '|'.join(ITALIAN_MONTHS) + r") 20[0-9]{2}"
+MONTH_PATTERN = '(?:' + '|'.join(ITALIAN_MONTHS) + ')'
+SPOKEN_2020S = ('venti', 'ventuno', 'ventidue', 'ventitre', 'ventiquattro',
+                'venticinque', 'ventisei', 'ventisette', 'ventotto', 'ventinove')
+SPOKEN_YEAR = re.compile(
+    r'\bdue\s*mila(?:\s*(venti\s*(?:uno|due|tr[eé]|quattro|cinque|sei|sette|otto|nove)|ventuno|ventotto|venti))?\b'
+)
+SPOKEN_DATE = rf"[0-9]{{1,2}} {MONTH_PATTERN} 20[0-9]{{2}}"
 REPORTING_DATE_TOKEN = rf'(20[0-9]{{2}}-[0-9]{{2}}-[0-9]{{2}}|[0-9]{{1,2}}/[0-9]{{1,2}}/20[0-9]{{2}}|{SPOKEN_DATE})'
+END_DATE_PREFIX = r'(?:al|il|alla data del|in data)'
 QUICK_PERIOD_SUFFIX = re.compile(
-    rf" (?:dal {REPORTING_DATE_TOKEN}(?: al {REPORTING_DATE_TOKEN})?|al {REPORTING_DATE_TOKEN}"
+    rf" (?:dal {REPORTING_DATE_TOKEN}(?: al {REPORTING_DATE_TOKEN})?|{END_DATE_PREFIX} {REPORTING_DATE_TOKEN}"
     r"|(?:nel|anno|nell'anno) 20[0-9]{2}|(?:negli )?ultimi [0-9]{1,3} giorni)$"
 )
 PRINCIPLE_NAMES_SQL = 'SELECT nome FROM principio_attivo ORDER BY nome'
 CONFIRMED_TRANSCRIPTIONS = {'bossinideinib': 'ivosidenib'}
 SPOKEN_AUTHORIZATION = re.compile(
-    r'(?:ciao[, ]+)?(?:mi puoi dire )?(?:quali (?:centri|ospedali|strutture) '
-    r'(?:sono autorizzat[ie] per|possono prescrivere)|dove (?:è autorizzato|si può prescrivere)) '
+    r'(?:ciao[, ]+)?(?:mi puoi dire )?(?:(?:centri|ospedali)(?: autorizzati)? per|quali (?:centri|ospedali|strutture) '
+    r'(?:(?:sono|erano|risultano|risultavano) autorizzat[ie] (?:per|a prescrivere)|'
+    r'(?:possono|potevano) prescrivere)|dove (?:è autorizzato|si può prescrivere)) '
     r"(?:(?:il|i|lo) |l')?(.+)"
 )
 SIMPLE_PRINCIPLE = re.compile(r'[a-z][a-z0-9-]{4,79}')
@@ -158,8 +166,12 @@ PERSONAL_QUESTION = re.compile(
     r'(?:il mio|la mia|il suo|la sua) (?:fascicolo|cartella|diagnosi|codice fiscale))\b'
 )
 PUBLIC_VOICE_LIMIT = (
-    'Posso rispondere sui centri e sulle autorizzazioni pubbliche di Health. '
-    'Per esempio: quali centri sono autorizzati per ivosidenib?'
+    'Posso consultare i dati pubblici di Health: centri autorizzati, percorsi dei farmaci, '
+    'punti di ritiro, strutture e studi. Mi dica che cosa vuole cercare.'
+)
+PRIVATE_PHONE_TOPIC = re.compile(
+    r'\b(?:pazient[ei]|fascicol\w*|cartell[ae] clinic\w*|codice fiscale|riepilogo dei piani|'
+    r'analisi di spesa|(?:quant[oa]|quanto si) spend\w*)\b'
 )
 
 
@@ -171,8 +183,21 @@ def searchable_principle(text):
     return ''.join(char for char in text.casefold() if char.isalnum())
 
 
+def normalized_reporting_question(text):
+    question = normalized_question(text)
+    question = re.sub(rf'\b(?:primo|1o|1°)(?= {MONTH_PATTERN}\b)', '1', question)
+    def year(match):
+        part = match[1]
+        if part is None:
+            return '2000'
+        word = re.sub(r'\s+', '', part).replace('é', 'e')
+        word = {'ventiuno': 'ventuno', 'ventiotto': 'ventotto'}.get(word, word)
+        return str(2020 + SPOKEN_2020S.index(word))
+    return SPOKEN_YEAR.sub(year, question)
+
+
 def catalog_action(text):
-    question = QUICK_PERIOD_SUFFIX.sub('', normalized_question(text))
+    question = QUICK_PERIOD_SUFFIX.sub('', normalized_reporting_question(text))
     selected = QUICK_ACTIONS.get(question)
     if selected is None and (spoken := SPOKEN_AUTHORIZATION.fullmatch(question)):
         term = spoken[1]
@@ -331,29 +356,61 @@ def brief_answer(action, result):
 
 
 def public_voice_answer(text):
-    dates = local_reporting_dates(text)
-    name = normalized_question(text)
+    name = normalized_reporting_question(text)
+    if PERSONAL_QUESTION.search(name) or PRIVATE_PHONE_TOPIC.search(name):
+        return PUBLIC_VOICE_LIMIT
+    relative = re.search(r'\b(oggi|ieri|domani)$', name)
+    if relative:
+        day = date.today() + timedelta(days={'ieri': -1, 'oggi': 0, 'domani': 1}[relative[1]])
+        name = f'{name[:relative.start()].strip()} al {day.isoformat()}'
+    try:
+        dates = local_reporting_dates(name)
+    except HTTPException as error:
+        if error.status_code != 422:
+            raise
+        return 'La data non è valida. Può ripeterla indicando giorno, mese e anno?'
+    if not dates and re.search(rf'\b{END_DATE_PREFIX} \S+ {MONTH_PATTERN}\b', name):
+        return 'Per cercare la data giusta mi dica giorno, mese e anno.'
+    question = QUICK_PERIOD_SUFFIX.sub('', name)
+    lookup = phone_catalog.answer(question, database, dates.get('end'))
+    if lookup is not None:
+        return lookup
     if SIMPLE_PRINCIPLE.fullmatch(name) or searchable_principle(name) in CONFIRMED_TRANSCRIPTIONS:
         action = catalog_action('quali centri sono autorizzati per ' + name)
     else:
         action = catalog_action(text)
     if action is None:
-        if not in_health_scope(text) or not capacity.acquire(blocking=False):
+        if not in_health_scope(text):
             return PUBLIC_VOICE_LIMIT
+        if not capacity.acquire(blocking=False):
+            return 'Il servizio è occupato. Provi con una domanda breve, indicando il nome del farmaco o della struttura.'
         try:
-            action, _ = interpret(text, False)
+            action, _ = interpret(question, False)
+        except HTTPException as error:
+            if error.status_code != 503:
+                raise
+            return 'Mi dica il nome del farmaco, della struttura o della patologia da cercare nei dati di Health.'
         finally:
             capacity.release()
+    if action.intent == 'centers' and not action.structure:
+        return phone_catalog.structures('')
     if action.intent != 'authorizations' or action.structure:
         return PUBLIC_VOICE_LIMIT
-    action = action.model_copy(update={'start': None, 'end': dates.get('end')})
+    end = dates.get('end')
+    if end and end > date(2026, 9, 30):
+        rows = database.query("SELECT reference_date FROM dataset_info WHERE id = 1")
+        if rows and (snapshot := rows[0]['reference_date']):
+            snapshot = snapshot.date() if isinstance(snapshot, datetime) else snapshot
+            if end > snapshot:
+                return f'Per le autorizzazioni l’archivio Health arriva al {italian_date(snapshot)}. Può chiedermi la situazione a quella data.'
+    action = action.model_copy(update={'start': None, 'end': end})
     return brief_answer(action, execute_action(action))
 
 
 def execute_action(action):
     start=action.start or date(2024,1,1)
     end=action.end or date(2026,9,30)
-    if start>end:
+    if start>end and (action.intent != 'authorizations' or action.start is not None):
         raise HTTPException(422,'La data iniziale deve precedere quella finale')
     binds=dict(dal=start,al=end,area=None,struttura=action.structure,asl=None)
     if action.intent=='help':
@@ -428,7 +485,7 @@ def status():
 
 def local_reporting_dates(text):
     """Interpreta solo riferimenti temporali locali; non inoltra date al provider esterno."""
-    text=normalized_question(text)
+    text=normalized_reporting_question(text)
     values={}
     def parse(value):
         try:
@@ -439,7 +496,7 @@ def local_reporting_dates(text):
         except ValueError:
             raise HTTPException(422,'Data non valida. Usa i campi Dal e Al.') from None
     start=re.search(r'\bdal\s+'+REPORTING_DATE_TOKEN,text)
-    end=re.search(r'\bal\s+'+REPORTING_DATE_TOKEN,text)
+    end=re.search(r'\b'+END_DATE_PREFIX+r'\s+'+REPORTING_DATE_TOKEN,text)
     if start: values['start']=parse(start[1])
     if end: values['end']=parse(end[1])
     year=re.search(r"\b(?:nel|anno|nell'anno)\s+(20[0-9]{2})\b",text)

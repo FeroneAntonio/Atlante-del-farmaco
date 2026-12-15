@@ -1,4 +1,4 @@
-"""Chiamate in ingresso, limitate alle autorizzazioni pubbliche."""
+"""Chiamate in ingresso con accesso ai soli dati pubblici di Health."""
 import hmac
 import os
 import re
@@ -18,11 +18,11 @@ from health.portal.security import limiter
 PREFIX = '/api/phone'
 router = APIRouter(prefix=PREFIX, include_in_schema=False)
 NOTICE = (
-    "Sono Health, l’assistente automatico dei centri autorizzati. "
-    "La domanda viene trascritta. Non dica dati personali o clinici. Quale farmaco cerca?"
+    "Sono Health. Mi chieda di farmaci, centri, punti di ritiro o studi. "
+    "La domanda viene trascritta. Non dica dati personali."
 )
 NEURAL_VOICE = 'Polly.Bianca-Neural'
-FOLLOWUP = 'Vuole sapere altro? Può dire il nome di un altro principio attivo.'
+FOLLOWUP = 'Vuole sapere altro su farmaci, strutture o studi?'
 GOODBYE = 'Arrivederci.'
 QUESTION_LIMIT = 3
 HOSPITAL_AGENCY = re.compile(r'\bA\.O\.R\.N\.\s*', re.I)

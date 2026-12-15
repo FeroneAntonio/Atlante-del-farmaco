@@ -1,6 +1,6 @@
 # Chiamate in ingresso · Health
 
-L’integrazione usa lo stesso schema di configurazione Twilio Voice già adottato da Row Tech. Non avvia chiamate in uscita. Riutilizza la classificazione e le query pubbliche di Health. La chiamata consente fino a tre turni sulle autorizzazioni per principio attivo. I percorsi di ritiro, il portale e le analisi personali restano consultabili nei rispettivi canali web.
+L’integrazione usa lo stesso schema di configurazione Twilio Voice già adottato da Row Tech. Non avvia chiamate in uscita. Riutilizza la classificazione e le query pubbliche di Health. La chiamata consente fino a tre turni di consultazione in lettura delle fonti pubbliche del sito. Il portale personale e le analisi riservate richiedono l’accesso web appropriato.
 
 ## Configurazione
 
@@ -11,7 +11,7 @@ Il webhook Voice in ingresso usa `POST https://health.rowtech.it/api/phone/incom
 ## Flusso e confini
 
 1. Il messaggio iniziale identifica il servizio come automatico, spiega che il parlato è trascritto dal servizio telefonico e invita a escludere dati personali e clinici. La domanda vocale parte senza tastiera.
-2. Una domanda di autorizzazione semplice raggiunge la query Oracle predefinita. Il nome o il refuso si confrontano con il catalogo. Il fallback locale interpreta le domande pertinenti che non corrispondono al percorso diretto, con un timeout breve. Il ramo telefonico esclude il fallback GPT esterno.
+2. L’assistente usa le query pubbliche di Oracle per le autorizzazioni, le confezioni, le farmacie, le strutture e il percorso regolatorio. Usa le fonti pubblicate da Health per i punti di ritiro e l’estratto degli studi. Verifica le segnalazioni di disponibilità già salvate senza avviare ricerche esterne. Capisce anche una data pronunciata come «il primo gennaio duemilaventiquattro». Per una data non leggibile chiede di ripeterla. Il fallback locale interpreta domande pertinenti fuori dallo schema diretto con un timeout breve. Il ramo telefonico esclude il fallback GPT esterno.
 3. Health invia al provider il testo breve composto da risultati pubblici verificabili o un messaggio di chiarimento. Dopo la risposta Health chiede se l’utente vuole sapere altro. Un rifiuto, il silenzio o il limite di tre turni chiudono la chiamata. Health non salva l’audio o la trascrizione. Provider, impostazioni di trattamento e metadati telefonici si verificano separatamente prima dell’uso reale. Il numero chiamante non autentica un profilo Health.
 
 ## Sintesi telefonica
