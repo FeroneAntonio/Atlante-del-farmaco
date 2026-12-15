@@ -7,11 +7,11 @@ Usare insieme [dossier](DOSSIER.md), [appendici](APPENDICI.md), [laboratorio](LA
 
 ## Copione, studio e adattamenti
 
-Il [copione finale a tre voci](COPIONE-TRE-VOCI.md) e il [PDF per le prove](Health-copione-tre-voci.pdf) governano tempi, turni e ordine delle dimostrazioni. I cinque nomi restano gli autori del progetto. Ogni relatore studia l’intero nucleo e sa spiegare autonomamente lo stesso caso. I materiali derivati per slide e video rispettano questo ordine.
+Il [copione finale a cinque voci](COPIONE-CINQUE-VOCI.md) e il [PDF per le prove](Health-copione-cinque-voci.pdf) fissano cinque blocchi consecutivi e una durata di prova di circa 20 minuti. I cinque nomi restano gli autori del progetto. Ogni relatore studia l’intero nucleo e sa spiegare autonomamente lo stesso caso. I materiali derivati per slide e video rispettano questo ordine.
 
 - Aprire con la traccia, passare da modello e DDL a ETL, regole PL/SQL, dashboard e revisione Oracle, poi presentare assistente e telefono come estensioni.
 - Collegare a ogni slide una prova esatta, una frase del copione e una schermata di riserva. Per il telefono usare il caso di ivosidenib al 1 gennaio 2024.
-- Preparare schede di studio sui tre blocchi e una simulazione con domande incrociate. Per le misure e la revisione del telefono consultare il capitolo 18 della relazione.
+- Preparare schede di studio sui cinque blocchi e una simulazione con domande incrociate. Per le misure e la revisione del telefono consultare il capitolo 18 della relazione.
 - Conservare la versione breve e la demo offline incluse nel copione.
 
 ## Affermazioni da mantenere precise

@@ -3,22 +3,22 @@
 **Health · Progetto di Basi di Dati**
 **Realizzato da** Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi Panariello.
 
-Seguire il [copione a tre voci](COPIONE-TRE-VOCI.md). Preparare una presentazione 16:9 con circa 12 slide principali e 4 di riserva. Mettere l’approfondimento nelle note del relatore, con passaggi da dire, file di riferimento e una domanda possibile del professore. Se la figura fosse troppo grande, inserirla come orientamento e fare un ritaglio ad alta risoluzione della relazione da spiegare. Le frecce devono corrispondere al senso degli attributi e delle chiavi. Citare la fonte vicino al grafico o alla schermata.
+Seguire il [copione a cinque voci](COPIONE-CINQUE-VOCI.md). Preparare una presentazione 16:9 con circa 12 slide principali e 4 di riserva. Mettere l’approfondimento nelle note del relatore, con passaggi da dire, file di riferimento e una domanda possibile del professore. Se la figura fosse troppo grande, inserirla come orientamento e fare un ritaglio ad alta risoluzione della relazione da spiegare. Le frecce devono corrispondere al senso degli attributi e delle chiavi. Citare la fonte vicino al grafico o alla schermata.
 
 | Slide | Titolo | Cosa deve far vedere | Nelle note |
 |---:|---|---|---|
-| 1 | Health | Titolo, corso, cinque autori e una riga sul problema | Aprire con una domanda riferita a indicazione, data e centro |
-| 2 | La traccia originale | Requisiti Oracle, CSV e dashboard | Mostrare pagina 3. La voce rientra nelle estensioni |
-| 3 | Il modello E-R | Due percorsi che si incontrano sull’indicazione | Panoramica con 19 entità e 28 relazioni |
-| 4 | Dal concettuale al relazionale | TESTO_ATTO con PK composta e PIANO con FK | Distinguere le 28 tabelle dalle entità del diagramma |
-| 5 | Fonti, ETL e anomalie | CSV, riconciliazione, transazione Oracle | 15.937 erogazioni distinte e otto orfane |
-| 6 | Regole PL/SQL | Prescrizione, sostituzione di un atto e controllo quantità | Compound trigger ed estremi inclusivi |
-| 7 | Concorrenza e ripristino | Due sessioni, guardia e prova di restore | READ COMMITTED, FOR UPDATE WAIT 5, copia logica e replica prevista |
-| 8 | Cabozantinib, IND0019 | Schermata del percorso con data e fonte del centro | 15 centri riconciliati e 19 sedi nell’atto con perimetro spiegato |
-| 9 | Dashboard e data mart | Un solo filtro e il calcolo di un indicatore | Browser, Apache, FastAPI e Oracle. Dichiarare grana, periodo e denominatore |
-| 10 | Revisione Oracle | Riepilogo prima e dopo, due aggregati e letture logiche | Risultati equivalenti nei casi provati e circa 68% di letture logiche in meno nel riepilogo generale |
-| 11 | Assistente web, farmacie e ritiro | Domanda, risposta, fonte. Una confezione AIC con sportello | Separare query predefinite, SELECT validata, correzione proposta del nome e disponibilità |
-| 12 | Il database al telefono | Ivosidenib, primo gennaio 2024, data ISO e risultato Oracle | Mostrare la demo o la schermata di riserva. Citare Luca, confini pubblici e misure dei due segmenti |
+| 1 | Health e la traccia | Domanda iniziale, corso e cinque autori | Alfonso apre con struttura, indicazione e data |
+| 2 | Modello E-R | Panoramica e relazione tra atti e percorso clinico | Alfonso mostra cardinalità ed entità |
+| 3 | Relazionale e DDL Oracle | TESTO_ATTO con PK composta, PIANO con FK e AUTORIZZAZIONE | Alfonso spiega vincoli e indice |
+| 4 | Caricamento e qualità | Dai 17 CSV a tabelle e anomalie | Nello distingue sei duplicati e otto orfane |
+| 5 | PL/SQL e affidabilità | Controllo a fine istruzione, due sessioni e prova di restore | Nello spiega trigger, concorrenza e ripristino |
+| 6 | Revisione Oracle | Cinque sottoquery prima, due aggregati dopo | Nello mostra risultati equivalenti e circa 68% di letture logiche in meno nel riepilogo generale |
+| 7 | Cabozantinib, IND0019 | Catena regolatoria, due date e PDF regionale | Luigi spiega 19 sedi nell’atto e 15 centri riconciliati |
+| 8 | Confezioni e ritiro | Una scheda con AIC e sportello | Luigi distingue prescrizione, ritiro e giacenza |
+| 9 | Dal browser a Oracle | Apache, Uvicorn, FastAPI, driver Oracle e ritorno JSON | Andriy mostra una richiesta di Percorsi |
+| 10 | Dashboard e profili | Un solo filtro e il calcolo di un indicatore | Andriy dichiara popolazione e denominatore |
+| 11 | Assistente e SELECT | Sei atti via vista, poi anteprima ed esecuzione per ruolo | Antonio distingue regola, fallback e SQL diretto |
+| 12 | Telefono e chiusura | Ivosidenib, data ISO e risultato Oracle | Antonio mostra la chiamata o la scheda di riserva |
 | R1 | Dizionario Oracle | Tre tabelle cruciali con colonne e vincoli | Atto, autorizzazione, piano |
 | R2 | Viste e metriche | SQL commentato e formula spesa media | DISTINCT, orfane, date, NULL |
 | R3 | Ruoli e accessi | Matrice risorsa/ruolo e PDF | Sessione, MFA, audit e isolamento |

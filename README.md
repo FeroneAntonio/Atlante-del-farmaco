@@ -19,7 +19,7 @@ Progetto universitario di **Basi di Dati** · [Sito](https://health.rowtech.it/)
 | [Appendici](docs/presentazione/APPENDICI.md) | Colonne e vincoli delle 28 tabelle, indici, inventario SQL e superfici HTTP |
 | [Guida tecnica per il gruppo](docs/presentazione/GUIDA-TECNICA-APEX-SSH-CODEX.md) | Oracle e APEX, accesso SSH, ruolo di Codex e comandi di installazione, rilascio e verifica |
 | [Laboratorio d’esame](docs/presentazione/LABORATORIO-ORALE.md) | Query da spiegare, casi di concorrenza, dimostrazione dei filtri e piano offline |
-| [Copione finale a tre voci, PDF](docs/presentazione/Health-copione-tre-voci.pdf) · [Testo Markdown](docs/presentazione/COPIONE-TRE-VOCI.md) | Parlato completo, scaletta, demo e ripasso per tutti |
+| [Copione finale a cinque voci, PDF](docs/presentazione/Health-copione-cinque-voci.pdf) · [Testo Markdown](docs/presentazione/COPIONE-CINQUE-VOCI.md) | Parlato completo, scaletta, demo e ripasso per tutti |
 | [Brief copione e studio](docs/presentazione/BRIEF-COPIONE.md) | Istruzioni per prove, slide e materiali di supporto |
 | [Brief PowerPoint](docs/presentazione/BRIEF-SLIDE.md) · [Brief video](docs/presentazione/BRIEF-VIDEO.md) | Scaletta delle slide, note tecniche e storyboard per le riprese |
 | [Verifiche del 12 dicembre](docs/presentazione/VERIFICA-2026-12-12.md) | Test, collaudo HTTPS, snapshot, audio e misure con perimetro e data |

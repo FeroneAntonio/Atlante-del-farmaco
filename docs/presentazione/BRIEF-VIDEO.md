@@ -3,7 +3,7 @@
 **Health · Progetto di Basi di Dati**
 **Realizzato da** Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi Panariello.
 
-Usare il [copione finale a tre voci](COPIONE-TRE-VOCI.md) per preparare una visita guidata di circa cinque minuti. L’idea è seguire una sola domanda dai documenti fino alla risposta. Lo spettatore deve capire quali dati sostengono una risposta e dove l’architettura interviene. La voce narrante può essere registrata da chi presenta. La voce sintetica di Health è una funzione del prodotto dimostrata nella sua interfaccia e, se presente nel montaggio, va etichettata.
+Usare il [copione finale a cinque voci](COPIONE-CINQUE-VOCI.md) per preparare una visita guidata di circa cinque minuti. L’idea è seguire una sola domanda dai documenti fino alla risposta. Lo spettatore deve capire quali dati sostengono una risposta e dove l’architettura interviene. La voce narrante può essere registrata da chi presenta. La voce sintetica di Health è una funzione del prodotto dimostrata nella sua interfaccia e, se presente nel montaggio, va etichettata.
 
 | Tempo | Inquadratura | Spiegazione suggerita | Testo a schermo |
 |---|---|---|---|
