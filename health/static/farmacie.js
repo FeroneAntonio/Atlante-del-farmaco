@@ -11,6 +11,7 @@
   const bbox = { west: 13.65, east: 16.35, north: 41.65, south: 39.9 };
   let registry, origin, selected, request, stockRequest, stockTimer, googleMap, rows = [];
   let viewport = { ...extent }, offset = 0;
+  let directorySelection;
   const size = 4;
   const value = input => input.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
   const node = (tag, text, cls) => {
@@ -112,7 +113,11 @@
     const scope = get('farmacia-scope').value;
     rows = registry.sedi.filter(row => {
       const label = value([row.nome,row.comune,row.provincia,row.indirizzo,row.cap].join(' '));
-      return query.every(word => label.includes(word)) && (scope === 'tutte' || (scope === 'fonti' ? labels.has(row.id) : available(row.id)));
+      const matchesScope = scope === 'tutte' || (scope === 'fonti' ? labels.has(row.id) : available(row.id));
+      const matchesQuery = directorySelection
+        ? row[directorySelection.field] === directorySelection.value
+        : query.every(word => label.includes(word));
+      return matchesScope && matchesQuery;
     });
     if (origin) rows.sort((a,b) => (a.posizione ? distance(origin,a.posizione) : Infinity) - (b.posizione ? distance(origin,b.posizione) : Infinity));
     if (reset) offset = 0;
@@ -166,7 +171,6 @@
   get('farmacia-prev').onclick = () => { offset -= size; renderRows(); };
   get('farmacia-next').onclick = () => { offset += size; renderRows(); };
   get('farmacia-scope').onchange = () => update();
-  filter.oninput = () => update();
   filter.onchange = () => {
     const sameCity = registry?.sedi.find(row => value(row.comune) === value(filter.value) && row.posizione);
     if (sameCity) { focusSite(sameCity.posizione); frame(); }
@@ -186,6 +190,8 @@
     origin = [0,1].map(index => candidates.reduce((sum,row) => sum + row.posizione[index],0)/candidates.length);
     status.textContent = `Distanze dal punto approssimativo di ${candidates[0].comune}, calcolato dalle sedi del comune.`;
     filter.value = '';
+    directorySelection = undefined;
+    siteSuggestions.close();
     focusSite(candidates[0].posizione);
     update(); focusNearest();
   };
@@ -361,49 +367,93 @@
       }
     } catch (error) { if (!controller.signal.aborted) status.textContent = error.message; }
   }
+  function combobox(input, panel, list, pick, cancel = () => {}) {
+    let choices = [];
+    let active = -1;
+
+    function activate(index) {
+      active = index;
+      [...list.children].forEach((option, position) => {
+        option.setAttribute('aria-selected', String(position === index));
+      });
+      if (index < 0) {
+        input.removeAttribute('aria-activedescendant');
+        return;
+      }
+      const option = list.children[index];
+      input.setAttribute('aria-activedescendant', option.id);
+      option.scrollIntoView({ block: 'nearest' });
+    }
+
+    function close() {
+      cancel();
+      choices = [];
+      list.replaceChildren();
+      panel.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      activate(-1);
+    }
+
+    function choose(item) {
+      close();
+      pick(item);
+    }
+
+    function show(items) {
+      choices = items;
+      list.replaceChildren(...items.map((item, index) => {
+        const option = node('li');
+        option.id = list.id + '-' + index;
+        option.setAttribute('role', 'option');
+        option.append(node('strong', item.label), node('small', item.detail));
+        option.addEventListener('mousedown', event => event.preventDefault());
+        option.addEventListener('click', () => choose(item));
+        return option;
+      }));
+      activate(-1);
+      panel.hidden = !items.length;
+      input.setAttribute('aria-expanded', String(!panel.hidden));
+    }
+
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Escape' || event.key === 'Tab') {
+        if (event.key === 'Escape' && !panel.hidden) event.preventDefault();
+        close();
+        return;
+      }
+      if (!choices.length) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        const initial = step === 1 ? 0 : choices.length - 1;
+        activate(active < 0 ? initial : (active + step + choices.length) % choices.length);
+      } else if (event.key === 'Enter' && active >= 0) {
+        event.preventDefault();
+        choose(choices[active]);
+      }
+    });
+    document.addEventListener('pointerdown', event => {
+      if (event.target !== input && !panel.contains(event.target)) close();
+    });
+    return { close, show };
+  }
+
   const term = get('farmaco-term');
-  const suggestions = get('farmaco-suggestions');
-  const suggestionPanel = get('farmaco-suggestion-panel');
   let suggestionRequest, suggestionTimer;
-  let suggestedProducts = [];
-  let activeSuggestion = -1;
+  const productSuggestions = combobox(term, get('farmaco-suggestion-panel'), get('farmaco-suggestions'), product => {
+    term.value = product.aic;
+    form.requestSubmit();
+  }, () => {
+    clearTimeout(suggestionTimer);
+    suggestionRequest?.abort();
+  });
 
   function findProducts(text, signal) {
     return json('/api/farmacie/prodotti?' + new URLSearchParams({ q: text }), signal);
   }
 
-  function activateSuggestion(index) {
-    activeSuggestion = index;
-    [...suggestions.children].forEach((option, position) => {
-      option.setAttribute('aria-selected', String(position === index));
-    });
-    if (index < 0) {
-      term.removeAttribute('aria-activedescendant');
-      return;
-    }
-    const option = suggestions.children[index];
-    term.setAttribute('aria-activedescendant', option.id);
-    option.scrollIntoView({ block: 'nearest' });
-  }
-
-  function closeSuggestions() {
-    clearTimeout(suggestionTimer);
-    suggestionRequest?.abort();
-    suggestedProducts = [];
-    suggestions.replaceChildren();
-    suggestionPanel.hidden = true;
-    term.setAttribute('aria-expanded', 'false');
-    activateSuggestion(-1);
-  }
-
-  function pickSuggestion(product) {
-    term.value = product.aic;
-    closeSuggestions();
-    form.requestSubmit();
-  }
-
   term.addEventListener('input', () => {
-    closeSuggestions();
+    productSuggestions.close();
     const text = term.value.trim();
     if (text.length < 2) return;
 
@@ -413,54 +463,58 @@
       try {
         const products = await findProducts(text, signal);
         if (signal.aborted || term.value.trim() !== text) return;
-        suggestedProducts = products.slice(0, 6);
-        if (!suggestedProducts.length) return;
-        const options = suggestedProducts.map((product, index) => {
-          const option = node('li');
-          option.id = 'farmaco-suggestion-' + index;
-          option.setAttribute('role', 'option');
-          option.setAttribute('aria-selected', 'false');
-          const detail = [product.confezione, 'AIC ' + product.aic].filter(Boolean).join(' · ');
-          option.append(node('strong', product.nome), node('small', detail));
-          option.addEventListener('mousedown', event => event.preventDefault());
-          option.addEventListener('click', () => pickSuggestion(product));
-          return option;
-        });
-        suggestions.replaceChildren(...options);
-        suggestionPanel.hidden = false;
-        term.setAttribute('aria-expanded', 'true');
+        productSuggestions.show(products.slice(0, 6).map(product => ({
+          aic: product.aic,
+          label: product.nome,
+          detail: [product.confezione, 'AIC ' + product.aic].filter(Boolean).join(' · '),
+        })));
       } catch {
-        if (!signal.aborted) closeSuggestions();
+        if (!signal.aborted) productSuggestions.close();
       }
     }, 200);
   });
 
-  term.addEventListener('keydown', event => {
-    if (event.key === 'Escape' || event.key === 'Tab') {
-      if (event.key === 'Escape' && !suggestionPanel.hidden) event.preventDefault();
-      closeSuggestions();
-      return;
+  const siteSuggestions = combobox(filter, get('farmacia-suggestion-panel'), get('farmacia-suggestions'), item => {
+    filter.value = item.label;
+    directorySelection = item;
+    update();
+    const position = rows.find(row => row.posizione)?.posizione;
+    if (position) {
+      focusSite(position);
+      frame();
     }
-    if (!suggestedProducts.length) return;
-    const last = suggestedProducts.length - 1;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      const index = event.key === 'ArrowDown'
-        ? (activeSuggestion === last ? 0 : activeSuggestion + 1)
-        : (activeSuggestion <= 0 ? last : activeSuggestion - 1);
-      activateSuggestion(index);
-    } else if (event.key === 'Enter' && activeSuggestion >= 0) {
-      event.preventDefault();
-      pickSuggestion(suggestedProducts[activeSuggestion]);
-    }
+    if (item.field === 'id') selectSite(item.value);
   });
 
-  document.addEventListener('pointerdown', event => {
-    if (event.target !== term && !suggestionPanel.contains(event.target)) closeSuggestions();
+  function suggestSites() {
+    const text = value(filter.value);
+    if (text.length < 2) return siteSuggestions.close();
+    const places = new Map();
+    const sites = [];
+    const postal = /^\d+$/.test(text);
+    for (const row of rows) {
+      const field = postal ? 'cap' : 'comune';
+      const place = row[field];
+      if (place && value(place).startsWith(text) && !places.has(place)) {
+        const detail = postal ? 'CAP · ' + row.comune : 'Comune · ' + row.provincia;
+        places.set(place, { label: place, detail, field, value: place });
+      }
+      if (sites.length < 6) {
+        sites.push({ label: row.nome, detail: [row.comune, row.indirizzo].filter(Boolean).join(' · '),
+          field: 'id', value: row.id });
+      }
+    }
+    siteSuggestions.show([...places.values()].slice(0, 3).concat(sites).slice(0, 6));
+  }
+
+  filter.addEventListener('input', () => {
+    directorySelection = undefined;
+    update();
+    suggestSites();
   });
 
   form.onsubmit = async event => {
-    event.preventDefault(); closeSuggestions(); request?.abort(); stockRequest?.abort(); clearTimeout(stockTimer);
+    event.preventDefault(); productSuggestions.close(); request?.abort(); stockRequest?.abort(); clearTimeout(stockTimer);
     confirmations.clear(); reports.clear(); externalCheck.hidden = true;
     coverage.hidden = true;
     portals.replaceChildren();
@@ -522,6 +576,7 @@
     registry = data;
     get('map-title').textContent = `Farmacie in Campania · ${it.format(data.totale)} sedi`;
     update();
+    if (document.activeElement === filter) suggestSites();
   }).catch(error => { get('farmacia-count').textContent = error.message; });
   json('/api/farmacie/fonti').then(sources => {
     for (const source of sources) {

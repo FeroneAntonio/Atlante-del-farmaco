@@ -6,7 +6,7 @@
   <link rel="icon" href="/static/mark.svg?v=e8b47698ba64" type="image/svg+xml">
   <link rel="stylesheet" href="/static/site.css?v=45d29182d6e5"><link rel="stylesheet" href="/static/percorsi.css?v=5c39da632755"><link rel="stylesheet" href="/static/farmacie.css?v=fba15e51bdf5">
   <script src="/static/farmacie-mappa.js?v=9fafc72fd05d" defer></script>
-  <script src="/static/farmacie.js?v=548c573023ce" defer></script>
+  <script src="/static/farmacie.js?v=c49ff16ed6f3" defer></script>
   <script src="/static/navigation.js?v=e03bf25a8f1c" defer></script>
   <link rel="stylesheet" href="/static/assistant-widget.css?v=4f9c7bd4e610">
   <script src="/static/assistant-widget.js?v=363d113eda00" defer></script>
@@ -74,8 +74,15 @@
       <h2 id="map-title">Farmacie in Campania</h2>
       <p class="path-fine">La giacenza riguarda la confezione selezionata. Contatta la farmacia per confermare il ritiro.</p>
       <div class="pharmacy-controls">
-        <label>Cerca un comune o una sede<input type="search" id="farmacia-filter" maxlength="100" placeholder="Comune, CAP o farmacia"></label>
+        <label for="farmacia-filter">Cerca un comune o una sede
+          <input type="search" id="farmacia-filter" maxlength="100" placeholder="Comune, CAP o farmacia"
+            autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+            aria-controls="farmacia-suggestions">
+        </label>
         <button type="button" class="path-button" id="farmacia-comune-origin">Usa il comune</button>
+      </div>
+      <div class="path-combo-panel" id="farmacia-suggestion-panel" hidden>
+        <ul class="path-suggestions path-stack" id="farmacia-suggestions" role="listbox" aria-label="Comuni, CAP e sedi suggeriti"></ul>
       </div>
       <p class="path-fine" id="location-status" aria-live="polite">Scrivi un comune e seleziona «Usa il comune» per ordinare le sedi per distanza approssimativa.</p>
       <div class="pharmacy-layout">
