@@ -1,0 +1,73 @@
+EXPLAINED SQL STATEMENT:
+------------------------
+/* health_review_d7dcb97d_5_prima */ -- Un ambito indica il farmaco
+(vale per tutte le sue indicazioni) oppure una sola indicazione. SELECT
+DISTINCT t.id atto_id, d.id determina_id, a.nome principio,
+i.area, g.data_pubblicazione, t.data_atto,        t.data_atto -
+g.data_pubblicazione giorni FROM atto t JOIN determina d ON d.id =
+t.determina_id JOIN pubblicazione_gu g ON g.id = d.gu_id JOIN
+determina_farmaco df ON df.determina_id = d.id LEFT JOIN indicazione si
+ON si.codice = df.indicazione_codice JOIN principio_attivo a ON a.id =
+COALESCE(df.principio_id, si.principio_id) JOIN indicazione i ON
+i.codice = si.codice OR (si.codice IS NULL AND i.principio_id = a.id)
+WHERE t.data_atto IS NOT NULL
+
+Plan hash value: 1194761534
+
+-----------------------------------------------------------------------
+| Id  | Operation                          | Name             | Rows  |
+-----------------------------------------------------------------------
+|   0 | SELECT STATEMENT                   |                  |       |
+|   1 |  HASH UNIQUE                       |                  |   106 |
+|   2 |   VIEW                             | VW_ORE_1B990F03  |   106 |
+|   3 |    UNION-ALL                       |                  |   106 |
+|   4 |     NESTED LOOPS                   |                  |     1 |
+|   5 |      NESTED LOOPS                  |                  |     1 |
+|   6 |       NESTED LOOPS                 |                  |     1 |
+|*  7 |        HASH JOIN                   |                  |    61 |
+|*  8 |         HASH JOIN                  |                  |    59 |
+|*  9 |          HASH JOIN                 |                  |    59 |
+|  10 |           TABLE ACCESS FULL        | DETERMINA        |   105 |
+|* 11 |           TABLE ACCESS FULL        | ATTO             |   124 |
+|  12 |          TABLE ACCESS FULL         | PUBBLICAZIONE_GU |    72 |
+|  13 |         INDEX FAST FULL SCAN       | UQ_AMBITO        |   110 |
+|  14 |        TABLE ACCESS BY INDEX ROWID | INDICAZIONE      |     1 |
+|* 15 |         INDEX UNIQUE SCAN          | SYS_C009150      |     1 |
+|* 16 |       INDEX UNIQUE SCAN            | SYS_C009123      |     1 |
+|  17 |      TABLE ACCESS BY INDEX ROWID   | PRINCIPIO_ATTIVO |     1 |
+|* 18 |     HASH JOIN                      |                  |   105 |
+|* 19 |      HASH JOIN                     |                  |    61 |
+|* 20 |       FILTER                       |                  |       |
+|  21 |        NESTED LOOPS OUTER          |                  |    61 |
+|* 22 |         HASH JOIN                  |                  |    61 |
+|* 23 |          HASH JOIN                 |                  |    59 |
+|* 24 |           HASH JOIN                |                  |   104 |
+|  25 |            TABLE ACCESS FULL       | PUBBLICAZIONE_GU |    72 |
+|  26 |            TABLE ACCESS FULL       | DETERMINA        |   105 |
+|* 27 |           TABLE ACCESS FULL        | ATTO             |   124 |
+|  28 |          INDEX FAST FULL SCAN      | UQ_AMBITO        |   110 |
+|  29 |         TABLE ACCESS BY INDEX ROWID| INDICAZIONE      |     1 |
+|* 30 |          INDEX UNIQUE SCAN         | SYS_C009150      |     1 |
+|  31 |       TABLE ACCESS FULL            | PRINCIPIO_ATTIVO |   156 |
+|  32 |      TABLE ACCESS FULL             | INDICAZIONE      |   267 |
+-----------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   7 - access("DF"."DETERMINA_ID"="D"."ID")
+   8 - access("G"."ID"="D"."GU_ID")
+   9 - access("D"."ID"="T"."DETERMINA_ID")
+  11 - filter("T"."DATA_ATTO" IS NOT NULL)
+  15 - access("CODICE"="DF"."INDICAZIONE_CODICE")
+  16 - access("A"."ID"=COALESCE("DF"."PRINCIPIO_ID","PRINCIPIO_ID"))
+  18 - access("I"."PRINCIPIO_ID"="A"."ID")
+       filter(LNNVL("I"."CODICE"="SI"."CODICE"))
+  19 - access("A"."ID"=COALESCE("DF"."PRINCIPIO_ID","SI"."PRINCIPIO_ID")
+              )
+  20 - filter("SI"."CODICE" IS NULL)
+  22 - access("DF"."DETERMINA_ID"="D"."ID")
+  23 - access("D"."ID"="T"."DETERMINA_ID")
+  24 - access("G"."ID"="D"."GU_ID")
+  27 - filter("T"."DATA_ATTO" IS NOT NULL)
+  30 - access("SI"."CODICE"="DF"."INDICAZIONE_CODICE")

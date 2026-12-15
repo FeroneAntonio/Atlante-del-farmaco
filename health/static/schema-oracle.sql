@@ -270,7 +270,10 @@ CREATE TABLE erogazione (
     confezioni NUMBER(8) NOT NULL CHECK (confezioni > 0),
     canale VARCHAR2(200) NOT NULL,
     costo_euro NUMBER(14, 2) NOT NULL CHECK (costo_euro >= 0),
-    farmacia_codice VARCHAR2(30) NOT NULL REFERENCES farmacia
+    farmacia_codice VARCHAR2(30) NOT NULL REFERENCES farmacia,
+    CONSTRAINT ck_erogazione_canale CHECK (
+        canale IN ('Distribuzione diretta', 'Distribuzione per conto')
+    )
 )
 /
 -- Il paziente della visita è quello del piano. La nota clinica è un attributo facoltativo.

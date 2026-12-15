@@ -33,15 +33,23 @@ LEFT JOIN v_piani p ON p.codice = r.piano_codice
 /
 CREATE OR REPLACE VIEW v_recepimenti AS
 -- Un ambito indica il farmaco (vale per tutte le sue indicazioni) oppure una sola indicazione.
+WITH ambiti AS (
+    SELECT df.determina_id, i.principio_id, i.area
+    FROM determina_farmaco df
+    JOIN indicazione i ON i.codice = df.indicazione_codice
+    UNION ALL
+    SELECT df.determina_id, i.principio_id, i.area
+    FROM determina_farmaco df
+    JOIN indicazione i ON i.principio_id = df.principio_id
+    WHERE df.indicazione_codice IS NULL
+)
 SELECT DISTINCT t.id atto_id, d.id determina_id, a.nome principio,
-       i.area, g.data_pubblicazione, t.data_atto,
+       ambiti.area, g.data_pubblicazione, t.data_atto,
        t.data_atto - g.data_pubblicazione giorni
 FROM atto t JOIN determina d ON d.id = t.determina_id
 JOIN pubblicazione_gu g ON g.id = d.gu_id
-JOIN determina_farmaco df ON df.determina_id = d.id
-LEFT JOIN indicazione si ON si.codice = df.indicazione_codice
-JOIN principio_attivo a ON a.id = COALESCE(df.principio_id, si.principio_id)
-JOIN indicazione i ON i.codice = si.codice OR (si.codice IS NULL AND i.principio_id = a.id)
+JOIN ambiti ON ambiti.determina_id = d.id
+JOIN principio_attivo a ON a.id = ambiti.principio_id
 WHERE t.data_atto IS NOT NULL
 /
 CREATE OR REPLACE VIEW v_fatti_spesa AS
@@ -53,9 +61,8 @@ SELECT e.codice, e.data_erogazione, e.costo_euro, e.confezioni,
 FROM v_erogazioni e JOIN confezione c ON c.aic = e.aic
 JOIN principio_attivo a ON a.id = c.principio_id
 /
--- Esempi eseguibili in SQLcl dopo aver definito le bind:
--- VAR dal VARCHAR2(10); EXEC :dal := '2024-01-01';
--- VAR al VARCHAR2(10); EXEC :al := '2026-09-30';
+-- Esempi eseguibili in SQLcl. Le date fissano la fotografia didattica.
+-- Il runner installa le viste e lascia queste interrogazioni alla consultazione.
 -- Pazienti attivi per ASL alla data di riferimento.
 SELECT asl, COUNT(DISTINCT paziente_codice) pazienti
 FROM v_piani
@@ -65,7 +72,7 @@ GROUP BY asl ORDER BY pazienti DESC
 -- Spesa per area e principio. Le erogazioni orfane hanno area non attribuibile.
 SELECT area, principio, SUM(costo_euro) spesa_euro
 FROM v_fatti_spesa
-WHERE data_erogazione BETWEEN DATE '2024-01-01' AND DATE '2026-09-30'
+WHERE data_erogazione >= DATE '2024-01-01' AND data_erogazione < DATE '2026-10-01'
 GROUP BY area, principio ORDER BY spesa_euro DESC
 /
 -- Distribuzione temporale della spesa.
@@ -91,4 +98,33 @@ FROM abilitazione_registro GROUP BY registro_codice, struttura_codice
 SELECT f.tipo, f.denominazione, COUNT(*) erogazioni, SUM(e.costo_euro) spesa_euro
 FROM erogazione e JOIN farmacia f ON f.codice = e.farmacia_codice
 GROUP BY f.tipo, f.denominazione ORDER BY spesa_euro DESC
+/
+-- Quota di spesa dei primi cinque principi sul totale (un principio può coprire più aree).
+WITH per_principio AS (
+    SELECT principio, SUM(costo_euro) spesa
+    FROM v_fatti_spesa
+    WHERE data_erogazione >= DATE '2024-01-01' AND data_erogazione < DATE '2026-10-01'
+    GROUP BY principio
+), classifica AS (
+    SELECT principio, spesa, ROW_NUMBER() OVER (ORDER BY spesa DESC, principio) posizione
+    FROM per_principio
+)
+SELECT NVL(SUM(CASE WHEN posizione <= 5 THEN spesa END), 0) spesa_primi_cinque,
+       NVL(SUM(spesa), 0) spesa_totale,
+       ROUND(100 * SUM(CASE WHEN posizione <= 5 THEN spesa END)
+                 / NULLIF(SUM(spesa), 0), 2) quota_percento
+FROM classifica
+/
+-- Strutture senza autorizzazione efficace per una precisa indicazione alla data scelta.
+-- È un confronto sul dataset, senza inferenze sulle autorizzazioni non acquisite.
+SELECT s.codice, s.denominazione
+FROM struttura s
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM autorizzazione a
+    WHERE a.struttura_codice = s.codice AND a.indicazione_codice = 'IND0019'
+      AND a.data_inizio <= DATE '2026-09-30'
+      AND (a.data_fine IS NULL OR a.data_fine >= DATE '2026-09-30')
+)
+ORDER BY s.codice
 /

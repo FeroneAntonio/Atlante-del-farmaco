@@ -11,6 +11,8 @@ Progetto universitario di **Basi di Dati** · [Sito](https://health.rowtech.it/)
 | Documento | Contenuto |
 |---|---|
 | [Traccia originale del corso, PDF](docs/traccia-originale.pdf) | Consegna «Healthcare» del prof. Vincenzo Moscato, a.a. 2026/2027. Dataset, requisiti e formato di consegna |
+| [Relazione di progetto, PDF](relazione.pdf) | Modello, implementazione e impatto misurato della revisione SQL |
+| [Verifica SQL su Oracle](docs/verifica-sql/README.md) | Piani, equivalenza dei risultati, letture logiche e tempi prima/dopo |
 | [Dossier per l’orale, PDF](docs/presentazione/Health-dossier-orale.pdf) | Architettura, Oracle, E-R, SQL, transazioni, monitoraggio, AI, voce e traccia da 12 minuti |
 | [Dossier, sorgente Markdown](docs/presentazione/DOSSIER.md) | Testo completo, diagrammi leggibili su GitHub e riferimenti tecnici |
 | [Appendici](docs/presentazione/APPENDICI.md) | Colonne e vincoli delle 28 tabelle, indici, inventario SQL e superfici HTTP |
@@ -20,7 +22,7 @@ Progetto universitario di **Basi di Dati** · [Sito](https://health.rowtech.it/)
 | [Brief PowerPoint](docs/presentazione/BRIEF-SLIDE.md) · [Brief video](docs/presentazione/BRIEF-VIDEO.md) | Scaletta delle slide, note tecniche e storyboard per le riprese |
 | [Verifiche del 12 dicembre](docs/presentazione/VERIFICA-2026-12-12.md) | Test, collaudo HTTPS, snapshot, audio e misure con perimetro e data |
 
-La [relazione precedente](relazione.pdf) e le note originarie aiutano a vedere l’evoluzione del progetto. Per i nomi delle tabelle, gli attributi e la presentazione corrente usare il DDL, le appendici e il dossier qui sopra.
+Per l’orale, la sezione 5 della relazione collega le modifiche a query e trigger alle misure su Oracle e alle prove d’integrità.
 
 ## Il nucleo del progetto
 

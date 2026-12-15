@@ -160,6 +160,35 @@ def test_overlapping_authorization_is_rejected(connection):
         assert caught.value.args[0].code == 20014
 
 
+def test_batch_dispensing_is_atomic_and_rejects_unknown_channel(connection):
+    with connection.cursor() as cursor:
+        code, day, _ = valid_plan(cursor)
+        cursor.execute("""
+            SELECT MIN(c.aic)
+            FROM confezione c JOIN indicazione i ON i.principio_id = c.principio_id
+            JOIN piano p ON p.indicazione_codice = i.codice
+            WHERE p.codice = :code
+        """, code=code)
+        aic = cursor.fetchone()[0]
+        cursor.execute("SELECT MIN(codice) FROM farmacia WHERE tipo = 'OSPEDALIERA'")
+        pharmacy = cursor.fetchone()[0]
+        cursor.callproc("health_rules.crea_prescrizione", ["TEST_BATCH", code, day, 1])
+        for canal, size, error in (("Errato", 1, 2290), ("Distribuzione diretta", 2, 20012)):
+            with pytest.raises(oracledb.DatabaseError) as caught:
+                cursor.execute("""
+                    INSERT INTO erogazione (
+                        codice, prescrizione_codice, riferimento_fonte, data_erogazione,
+                        aic, confezioni, canale, costo_euro, farmacia_codice
+                    )
+                    SELECT 'TEST_BATCH_' || LEVEL, 'TEST_BATCH', 'TEST_BATCH', :day,
+                           :aic, 1, :canal, 1, :pharmacy
+                    FROM dual CONNECT BY LEVEL <= :row_count
+                """, day=day, aic=aic, canal=canal, pharmacy=pharmacy, row_count=size)
+            assert caught.value.args[0].code == error
+            cursor.execute("SELECT COUNT(*) FROM erogazione WHERE prescrizione_codice = 'TEST_BATCH'")
+            assert cursor.fetchone()[0] == 0
+
+
 def test_dpc_requires_an_enabled_community_pharmacy(connection):
     with connection.cursor() as cursor:
         cursor.execute("""

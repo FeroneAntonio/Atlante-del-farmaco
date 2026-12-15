@@ -1,0 +1,6 @@
+{
+  "checked_at": "2026-12-15T09:21:07.953468+00:00",
+  "dataset_sha256": "aaf177ceeb92a168f522dbba7d9b72dfd5f5a7757dbad51d58ac9805ab7eb977",
+  "counts_and_compilation": "passed",
+  "operational_integration_tests": "eseguire separatamente pytest -m oracle"
+}

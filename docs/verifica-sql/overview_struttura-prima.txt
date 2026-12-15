@@ -1,0 +1,146 @@
+EXPLAINED SQL STATEMENT:
+------------------------
+/* health_review_d7dcb97d_1_prima */      SELECT       (SELECT COUNT(*)
+FROM hp_v_piani WHERE data_emissione <= :al         AND data_scadenza
+>= :al AND      (:struttura IS NULL OR struttura_codice = :struttura)
+  AND (:asl IS NULL OR asl = :asl)     AND (:area IS NULL OR area =
+:area) ) piani_attivi,       (SELECT COUNT(DISTINCT paziente_codice)
+FROM hp_v_piani         WHERE data_emissione <= :al AND data_scadenza
+>= :al AND      (:struttura IS NULL OR struttura_codice = :struttura)
+  AND (:asl IS NULL OR asl = :asl)     AND (:area IS NULL OR area =
+:area) ) pazienti_attivi,       (SELECT NVL(SUM(costo_euro), 0) FROM
+hp_v_fatti_spesa         WHERE data_erogazione BETWEEN :dal AND :al AND
+     (:struttura IS NULL OR struttura_codice = :struttura)     AND
+(:asl IS NULL OR asl = :asl)     AND (:area IS NULL OR area = :area) )
+spesa_euro,       (SELECT COUNT(*) FROM hp_v_fatti_spesa         WHERE
+data_erogazione BETWEEN :dal AND :al AND      (:struttura IS NULL OR
+struttura_codice = :
+
+Plan hash value: 3015804751
+
+------------------------------------------------------------------
+| Id  | Operation                 | Name                 | Rows  |
+------------------------------------------------------------------
+|   0 | SELECT STATEMENT          |                      |       |
+|   1 |  SORT AGGREGATE           |                      |     1 |
+|   2 |   VIEW                    | VW_ORE_2DEBD83D      |  2150 |
+|   3 |    UNION-ALL              |                      |  2150 |
+|*  4 |     FILTER                |                      |       |
+|*  5 |      HASH JOIN            |                      |  1985 |
+|*  6 |       HASH JOIN           |                      |  1985 |
+|*  7 |        TABLE ACCESS FULL  | INDICAZIONE          |   267 |
+|*  8 |        TABLE ACCESS FULL  | PIANO                |  1985 |
+|*  9 |       TABLE ACCESS FULL   | PAZIENTE             |  3000 |
+|* 10 |     FILTER                |                      |       |
+|* 11 |      HASH JOIN            |                      |   165 |
+|* 12 |       HASH JOIN           |                      |   165 |
+|* 13 |        TABLE ACCESS FULL  | PIANO                |   165 |
+|* 14 |        TABLE ACCESS FULL  | INDICAZIONE          |   267 |
+|* 15 |       TABLE ACCESS FULL   | PAZIENTE             |  3000 |
+|  16 |  SORT AGGREGATE           |                      |     1 |
+|  17 |   VIEW                    | VM_NWVW_1            |  2150 |
+|  18 |    HASH GROUP BY          |                      |  2150 |
+|  19 |     VIEW                  | VW_ORE_64A6BE84      |  2150 |
+|  20 |      UNION-ALL            |                      |  2150 |
+|* 21 |       FILTER              |                      |       |
+|* 22 |        HASH JOIN          |                      |  1985 |
+|* 23 |         HASH JOIN         |                      |  1985 |
+|* 24 |          TABLE ACCESS FULL| INDICAZIONE          |   267 |
+|* 25 |          TABLE ACCESS FULL| PIANO                |  1985 |
+|* 26 |         TABLE ACCESS FULL | PAZIENTE             |  3000 |
+|* 27 |       FILTER              |                      |       |
+|* 28 |        HASH JOIN          |                      |   165 |
+|* 29 |         HASH JOIN         |                      |   165 |
+|* 30 |          TABLE ACCESS FULL| PIANO                |   165 |
+|* 31 |          TABLE ACCESS FULL| INDICAZIONE          |   267 |
+|* 32 |         TABLE ACCESS FULL | PAZIENTE             |  3000 |
+|  33 |  SORT AGGREGATE           |                      |     1 |
+|* 34 |   FILTER                  |                      |       |
+|* 35 |    FILTER                 |                      |       |
+|* 36 |     HASH JOIN RIGHT OUTER |                      | 18745 |
+|  37 |      VIEW                 | V_PIANI              |  3853 |
+|* 38 |       HASH JOIN           |                      |  3853 |
+|  39 |        TABLE ACCESS FULL  | PAZIENTE             |  3000 |
+|* 40 |        HASH JOIN          |                      |  3853 |
+|  41 |         TABLE ACCESS FULL | INDICAZIONE          |   267 |
+|  42 |         TABLE ACCESS FULL | PIANO                |  3853 |
+|* 43 |      HASH JOIN OUTER      |                      | 15140 |
+|* 44 |       TABLE ACCESS FULL   | EROGAZIONE           | 15140 |
+|  45 |       TABLE ACCESS FULL   | PRESCRIZIONE         | 16452 |
+|  46 |  SORT AGGREGATE           |                      |     1 |
+|* 47 |   FILTER                  |                      |       |
+|* 48 |    FILTER                 |                      |       |
+|* 49 |     HASH JOIN RIGHT OUTER |                      | 18745 |
+|  50 |      VIEW                 | V_PIANI              |  3853 |
+|* 51 |       HASH JOIN           |                      |  3853 |
+|  52 |        TABLE ACCESS FULL  | PAZIENTE             |  3000 |
+|* 53 |        HASH JOIN          |                      |  3853 |
+|  54 |         TABLE ACCESS FULL | INDICAZIONE          |   267 |
+|  55 |         TABLE ACCESS FULL | PIANO                |  3853 |
+|* 56 |      HASH JOIN OUTER      |                      | 15140 |
+|* 57 |       INDEX FAST FULL SCAN| IX_EROGAZIONE_PRESCR | 15140 |
+|  58 |       TABLE ACCESS FULL   | PRESCRIZIONE         | 16452 |
+|  59 |  SORT AGGREGATE           |                      |     1 |
+|* 60 |   FILTER                  |                      |       |
+|* 61 |    FILTER                 |                      |       |
+|  62 |     NESTED LOOPS OUTER    |                      | 15140 |
+|* 63 |      INDEX FAST FULL SCAN | IX_EROGAZIONE_PRESCR | 15140 |
+|* 64 |      INDEX UNIQUE SCAN    | SYS_C009260          |     1 |
+|  65 |  FAST DUAL                |                      |     1 |
+------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   4 - filter(:STRUTTURA IS NULL)
+   5 - access("Z"."CODICE"="P"."PAZIENTE_CODICE")
+   6 - access("I"."CODICE"="P"."INDICAZIONE_CODICE")
+   7 - filter((:AREA IS NULL OR "I"."AREA"=:AREA))
+   8 - filter(("P"."DATA_EMISSIONE"<=:AL AND "P"."DATA_SCADENZA">=:AL))
+   9 - filter((:ASL IS NULL OR "Z"."ASL"=:ASL))
+  10 - filter(LNNVL(:STRUTTURA IS NULL))
+  11 - access("Z"."CODICE"="P"."PAZIENTE_CODICE")
+  12 - access("I"."CODICE"="P"."INDICAZIONE_CODICE")
+  13 - filter(("P"."STRUTTURA_CODICE"=:STRUTTURA AND
+              "P"."DATA_EMISSIONE"<=:AL AND "P"."DATA_SCADENZA">=:AL))
+  14 - filter((:AREA IS NULL OR "I"."AREA"=:AREA))
+  15 - filter((:ASL IS NULL OR "Z"."ASL"=:ASL))
+  21 - filter(:STRUTTURA IS NULL)
+  22 - access("Z"."CODICE"="P"."PAZIENTE_CODICE")
+  23 - access("I"."CODICE"="P"."INDICAZIONE_CODICE")
+  24 - filter((:AREA IS NULL OR "I"."AREA"=:AREA))
+  25 - filter(("P"."DATA_EMISSIONE"<=:AL AND "P"."DATA_SCADENZA">=:AL))
+  26 - filter((:ASL IS NULL OR "Z"."ASL"=:ASL))
+  27 - filter(LNNVL(:STRUTTURA IS NULL))
+  28 - access("Z"."CODICE"="P"."PAZIENTE_CODICE")
+  29 - access("I"."CODICE"="P"."INDICAZIONE_CODICE")
+  30 - filter(("P"."STRUTTURA_CODICE"=:STRUTTURA AND
+              "P"."DATA_EMISSIONE"<=:AL AND "P"."DATA_SCADENZA">=:AL))
+  31 - filter((:AREA IS NULL OR "I"."AREA"=:AREA))
+  32 - filter((:ASL IS NULL OR "Z"."ASL"=:ASL))
+  34 - filter(:AL>=:DAL)
+  35 - filter(((:STRUTTURA IS NULL OR
+              "P"."STRUTTURA_CODICE"=:STRUTTURA) AND (:ASL IS NULL OR "P"."ASL"=:ASL)
+              AND (:AREA IS NULL OR COALESCE("P"."AREA",'Non attribuibile')=:AREA)))
+  36 - access("P"."CODICE"="R"."PIANO_CODICE")
+  38 - access("Z"."CODICE"="P"."PAZIENTE_CODICE")
+  40 - access("I"."CODICE"="P"."INDICAZIONE_CODICE")
+  43 - access("R"."CODICE"="E"."PRESCRIZIONE_CODICE")
+  44 - filter(("E"."DATA_EROGAZIONE">=:DAL AND
+              "E"."DATA_EROGAZIONE"<=:AL))
+  47 - filter(:AL>=:DAL)
+  48 - filter(((:STRUTTURA IS NULL OR
+              "P"."STRUTTURA_CODICE"=:STRUTTURA) AND (:ASL IS NULL OR "P"."ASL"=:ASL)
+              AND (:AREA IS NULL OR COALESCE("P"."AREA",'Non attribuibile')=:AREA)))
+  49 - access("P"."CODICE"="R"."PIANO_CODICE")
+  51 - access("Z"."CODICE"="P"."PAZIENTE_CODICE")
+  53 - access("I"."CODICE"="P"."INDICAZIONE_CODICE")
+  56 - access("R"."CODICE"="E"."PRESCRIZIONE_CODICE")
+  57 - filter(("E"."DATA_EROGAZIONE">=:DAL AND
+              "E"."DATA_EROGAZIONE"<=:AL))
+  60 - filter((:AL>=:DAL AND :AREA IS NULL AND :ASL IS NULL AND
+              :STRUTTURA IS NULL))
+  61 - filter(CASE  WHEN "R"."CODICE" IS NULL THEN 1 ELSE 0 END =1)
+  63 - filter(("E"."DATA_EROGAZIONE">=:DAL AND
+              "E"."DATA_EROGAZIONE"<=:AL))
+  64 - access("R"."CODICE"="E"."PRESCRIZIONE_CODICE")

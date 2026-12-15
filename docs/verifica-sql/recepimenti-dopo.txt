@@ -1,0 +1,43 @@
+EXPLAINED SQL STATEMENT:
+------------------------
+/* health_review_d7dcb97d_5_dopo */ SELECT * FROM v_recepimenti
+
+Plan hash value: 1249444523
+
+-----------------------------------------------------------------------
+| Id  | Operation                          | Name             | Rows  |
+-----------------------------------------------------------------------
+|   0 | SELECT STATEMENT                   |                  |       |
+|   1 |  VIEW                              | V_RECEPIMENTI    |   125 |
+|   2 |   HASH UNIQUE                      |                  |   125 |
+|*  3 |    HASH JOIN                       |                  |   125 |
+|*  4 |     HASH JOIN                      |                  |   125 |
+|*  5 |      HASH JOIN                     |                  |    59 |
+|*  6 |       HASH JOIN                    |                  |    59 |
+|   7 |        TABLE ACCESS FULL           | DETERMINA        |   105 |
+|*  8 |        TABLE ACCESS FULL           | ATTO             |   124 |
+|   9 |       TABLE ACCESS FULL            | PUBBLICAZIONE_GU |    72 |
+|  10 |      VIEW                          |                  |   224 |
+|  11 |       UNION-ALL                    |                  |   224 |
+|  12 |        NESTED LOOPS                |                  |     1 |
+|  13 |         NESTED LOOPS               |                  |   110 |
+|  14 |          INDEX FAST FULL SCAN      | UQ_AMBITO        |   110 |
+|* 15 |          INDEX UNIQUE SCAN         | SYS_C009150      |     1 |
+|  16 |         TABLE ACCESS BY INDEX ROWID| INDICAZIONE      |     1 |
+|* 17 |        HASH JOIN                   |                  |   223 |
+|* 18 |         INDEX FAST FULL SCAN       | UQ_AMBITO        |   110 |
+|  19 |         TABLE ACCESS FULL          | INDICAZIONE      |   267 |
+|  20 |     TABLE ACCESS FULL              | PRINCIPIO_ATTIVO |   156 |
+-----------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   3 - access("A"."ID"="AMBITI"."PRINCIPIO_ID")
+   4 - access("AMBITI"."DETERMINA_ID"="D"."ID")
+   5 - access("G"."ID"="D"."GU_ID")
+   6 - access("D"."ID"="T"."DETERMINA_ID")
+   8 - filter("T"."DATA_ATTO" IS NOT NULL)
+  15 - access("I"."CODICE"="DF"."INDICAZIONE_CODICE")
+  17 - access("I"."PRINCIPIO_ID"="DF"."PRINCIPIO_ID")
+  18 - filter("DF"."INDICAZIONE_CODICE" IS NULL)

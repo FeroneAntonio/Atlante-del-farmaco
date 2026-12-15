@@ -63,7 +63,8 @@ COMPOUND TRIGGER
              AND b.id <> a.id
             WHERE a.id = v_ids(i)
               AND b.data_inizio <= NVL(a.data_fine, DATE '9999-12-31')
-              AND a.data_inizio <= NVL(b.data_fine, DATE '9999-12-31');
+              AND (b.data_fine IS NULL OR b.data_fine >= a.data_inizio)
+              AND ROWNUM = 1;
             IF v_count > 0 THEN
                 RAISE_APPLICATION_ERROR(-20014,
                     'Periodo sovrapposto a un''altra autorizzazione della stessa struttura per la stessa indicazione');
@@ -81,7 +82,8 @@ DECLARE
     v_count NUMBER;
 BEGIN
     IF UPDATING THEN
-        SELECT COUNT(*) INTO v_count FROM prescrizione WHERE piano_codice = :OLD.codice;
+        SELECT COUNT(*) INTO v_count FROM prescrizione
+        WHERE piano_codice = :OLD.codice AND ROWNUM = 1;
         IF v_count > 0 THEN
             RAISE_APPLICATION_ERROR(-20006, 'Piano con prescrizioni: emettere un nuovo piano');
         END IF;
@@ -102,7 +104,8 @@ FOR EACH ROW
 DECLARE v_count NUMBER;
 BEGIN
     IF UPDATING THEN
-        SELECT COUNT(*) INTO v_count FROM erogazione WHERE prescrizione_codice = :OLD.codice;
+        SELECT COUNT(*) INTO v_count FROM erogazione
+        WHERE prescrizione_codice = :OLD.codice AND ROWNUM = 1;
         IF v_count > 0 THEN
             RAISE_APPLICATION_ERROR(-20008, 'Prescrizione già erogata');
         END IF;
@@ -118,14 +121,12 @@ DECLARE
     v_data DATE;
     v_principio NUMBER;
     v_principio_confezione NUMBER;
-    v_prescritte NUMBER;
-    v_erogate NUMBER;
 BEGIN
     IF :NEW.prescrizione_codice IS NULL THEN
         RAISE_APPLICATION_ERROR(-20009, 'Prescrizione mancante');
     END IF;
-    SELECT r.piano_codice, r.data_prescrizione, i.principio_id, r.confezioni
-    INTO v_piano, v_data, v_principio, v_prescritte
+    SELECT r.piano_codice, r.data_prescrizione, i.principio_id
+    INTO v_piano, v_data, v_principio
     FROM prescrizione r JOIN piano p ON p.codice = r.piano_codice
     JOIN indicazione i ON i.codice = p.indicazione_codice
     WHERE r.codice = :NEW.prescrizione_codice;
@@ -144,26 +145,27 @@ END;
 CREATE OR REPLACE TRIGGER trg_quantita_erogata
 FOR INSERT OR UPDATE ON erogazione
 COMPOUND TRIGGER
-    TYPE code_list IS TABLE OF VARCHAR2(100) INDEX BY PLS_INTEGER;
+    TYPE code_list IS TABLE OF BOOLEAN INDEX BY VARCHAR2(100);
     v_codici code_list;
-    v_n PLS_INTEGER := 0;
     AFTER EACH ROW IS
     BEGIN
-        v_n := v_n + 1;
-        v_codici(v_n) := :NEW.prescrizione_codice;
+        v_codici(:NEW.prescrizione_codice) := TRUE;
     END AFTER EACH ROW;
     AFTER STATEMENT IS
         v_prescritte NUMBER;
         v_erogate NUMBER;
+        v_codice prescrizione.codice%TYPE;
     BEGIN
-        FOR i IN 1..v_n LOOP
+        v_codice := v_codici.FIRST;
+        WHILE v_codice IS NOT NULL LOOP
             SELECT r.confezioni, NVL(SUM(e.confezioni), 0)
             INTO v_prescritte, v_erogate
             FROM prescrizione r LEFT JOIN erogazione e ON e.prescrizione_codice = r.codice
-            WHERE r.codice = v_codici(i) GROUP BY r.confezioni;
+            WHERE r.codice = v_codice GROUP BY r.confezioni;
             IF v_erogate > v_prescritte THEN
                 RAISE_APPLICATION_ERROR(-20012, 'Quantità erogata superiore a quella prescritta');
             END IF;
+            v_codice := v_codici.NEXT(v_codice);
         END LOOP;
     END AFTER STATEMENT;
 END;
@@ -179,7 +181,7 @@ BEGIN
             RAISE_APPLICATION_ERROR(-20004, 'Data di subentro mancante');
         END IF;
         SELECT COUNT(*) INTO v_count FROM autorizzazione
-        WHERE atto_id = :NEW.precedente_id AND data_inizio >= v_data;
+        WHERE atto_id = :NEW.precedente_id AND data_inizio >= v_data AND ROWNUM = 1;
         IF v_count > 0 THEN
             RAISE_APPLICATION_ERROR(-20013, 'Autorizzazioni precedenti iniziano dopo il subentro');
         END IF;

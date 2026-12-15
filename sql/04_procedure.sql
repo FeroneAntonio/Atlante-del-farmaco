@@ -19,9 +19,9 @@ CREATE OR REPLACE PACKAGE BODY health_rules AS
         SELECT COUNT(*) INTO v_count FROM autorizzazione
         WHERE struttura_codice = p_struttura
           AND indicazione_codice = p_indicazione
-          AND data_inizio <= p_data AND (data_fine IS NULL OR p_data <= data_fine);
-        IF v_count > 0 THEN RETURN 1; END IF;
-        RETURN 0;
+          AND data_inizio <= p_data AND (data_fine IS NULL OR p_data <= data_fine)
+          AND ROWNUM = 1;
+        RETURN v_count;
     END;
 
     PROCEDURE verifica_piano(p_codice VARCHAR2, p_data DATE) IS

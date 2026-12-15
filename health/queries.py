@@ -15,21 +15,21 @@ def filter_binds(start: date, end: date, area=None, struttura=None, asl=None):
 
 def overview(warehouse=False):
     spending_source = "health_dw.v_erogazioni" if warehouse else "hp_v_fatti_spesa"
-    orphan_source = "health_dw.v_erogazioni" if warehouse else "hp_v_erogazioni"
     return f"""
-    SELECT
-      (SELECT COUNT(*) FROM hp_v_piani WHERE data_emissione <= :al
-        AND data_scadenza >= :al AND {COMMON}) piani_attivi,
-      (SELECT COUNT(DISTINCT paziente_codice) FROM hp_v_piani
-        WHERE data_emissione <= :al AND data_scadenza >= :al AND {COMMON}) pazienti_attivi,
-      (SELECT NVL(SUM(costo_euro), 0) FROM {spending_source}
-        WHERE data_erogazione BETWEEN :dal AND :al AND {COMMON}) spesa_euro,
-      (SELECT COUNT(*) FROM {spending_source}
-        WHERE data_erogazione BETWEEN :dal AND :al AND {COMMON}) erogazioni,
-      (SELECT COUNT(*) FROM {orphan_source}
-        WHERE orfana = 1 AND data_erogazione BETWEEN :dal AND :al
-          AND :struttura IS NULL AND :asl IS NULL AND :area IS NULL) orfane
-    FROM dual
+    WITH piani AS (
+      SELECT COUNT(*) piani_attivi, COUNT(DISTINCT paziente_codice) pazienti_attivi
+      FROM hp_v_piani
+      WHERE data_emissione <= :al AND data_scadenza >= :al AND {COMMON}
+    ), spesa AS (
+      SELECT NVL(SUM(costo_euro), 0) spesa_euro, COUNT(*) erogazioni,
+             COUNT(CASE WHEN orfana = 1
+                         AND :struttura IS NULL AND :asl IS NULL AND :area IS NULL
+                        THEN 1 END) orfane
+      FROM {spending_source}
+      WHERE data_erogazione BETWEEN :dal AND :al AND {COMMON}
+    )
+    SELECT p.piani_attivi, p.pazienti_attivi, s.spesa_euro, s.erogazioni, s.orfane
+    FROM piani p CROSS JOIN spesa s
     """
 
 
