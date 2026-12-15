@@ -361,8 +361,106 @@
       }
     } catch (error) { if (!controller.signal.aborted) status.textContent = error.message; }
   }
+  const term = get('farmaco-term');
+  const suggestions = get('farmaco-suggestions');
+  const suggestionPanel = get('farmaco-suggestion-panel');
+  let suggestionRequest, suggestionTimer;
+  let suggestedProducts = [];
+  let activeSuggestion = -1;
+
+  function findProducts(text, signal) {
+    return json('/api/farmacie/prodotti?' + new URLSearchParams({ q: text }), signal);
+  }
+
+  function activateSuggestion(index) {
+    activeSuggestion = index;
+    [...suggestions.children].forEach((option, position) => {
+      option.setAttribute('aria-selected', String(position === index));
+    });
+    if (index < 0) {
+      term.removeAttribute('aria-activedescendant');
+      return;
+    }
+    const option = suggestions.children[index];
+    term.setAttribute('aria-activedescendant', option.id);
+    option.scrollIntoView({ block: 'nearest' });
+  }
+
+  function closeSuggestions() {
+    clearTimeout(suggestionTimer);
+    suggestionRequest?.abort();
+    suggestedProducts = [];
+    suggestions.replaceChildren();
+    suggestionPanel.hidden = true;
+    term.setAttribute('aria-expanded', 'false');
+    activateSuggestion(-1);
+  }
+
+  function pickSuggestion(product) {
+    term.value = product.aic;
+    closeSuggestions();
+    form.requestSubmit();
+  }
+
+  term.addEventListener('input', () => {
+    closeSuggestions();
+    const text = term.value.trim();
+    if (text.length < 2) return;
+
+    suggestionTimer = setTimeout(async () => {
+      suggestionRequest = new AbortController();
+      const { signal } = suggestionRequest;
+      try {
+        const products = await findProducts(text, signal);
+        if (signal.aborted || term.value.trim() !== text) return;
+        suggestedProducts = products.slice(0, 6);
+        if (!suggestedProducts.length) return;
+        const options = suggestedProducts.map((product, index) => {
+          const option = node('li');
+          option.id = 'farmaco-suggestion-' + index;
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', 'false');
+          const detail = [product.confezione, 'AIC ' + product.aic].filter(Boolean).join(' · ');
+          option.append(node('strong', product.nome), node('small', detail));
+          option.addEventListener('mousedown', event => event.preventDefault());
+          option.addEventListener('click', () => pickSuggestion(product));
+          return option;
+        });
+        suggestions.replaceChildren(...options);
+        suggestionPanel.hidden = false;
+        term.setAttribute('aria-expanded', 'true');
+      } catch {
+        if (!signal.aborted) closeSuggestions();
+      }
+    }, 200);
+  });
+
+  term.addEventListener('keydown', event => {
+    if (event.key === 'Escape' || event.key === 'Tab') {
+      if (event.key === 'Escape' && !suggestionPanel.hidden) event.preventDefault();
+      closeSuggestions();
+      return;
+    }
+    if (!suggestedProducts.length) return;
+    const last = suggestedProducts.length - 1;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const index = event.key === 'ArrowDown'
+        ? (activeSuggestion === last ? 0 : activeSuggestion + 1)
+        : (activeSuggestion <= 0 ? last : activeSuggestion - 1);
+      activateSuggestion(index);
+    } else if (event.key === 'Enter' && activeSuggestion >= 0) {
+      event.preventDefault();
+      pickSuggestion(suggestedProducts[activeSuggestion]);
+    }
+  });
+
+  document.addEventListener('pointerdown', event => {
+    if (event.target !== term && !suggestionPanel.contains(event.target)) closeSuggestions();
+  });
+
   form.onsubmit = async event => {
-    event.preventDefault(); request?.abort(); stockRequest?.abort(); clearTimeout(stockTimer);
+    event.preventDefault(); closeSuggestions(); request?.abort(); stockRequest?.abort(); clearTimeout(stockTimer);
     confirmations.clear(); reports.clear(); externalCheck.hidden = true;
     coverage.hidden = true;
     portals.replaceChildren();
@@ -374,7 +472,7 @@
     const status = get('farmaco-status'); status.textContent = 'Ricerca confezioni…';
     choice.hidden = get('package-label').hidden = true; choice.replaceChildren(); update();
     try {
-      const data = await json('/api/farmacie/prodotti?'+new URLSearchParams({q:get('farmaco-term').value}),signal);
+      const data = await findProducts(term.value, signal);
       if (signal.aborted) return;
       if (!data.length) { status.textContent = 'Nessuna confezione trovata. Prova il nome commerciale o un AIC di nove cifre.'; return; }
       for (const row of data) { const option = node('option', `${row.nome} · ${row.confezione} · ${regimes[row.regime]} · AIC ${row.aic}`); option.value = row.aic; choice.append(option); }

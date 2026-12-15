@@ -6,7 +6,7 @@
   <link rel="icon" href="/static/mark.svg?v=e8b47698ba64" type="image/svg+xml">
   <link rel="stylesheet" href="/static/site.css?v=45d29182d6e5"><link rel="stylesheet" href="/static/percorsi.css?v=5c39da632755"><link rel="stylesheet" href="/static/farmacie.css?v=fba15e51bdf5">
   <script src="/static/farmacie-mappa.js?v=9fafc72fd05d" defer></script>
-  <script src="/static/farmacie.js?v=2c9e80595347" defer></script>
+  <script src="/static/farmacie.js?v=548c573023ce" defer></script>
   <script src="/static/navigation.js?v=e03bf25a8f1c" defer></script>
   <link rel="stylesheet" href="/static/assistant-widget.css?v=4f9c7bd4e610">
   <script src="/static/assistant-widget.js?v=363d113eda00" defer></script>
@@ -36,7 +36,15 @@
     </header>
     <form class="path-catalog-form" id="farmaco-search">
       <label for="farmaco-term">Nome, principio attivo o codice AIC</label>
-      <div class="path-catalog-input"><input type="search" id="farmaco-term" maxlength="100" placeholder="Per esempio: Kaftrio o Gaviscon" required><button class="path-button path-primary" type="submit">⌕ Cerca</button></div>
+      <div class="path-catalog-input">
+        <input type="search" id="farmaco-term" maxlength="100" placeholder="Per esempio: Kaftrio o Gaviscon"
+          required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+          aria-controls="farmaco-suggestions">
+        <button class="path-button path-primary" type="submit">⌕ Cerca</button>
+      </div>
+      <div class="path-combo-panel" id="farmaco-suggestion-panel" hidden>
+        <ul class="path-suggestions path-stack" id="farmaco-suggestions" role="listbox" aria-label="Confezioni suggerite"></ul>
+      </div>
       <label for="farmaco-package" id="package-label" hidden>Confezione</label><select id="farmaco-package" hidden></select>
       <p id="farmaco-status" role="status" class="path-fine"></p>
       <p id="farmacia-copertura" class="path-fine" hidden></p>
