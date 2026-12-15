@@ -126,14 +126,38 @@
     const target = get(".health-assistant-suggestions");
     target.replaceChildren(...items.map(text => button(text, () => {
       question.value = text;
+      send.textContent = "Invia";
       question.focus();
     })));
+  }
+
+  const directSQL = /^\s*SELECT\b/i;
+  const sqlTokens = /'(?:''|[^'])*'|"(?:""|[^"])*"|:[a-z_][\w$#]*|\b(?:SELECT|DISTINCT|FROM|WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|ASC|DESC|FETCH\s+FIRST|ROWS?\s+ONLY|AS|IN|IS|NULL|LIKE|BETWEEN|AND|OR|NOT|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|COALESCE|NULLIF|LOWER|UPPER|ABS)\b|\b\d+(?:\.\d+)?\b/gi;
+
+  function sqlBlock(sql) {
+    const block = el("pre", undefined, "health-assistant-sql");
+    block.tabIndex = 0;
+    block.setAttribute("aria-label", "Query SQL");
+    const code = el("code");
+    let offset = 0;
+    for (const { 0: token, index } of sql.matchAll(sqlTokens)) {
+      code.append(sql.slice(offset, index));
+      const kind = token.startsWith("'") || /^\d/.test(token) ? "literal"
+        : token.startsWith(":") ? "parameter"
+        : token.startsWith('"') ? "identifier" : "keyword";
+      code.append(el("span", token, "health-assistant-sql-" + kind));
+      offset = index + token.length;
+    }
+    code.append(sql.slice(offset));
+    block.append(code);
+    return block;
   }
 
   function addTurn(author, text) {
     const turn = el("li");
     turn.dataset.author = author;
-    turn.append(el("strong", author === "utente" ? "Tu" : "Assistente"), el("p", text));
+    turn.append(el("strong", author === "utente" ? "Tu" : "Assistente"),
+      author === "utente" && directSQL.test(text) ? sqlBlock(text) : el("p", text));
     chat.append(turn);
     chat.hidden = false;
     chat.scrollTop = chat.scrollHeight;
@@ -199,7 +223,7 @@
     const current = () => version === state.assistantVersion && widget.open;
     if (!current()) return;
     const turn = addTurn("assistente", "Anteprima SQL · senza LLM");
-    const result = el("div");
+    const result = el("div", undefined, "health-assistant-sql-result");
     const execute = button("Esegui su Oracle", async () => {
       if (!current()) return;
       execute.disabled = true;
@@ -216,7 +240,13 @@
         if (current()) execute.disabled = false;
       }
     });
-    turn.append(el("pre", proposal.sql), el("pre", JSON.stringify(proposal.parameters, null, 2)), execute, result);
+    turn.append(sqlBlock(proposal.sql));
+    if (Object.keys(proposal.parameters).length) {
+      const parameters = el("details");
+      parameters.append(el("summary", "Parametri SQL"), el("pre", JSON.stringify(proposal.parameters, null, 2)));
+      turn.append(parameters);
+    }
+    turn.append(execute, result);
     message.textContent = "";
     chat.scrollTop = chat.scrollHeight;
   }
@@ -234,9 +264,10 @@
     for (const key of ["start", "end"]) if (!data[key]) data[key] = null;
     addTurn("utente", text);
     question.value = "";
-    message.textContent = "Cerco nei dati di Health…";
+    send.textContent = "Invia";
+    message.textContent = directSQL.test(text) ? "Controllo la SELECT…" : "Cerco nei dati di Health…";
     try {
-      if (/^\s*SELECT\b/i.test(text)) {
+      if (directSQL.test(text)) {
         await previewSQL(text, version, controller.signal);
         return;
       }
@@ -258,7 +289,7 @@
             evidenceCards(result.rows, columns),
           );
         }
-        if (result.sql) detail.append(el("pre", result.sql));
+        if (result.sql) detail.append(sqlBlock(result.sql));
         if (result.scope) detail.append(el("p", result.scope));
         detail.append(link("Fonti dei dati", "/#fonti"));
         turn.append(detail);
@@ -607,6 +638,9 @@ function playAnswer(ticket, target, question, answer) {
     const label = expanded ? "Riduci assistente" : "Allarga assistente";
     expand.setAttribute("aria-label", label);
     expand.title = label;
+  });
+  question.addEventListener("input", () => {
+    send.textContent = directSQL.test(question.value) ? "Anteprima SQL" : "Invia";
   });
   form.addEventListener("submit", event => {
     event.preventDefault();

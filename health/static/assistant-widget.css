@@ -83,6 +83,25 @@
 .health-assistant-chat audio { display: block; width: min(285px, 100%); margin-top: 6px; }
 .health-assistant-chat details { margin: 8px 0; }
 .health-assistant-chat pre { max-height: 11rem; overflow: auto; font-size: .75rem; white-space: pre-wrap; }
+.health-assistant-chat .health-assistant-sql {
+  box-sizing: border-box;
+  max-height: min(18rem, 45dvh);
+  margin: 6px 0 10px;
+  padding: 10px 12px;
+  border: 1px solid #568e73;
+  border-radius: 8px;
+  background: #102a21;
+  color: #effaf2;
+  font: .82rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+.health-assistant-sql-keyword { color: #99dcff; font-weight: 650; }
+.health-assistant-sql-literal { color: #ffdda4; }
+.health-assistant-sql-parameter { color: #ddc5ff; }
+.health-assistant-sql-identifier { color: #b7e7bd; }
+.health-assistant-sql-result .health-assistant-evidence { display: block; }
 .health-assistant-evidence {
   max-height: min(22rem, 42dvh);
   margin-block: 4px 8px;
