@@ -52,7 +52,7 @@ La dashboard risponde alle richieste statistiche della traccia. Confronta ASL e 
 
 Mostro un filtro e spiego come nasce un indicatore. Se ci sono due pazienti con piano attivo e uno solo ha ricevuto due erogazioni da 30 e 70 euro, la spesa media per paziente con erogazioni è 100 euro. La domanda sui piani attivi restituisce due persone. Quindi per leggere un grafico devo sapere che cosa conto, a quale data e con quale denominatore. Nel confronto Regione–AIFA allineo data, sede e indicazione e tengo distinti i casi in cui i dati non sono confrontabili.
 
-La dashboard usa HTML, CSS e JavaScript. Apache serve i file e inoltra le richieste a FastAPI, il backend Python. FastAPI valida i filtri e usa python-oracledb per inviare SQL a Oracle. Il browser riceve JSON e aggiorna grafici e tabelle. Per le analisi abbiamo anche un data warehouse con fatti di piano ed erogazione e dimensioni come data e struttura. I distinti sui pazienti si calcolano sul periodo pertinente, perché la stessa persona può ricomparire in più mesi.
+Quando apro Percorsi, Apache mi consegna la pagina e il JavaScript. Se scelgo Cabozantinib e il 30 settembre, il browser manda all’API il codice IND0019 e la data. Apache inoltra la richiesta a Uvicorn, che la passa alla nostra applicazione Python, FastAPI. FastAPI valida i parametri e usa python-oracledb per interrogare Oracle. Oracle restituisce gli atti e le autorizzazioni validi per la ricerca. La risposta torna in JSON al browser, che aggiorna la schermata. Nelle dashboard i filtri seguono lo stesso flusso. Il data warehouse distingue fatti di piano e di erogazione. I pazienti distinti si contano sul periodo, perché la stessa persona può comparire in più mesi.
 
 Abbiamo scelto un indice che parte da struttura e indicazione, i due filtri di uguaglianza della ricerca di un’autorizzazione, e prosegue con la data iniziale. Per il riepilogo abbiamo ridotto cinque sottoquery a due aggregati, uno sui piani e uno sulle erogazioni. Abbiamo confrontato i risultati prima e dopo sullo stesso dataset e con gli stessi filtri. Nel caso generale le letture logiche sono diminuite di circa il 68 per cento. La mediana locale è passata da 16,81 a 8,68 millisecondi. È una misura Oracle di laboratorio. Ci dice che per restituire gli stessi valori il motore ha fatto meno lavoro nelle prove eseguite.»
 
@@ -90,7 +90,7 @@ Il risultato del progetto è una base di dati ricostruibile. Possiamo partire da
 
 | Domanda | Risposta che tutti devono saper sviluppare |
 |---|---|
-| Dove avete usato Oracle, APEX e SSH? | Oracle esegue SQL e PL/SQL e conserva le tabelle. La dashboard è HTML, CSS e JavaScript con FastAPI, senza APEX. SSH apre una shell remota. Una scrittura nel DB avviene quando SQL o un processo Python apre una sessione Oracle ed esegue le istruzioni. |
+| Come arriva a Oracle una richiesta del browser? | Apache serve la pagina e inoltra la chiamata API a Uvicorn. FastAPI valida i filtri, python-oracledb invia la query a Oracle e il browser usa il JSON di risposta. SSH serve alla manutenzione remota e al tunnel per collegare DBeaver a Oracle. |
 | Che differenza c’è tra modello concettuale, logico e fisico? | Il primo esprime le regole del dominio con entità e cardinalità. Il secondo sceglie tabelle, dipendenze e chiavi. Il terzo le realizza in Oracle con tipi, DDL, indici, vincoli e codice procedurale. Mostrare AUTORIZZAZIONE a tutti e tre i livelli. |
 | Perché PIANO non ripete il principio? | L’indicazione determina il principio. Una join lo ricava. Ripeterlo introdurrebbe un’altra copia da mantenere coerente. |
 | Che differenza c’è tra CHECK, FK e trigger? | CHECK verifica una condizione sulla riga. Una FK verifica il riferimento. Il trigger può controllare date, altre tabelle e insiemi di righe, per esempio la quantità erogata rispetto al prescritto. |
@@ -145,6 +145,5 @@ Mostrare la panoramica E-R, un estratto del trigger e la dashboard con un solo f
 - [Relazione tecnica, 18 capitoli e appendice](../relazione/RELAZIONE.md)
 - [Laboratorio d’esame con esempi SQL](LABORATORIO-ORALE.md)
 - [Evidenze della revisione Oracle](../verifica-sql/README.md)
-- [Guida APEX, SSH e Codex](GUIDA-TECNICA-APEX-SSH-CODEX.md)
 - [Strategie di affidabilità](../affidabilita.md)
 - [Canale telefonico e trattamento dei dati](../../deploy/PHONE.md)

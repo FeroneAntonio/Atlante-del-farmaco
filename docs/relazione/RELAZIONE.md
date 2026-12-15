@@ -46,7 +46,14 @@ D["Oracle · SQL e PL/SQL"]
 A --> B --> C --> D
 ```
 
-Il browser scarica HTML, CSS, JavaScript e diagrammi SVG. Apache serve i file del sito e instrada le API verso Uvicorn. Uvicorn esegue l’app ASGI FastAPI. FastAPI valida parametri, applica il perimetro dell’account e invoca query e transazioni con il driver python-oracledb. Il database applica vincoli, mantiene lo storico e restituisce record. Il browser riceve JSON e aggiorna grafici, tabelle e filtri.
+Apache riceve le richieste HTTPS su health.rowtech.it. Quando il browser apre una pagina, Apache serve HTML, CSS, JavaScript e altri file statici. Quando il JavaScript richiede dati a un URL che comincia con /api/, Apache inoltra la richiesta a Uvicorn, il server applicativo gestito da systemd tramite health-api. Uvicorn passa la richiesta a FastAPI, l’applicazione che abbiamo scritto in Python.
+
+### Esempio di ricerca di un percorso per indicazione e data
+
+1. Il browser apre /percorsi. Quando si seleziona l’indicazione IND0019 per cabozantinib e la data del 30 settembre 2026, il JavaScript invia GET /api/percorsi/IND0019?al=2026-09-30.
+2. Apache inoltra la richiesta API a Uvicorn. FastAPI riconosce la rotta, legge il codice dell’indicazione dall’URL e valida la data.
+3. Il backend ottiene una connessione Oracle dal pool del driver python-oracledb ed esegue le query del percorso. Oracle restituisce le evidenze e le autorizzazioni pertinenti alla data. L’intervallo di efficacia comprende gli estremi. Una data di fine assente indica un intervallo ancora aperto.
+4. FastAPI compone la risposta JSON. Uvicorn la restituisce ad Apache, che la invia al browser. Il JavaScript aggiorna il dettaglio del percorso con i centri e gli atti restituiti.
 
 ### Tecnologie e ragioni della scelta
 - **Python** organizza API, caricamento, integrazione e worker. Il progetto dichiara Python ≥ 3.11. L’ambiente API letto sul server riportava 3.12.3.
@@ -54,7 +61,7 @@ Il browser scarica HTML, CSS, JavaScript e diagrammi SVG. Apache serve i file de
 - **Uvicorn** riceve HTTP e avvia l’app ASGI. Python esegue la logica di servizio, Oracle esegue la logica SQL e i trigger. Il numero di processi e la concorrenza dei modelli sono decisioni distinte.
 - **python-oracledb** offre connessioni, cursori, pool e bind. SQLGlot analizza in dialetto Oracle il sottoinsieme SQL dell’analista. Cryptography, PyOTP e qrcode supportano cifratura e MFA, pypdf ispeziona documenti, pytest e httpx supportano i test.
 - **Oracle Database Free 26ai** è l’edizione riportata dalla documentazione di deployment per il server. La prova di ricostruzione della revisione è documentata anche su Oracle XE 21c. Il compose locale permette di fissare l’immagine e configura un volume persistente.
-- **HTML, CSS e JavaScript nativi** compongono il frontend. Non serve una compilazione Node per avviare il sito. Il browser esegue fetch, controlli di input, gestione del DOM, filtri, grafici e audio. Le figure E-R sono asset SVG, con zoom e scorrimento controllati dal browser.
+- **HTML, CSS e JavaScript nativi** compongono il frontend. Il browser esegue fetch, controlli di input, gestione del DOM, filtri, grafici e audio. Le figure E-R sono asset SVG, con zoom e scorrimento controllati dal browser.
 
 ### Struttura dei sorgenti
 - `health/main.py` collega router e middleware, readiness, pagine e query principali. `health/db.py` e `health/config.py` incapsulano accesso e configurazione.
@@ -390,11 +397,11 @@ Per ricostruire il nucleo servono Python, un’istanza Oracle dedicata e il data
 3. **03_trigger.sql** contiene i trigger. **04_procedure.sql** contiene il package di dominio e le procedure. Il runner gestisce l’ordine effettivo delle dipendenze e il momento in cui attivare i controlli.
 4. **05_query.sql** contiene le interrogazioni dimostrative. Le viste di percorso e la raccolta dei piani hanno script dedicati. I moduli di portale e warehouse richiedono le configurazioni e le utenze descritte nei rispettivi README.
 
-### APEX, SSH e Codex nella pratica
+### Manutenzione remota e verifica
 
-Oracle Database conserva tabelle e transazioni. Oracle APEX è un ambiente per creare interfacce sui dati Oracle. Le dashboard consegnate sono HTML, CSS e JavaScript serviti da Apache, con FastAPI che esegue SQL tramite python-oracledb. Un comando lanciato via SSH esegue un processo sul server. Quando quel processo deve aggiornare il database, apre una connessione Oracle autenticata ed esegue gli statement. I vincoli, i commit e i rollback sono responsabilità di Oracle.
+Per la manutenzione, una sessione SSH permette di eseguire il runner Python sul server. Il runner apre una connessione autenticata a Oracle per installare gli oggetti o caricare i dati. Oracle esegue le istruzioni e gestisce i vincoli e le transazioni. Per ispezionare il database da DBeaver, un tunnel SSH inoltra il traffico del client verso il listener Oracle. Nel normale uso del sito, il collegamento al database parte dall’applicazione FastAPI.
 
-Codex ha assistito nello sviluppo e nella verifica. I comandi documentati si possono ripetere da terminale. Le prove sono gli script versionati, i confronti dei risultati e i piani salvati. L’assistente del sito interpreta domande durante l’uso di Health tramite il percorso deterministico o i modelli configurati. I due strumenti intervengono in momenti diversi. La guida in docs/presentazione/GUIDA-TECNICA-APEX-SSH-CODEX.md descrive i comandi e il percorso di rilascio.
+Codex ha assistito nello sviluppo e nella verifica. I comandi documentati si possono ripetere da terminale. Le prove sono gli script versionati, i confronti dei risultati e i piani salvati. L’assistente del sito interpreta domande durante l’uso di Health tramite il percorso deterministico o i modelli configurati. I due strumenti intervengono in momenti diversi.
 
 ### Termini usati nelle verifiche
 
