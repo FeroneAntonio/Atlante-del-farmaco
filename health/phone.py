@@ -11,6 +11,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import FormData
 
+from health import phone_audio
 from health.assistant import PUBLIC_VOICE_LIMIT, normalized_question, public_voice_answer
 from health.portal.security import limiter
 
@@ -91,6 +92,10 @@ def accepted_voice_turn(token, call_sid, grant):
 
 
 def say(node, text):
+    url = phone_audio.playback_url(text)
+    if url:
+        XML.SubElement(node, 'Play').text = url
+        return
     attributes = {'language': 'it-IT'}
     if os.getenv('HEALTH_PHONE_VOICE') == NEURAL_VOICE:
         attributes['voice'] = NEURAL_VOICE
@@ -117,6 +122,15 @@ def listen_for_question(token, call_sid, turn, *messages):
     for text in messages:
         say(gather, text)
     return finished(root, GOODBYE)
+
+
+@router.api_route('/audio/{digest}', methods=['GET', 'HEAD'])
+async def audio(digest: str, expires: int, sig: str, request: Request):
+    content = phone_audio.authorized_audio(digest, expires, sig)
+    if content is None:
+        raise HTTPException(404)
+    return Response(content if request.method == 'GET' else b'', media_type='audio/ulaw',
+                    headers={'Cache-Control': 'no-store', 'Content-Length': str(len(content))})
 
 
 @router.post('/incoming')
@@ -159,6 +173,9 @@ async def answer(request: Request):
     if spoken.startswith('Al ') and 'tra le strutture documentate' in spoken:
         spoken = HOSPITAL_AGENCY.sub('', spoken)
         spoken = HOSPITAL_SITE.sub(', presidio ', spoken)
+    await run_in_threadpool(phone_audio.prepare_answer, spoken)
     if turn < QUESTION_LIMIT:
         return listen_for_question(token, call_sid, turn+1, spoken, FOLLOWUP)
-    return finished(XML.Element('Response'), f'{spoken} {GOODBYE}')
+    root = XML.Element('Response')
+    say(root, spoken)
+    return finished(root, GOODBYE)

@@ -1,10 +1,11 @@
 from xml.etree import ElementTree as XML
+from urllib.parse import urlsplit
 
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from health import assistant, phone
+from health import assistant, phone, phone_audio
 from health.portal.security import RateLimiter
 
 
@@ -73,7 +74,7 @@ def test_phone_uses_a_fixed_prompt_for_yes_and_limits_the_number_of_turns(call, 
     assert third.findtext('Say') == 'Dica pure il nome del principio attivo.'
     final = XML.fromstring(call(third.attrib['action'], {'SpeechResult': 'cabozantinib'}).text)
     assert final.find('Gather') is None
-    assert final.findtext('Say') == 'Centro A Arrivederci.'
+    assert [node.text for node in final.findall('Say')] == ['Centro A', 'Arrivederci.']
     assert phrases == ['ivosidenib', 'cabozantinib']
 
 
@@ -94,6 +95,26 @@ def test_phone_voice_configuration_only_applies_to_twiML(monkeypatch):
     default, neural = root.findall('Say')
     assert default.attrib == {'language': 'it-IT'}
     assert neural.attrib == {'language': 'it-IT', 'voice': 'Polly.Bianca-Neural'}
+
+
+def test_prepared_audio_uses_signed_twiml_play_and_rejects_unsigned_fetches(call, monkeypatch, tmp_path):
+    voice = 'UnitTestVoice123'
+    monkeypatch.setenv('HEALTH_ELEVEN_VOICE_ID', voice)
+    monkeypatch.setattr(phone_audio, 'ROOT', tmp_path)
+    digest = phone_audio.digest_for(phone.NOTICE)
+    prepared = tmp_path / 'phone-audio' / voice / f'{digest}.ulaw'
+    prepared.parent.mkdir(parents=True)
+    prepared.write_bytes(bytes([255])*8000)
+    entry = XML.fromstring(call(phone.PREFIX+'/incoming').text)
+    link = urlsplit(entry.findtext('Gather/Play'))
+    assert link.netloc == 'health.example.test' and link.path.endswith(digest)
+    app = FastAPI()
+    app.include_router(phone.router)
+    with TestClient(app) as client:
+        result = client.get(link.path + '?' + link.query)
+        assert result.status_code == 200 and result.headers['content-type'] == 'audio/ulaw'
+        assert result.content == prepared.read_bytes()
+        assert client.get(link.path+'?expires=1&sig='+'0'*64).status_code == 404
 
 
 def test_phone_public_query_reads_names_and_date_without_model(monkeypatch):

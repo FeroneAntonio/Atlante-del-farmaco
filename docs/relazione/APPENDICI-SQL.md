@@ -740,6 +740,7 @@ GET    /api/portal/sources/{act_id}/pages/{page}/{operation}
 POST   /api/phone/incoming
 POST   /api/phone/listen
 POST   /api/phone/answer
+GET    /api/phone/audio/{digest}
 ```
 
 ### health/voice.py
