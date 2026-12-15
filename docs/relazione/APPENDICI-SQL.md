@@ -505,7 +505,7 @@ Le estensioni hanno script dedicati e richiedono privilegi di installazione sepa
 
 ### sql/05_query.sql
 
-- **VIEW.** V_PIANI, V_EROGAZIONI, V_RECEPIMENTI, V_FATTI_SPESA.
+- **VIEW.** V_PIANI, V_EROGAZIONI, V_RECEPIMENTI, V_FATTI_SPESA, V_ATTI_REGIONALI_GIORNO.
 
 ### sql/06_viste_percorso.sql
 

@@ -33,7 +33,7 @@ capacity=threading.BoundedSemaphore(1)
 
 class Action(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    intent: Literal['overview','spending','compliance','authorizations','centers','timeline','receipts','registries','help']
+    intent: Literal['overview','spending','compliance','authorizations','centers','timeline','receipts','registries','regional_act_count','help']
     principle: str | None = Field(max_length=200)
     structure: str | None = Field(max_length=100)
     start: date | None
@@ -141,6 +141,15 @@ SPOKEN_YEAR = re.compile(
 )
 SPOKEN_DATE = rf"[0-9]{{1,2}} {MONTH_PATTERN} 20[0-9]{{2}}"
 REPORTING_DATE_TOKEN = rf'(20[0-9]{{2}}-[0-9]{{2}}-[0-9]{{2}}|[0-9]{{1,2}}/[0-9]{{1,2}}/20[0-9]{{2}}|{SPOKEN_DATE})'
+REGIONAL_ACT_COUNT = re.compile(
+    r"quanti atti regionali (?:sono stati emanati|sono stati adottati|risultano emanati)"
+    r"(?: (?:il(?: giorno)?|in data|del) (?P<day>.+))?"
+)
+REGIONAL_ACT_COUNT_SQL = """
+SELECT :giorno AS giorno, COALESCE(SUM(totale_atti), 0) AS totale_atti
+FROM health.v_atti_regionali_giorno
+WHERE giorno = :giorno
+"""
 END_DATE_PREFIX = r'(?:al|il|alla data del|in data)'
 QUICK_PERIOD_SUFFIX = re.compile(
     rf" (?:dal {REPORTING_DATE_TOKEN}(?: al {REPORTING_DATE_TOKEN})?|{END_DATE_PREFIX} {REPORTING_DATE_TOKEN}"
@@ -197,7 +206,15 @@ def normalized_reporting_question(text):
 
 
 def catalog_action(text):
-    question = QUICK_PERIOD_SUFFIX.sub('', normalized_reporting_question(text))
+    normalized = normalized_reporting_question(text)
+    if match := REGIONAL_ACT_COUNT.fullmatch(normalized):
+        day = match['day']
+        if day and not re.fullmatch(REPORTING_DATE_TOKEN, day):
+            raise HTTPException(422, 'Indica giorno, mese e anno, per esempio 26/02/2024.')
+        end = local_reporting_dates(f'il {day}').get('end') if day else None
+        return Action(intent='regional_act_count', group='asl', principle=None,
+                      structure=None, start=None, end=end)
+    question = QUICK_PERIOD_SUFFIX.sub('', normalized)
     selected = QUICK_ACTIONS.get(question)
     if selected is None and (spoken := SPOKEN_AUTHORIZATION.fullmatch(question)):
         term = spoken[1]
@@ -378,7 +395,7 @@ def public_voice_answer(text):
     if SIMPLE_PRINCIPLE.fullmatch(name) or searchable_principle(name) in CONFIRMED_TRANSCRIPTIONS:
         action = catalog_action('quali centri sono autorizzati per ' + name)
     else:
-        action = catalog_action(text)
+        action = catalog_action(text) if not REGIONAL_ACT_COUNT.fullmatch(name) else None
     if action is None:
         if not in_health_scope(text):
             return PUBLIC_VOICE_LIMIT
@@ -408,6 +425,16 @@ def public_voice_answer(text):
 
 
 def execute_action(action):
+    if action.intent == 'regional_act_count':
+        if action.end is None:
+            return dict(answer='Per quale giorno vuoi contare gli atti regionali? Indica la data completa.',
+                        rows=[], sql=None, parameters={}, suggestions=[])
+        binds = {'giorno': action.end.isoformat()}
+        rows = database.query(REGIONAL_ACT_COUNT_SQL, binds)
+        count = rows[0]['totale_atti']
+        acts = 'risulta 1 atto regionale' if count == 1 else f'risultano {count} atti regionali'
+        return dict(answer=f'Il {italian_date(action.end)} {acts} nell’archivio Health.',
+                    rows=rows, sql=REGIONAL_ACT_COUNT_SQL.strip(), parameters=binds, suggestions=[])
     start=action.start or date(2024,1,1)
     end=action.end or date(2026,9,30)
     if start>end and (action.intent != 'authorizations' or action.start is not None):
@@ -518,7 +545,7 @@ def ask(body: Question,request: Request):
     if action is None and not in_health_scope(body.text):
         action=catalog_action('cosa puoi fare')
     limiter.check(('assistant-catalog:' if action is not None else 'assistant:')+client_key(request),30 if action is not None else 6,60)
-    reporting_dates=local_reporting_dates(body.text)
+    reporting_dates = {} if action and action.intent == 'regional_act_count' else local_reporting_dates(body.text)
     acquired=False
     if action is None and not capacity.acquire(blocking=False):
         raise HTTPException(429,'L’assistente sta rispondendo a un’altra domanda. Riprova tra poco.',headers={'Retry-After':'15'})
@@ -530,7 +557,10 @@ def ask(body: Question,request: Request):
         if provider=='gpt_fallback' and not updates and body.start is None and body.end is None and re.search(r'\b20[0-9]{2}\b|\b(?:oggi|ieri|domani|prossimi|ultimi)\b',body.text,re.I):
             raise HTTPException(422,'Per rispettare il periodo richiesto, specifica le date nei campi Dal e Al.')
         if body.start is not None: updates['start']=body.start
-        if body.end is not None: updates['end']=body.end
+        if body.end is not None and (action.intent != 'regional_act_count' or action.end is None):
+            updates['end'] = body.end
+        if provider != 'catalogo_locale' and action.intent == 'regional_act_count':
+            raise HTTPException(422, 'Scrivi «Quanti atti regionali sono stati emanati il giorno» seguito dalla data completa.')
         if action.intent in PRIVATE_INTENTS:
             scope = analytics_scope(request)
             updates['structure'] = scoped_structure(scope, action.structure)

@@ -13,7 +13,7 @@ from health.config import ROOT
 READ_OBJECTS = (
     "dataset_info", "struttura", "indicazione", "paziente", "source_row",
     "data_issue", "atto", "autorizzazione", "v_piani", "v_fatti_spesa",
-    "v_erogazioni", "v_recepimenti", "abilitazione_registro", "registro",
+    "v_erogazioni", "v_recepimenti", "v_atti_regionali_giorno", "abilitazione_registro", "registro",
     "principio_attivo", "v_percorso_medicinali", "v_percorso_ue", "v_percorso_aifa",
 )
 

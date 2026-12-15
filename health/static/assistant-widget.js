@@ -22,7 +22,7 @@
       <p class="health-assistant-status" role="status"></p>
       <form class="health-assistant-form">
         <div class="health-assistant-composer">
-          <input name="text" type="text" required maxlength="1200" aria-label="La tua domanda" placeholder="Scrivi una domanda">
+          <input name="text" type="text" required maxlength="1200" aria-label="Domanda o query SQL" placeholder="Scrivi una domanda o una SELECT">
           <button type="submit">Invia</button>
         </div>
         <details class="health-assistant-options">
@@ -194,6 +194,33 @@
     return wrapper;
   }
 
+  async function previewSQL(text, version, signal) {
+    const proposal = await api("/api/analyst/generate", "POST", { text }, signal);
+    const current = () => version === state.assistantVersion && widget.open;
+    if (!current()) return;
+    const turn = addTurn("assistente", "Anteprima SQL · senza LLM");
+    const result = el("div");
+    const execute = button("Esegui su Oracle", async () => {
+      if (!current()) return;
+      execute.disabled = true;
+      try {
+        const response = await api("/api/analyst/execute", "POST", { ticket: proposal.ticket });
+        if (!current()) return;
+        const rows = response.rows ?? [];
+        result.replaceChildren(el("p", response.has_more
+          ? "Prime 100 righe del risultato."
+          : rows.length ? `${rows.length} righe restituite.` : "La query non ha trovato righe."));
+        if (rows.length) result.append(evidenceTable(rows, Object.keys(rows[0])));
+        chat.scrollTop = chat.scrollHeight;
+      } finally {
+        if (current()) execute.disabled = false;
+      }
+    });
+    turn.append(el("pre", proposal.sql), el("pre", JSON.stringify(proposal.parameters, null, 2)), execute, result);
+    message.textContent = "";
+    chat.scrollTop = chat.scrollHeight;
+  }
+
   async function ask(text, automatic = false) {
     if (!text || answerRequest) return;
     stopPlayback();
@@ -209,10 +236,17 @@
     question.value = "";
     message.textContent = "Cerco nei dati di Health…";
     try {
+      if (/^\s*SELECT\b/i.test(text)) {
+        await previewSQL(text, version, controller.signal);
+        return;
+      }
       const result = await api("/api/assistant/ask", "POST", data, controller.signal);
       if (version !== state.assistantVersion || !widget.open) return;
       const turn = addTurn("assistente", result.answer);
       message.textContent = "";
+      if (result.intent === "regional_act_count" && result.provider === "catalogo_locale" && result.sql) {
+        turn.append(el("p", "Vista Oracle · query predefinita · nessuna chiamata al modello"));
+      }
       if (result.rows?.length || result.sql) {
         const detail = el("details");
         detail.append(el("summary", "Dati, interrogazione e fonti"));

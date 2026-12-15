@@ -168,7 +168,7 @@ La sequenza effettiva è `01_ddl → caricamento → 04_procedure → 03_trigger
 
 ### Un record scartato dal modello resta spiegabile
 
-La pipeline distingue il file ricevuto, la riga di origine, la riga integrata e il problema di qualità. Per esempio, da 15.943 righe sorgente di EROGAZIONE si ottengono 15.937 erogazioni distinte. Le sei copie esatte rimangono in SOURCE_ROW e risultano in DATA_ISSUE. Le otto erogazioni orfane sono un altro caso: sono eventi distinti, ma il codice della prescrizione non risolve una riga certa. Per questo la spesa complessiva le include e un raggruppamento per ASL non ne inventa l’appartenenza.
+Il CSV delle erogazioni conteneva 15.943 righe. Sei ripetevano esattamente un evento già presente. La tabella integrata contiene quindi 15.937 erogazioni distinte. Le righe duplicate restano consultabili in SOURCE_ROW e sono segnalate in DATA_ISSUE. Fra i 15.937 eventi, otto sono orfani perché manca una prescrizione certa a cui collegarli. Per questi otto eventi abbiamo quantità e costo, quindi li includiamo nei totali generali. La ripartizione per struttura o ASL richiede invece il collegamento alla prescrizione e al piano. In assenza di quel collegamento, il costo compare nel totale generale e resta senza attribuzione territoriale.
 
 Nel profilo della ricostruzione verificata risultano 1.410 autorizzazioni integrate, 3.216 abilitazioni struttura-registro e 1.735 problemi registrati complessivamente. Questi sono tre conteggi di oggetti diversi. DATA_ISSUE è un registro di eventi di qualità e non va usato automaticamente come numero di record scartati. Una singola riga può contribuire alla base integrata e avere comunque un problema documentato.
 
@@ -220,11 +220,15 @@ Un record di costo può essere attribuito a un’area soltanto se esiste il cont
 Spesa per area e spesa per principio richiedono grane diverse. Per il totale dei cinque principi più costosi si sommano prima tutte le erogazioni di ciascun principio, poi si ordina. Una classifica dei singoli abbinamenti area-principio potrebbe far comparire più volte lo stesso principio. Nell’interrogazione dimostrativa l’ordinamento usa anche il nome del principio per rendere stabile una parità di spesa.
 ## 9 · Revisione Oracle e impatto misurato
 
-### Qual era il problema
+### Prima e dopo nel riepilogo della dashboard
 
-Il riepilogo della dashboard calcola cinque valori: piani attivi, pazienti distinti attivi, spesa, numero di erogazioni e numero di orfane. Nel codice precedente erano cinque sottoquery. Due rileggevano piani e tre consultavano viste delle erogazioni o della spesa. In un riepilogo aperto a ogni cambio di filtro, una lettura ripetuta può accumularsi anche se una singola richiesta è breve.
+**Prima.** Al cambio dei filtri, la dashboard chiedeva cinque indicatori in una sola risposta. La query aveva cinque sottoquery. Una contava i piani attivi alla data scelta e una rileggeva lo stesso insieme per contare i pazienti distinti. Altre tre calcolavano la spesa, il numero di erogazioni nel periodo e il conteggio delle orfane. Ciascun ramo esprimeva il proprio calcolo e accedeva di nuovo alle fonti che gli servivano.
 
-Nella nuova versione un aggregato produce i due conteggi sui piani. Un secondo aggregato produce spesa, erogazioni e orfane. Entrambi restituiscono una sola riga, anche quando il filtro esclude tutti gli eventi. Si possono quindi unire con una CROSS JOIN. La grana del risultato è una riga di riepilogo. La formula del distinto, i valori zero e l’esclusione delle orfane in un riepilogo filtrato restano parte del contratto.
+**Dopo.** Abbiamo raggruppato i calcoli che condividono la stessa base. Il ramo piani applica il filtro alla data di riferimento e calcola insieme COUNT(*) e COUNT(DISTINCT paziente_codice). Il ramo spesa filtra le erogazioni nel periodo e calcola la somma dei costi, il numero degli eventi e il conteggio condizionale delle orfane. Ciascun aggregato produce una riga. La CROSS JOIN affianca le due righe e restituisce tutti e cinque i valori nella stessa riga della dashboard.
+
+Se non ci sono erogazioni nel periodo, COUNT restituisce zero e NVL converte la somma nulla in zero. Se si seleziona un’ASL o una struttura, il conteggio delle orfane resta zero perché quei costi non hanno un’attribuzione verificata. Abbiamo confrontato i valori prima e dopo anche con una struttura, un’ASL, un’area assente e una finestra vuota. I risultati coincidono nei cinque casi verificati per il riepilogo.
+
+La ricerca di un’autorizzazione puntuale usa una scelta fisica distinta. L’indice IX_AUT_RICERCA mette in testa struttura e indicazione, così Oracle può individuare la porzione dell’indice che corrisponde a quella coppia. La condizione sulla data iniziale restringe poi la ricerca agli intervalli già iniziati. L’efficacia dipende anche dalla data finale, che può essere assente. Il benchmark qui sotto misura la riscrittura del riepilogo e, separatamente, quella dei recepimenti.
 
 ### Gli altri interventi
 
@@ -253,8 +257,6 @@ Nel piano salvato dei recepimenti, Oracle stima 125 righe per `V_RECEPIMENTI`. I
 ### Che cosa possiamo concludere
 
 Il primo risultato riguarda la correttezza: i dati restituiti non cambiano nei casi verificati e Oracle respinge le scritture non conformi testate. Il secondo riguarda il lavoro: il motore attraversa meno blocchi nei percorsi misurati. Il terzo riguarda l’uso della dashboard: meno lavoro per un’operazione ripetuta può ridurre il costo di molti filtri consecutivi. Per quantificare il vantaggio sotto carico simultaneo o in produzione occorrerebbe un altro esperimento.
-
-La scelta fisica va letta insieme allo schema. L’indice sulle autorizzazioni parte da struttura e indicazione, due valori che una verifica mirata confronta per uguaglianza. Dopo le uguaglianze viene la data iniziale, utilizzata per delimitare l’intervallo. Aggiungere indici ha un costo di spazio e di manutenzione nelle scritture. Per questo abbiamo misurato il lavoro sulle query interessate senza aggiungere indici per ogni colonna.
 
 I piani, i risultati JSON e il ragionamento sulle dipendenze sono in docs/verifica-sql. Lo script sql/07_piani_esecuzione.sql mostra come raccogliere un piano con righe effettive e predicati. Le prove Oracle hanno verificato 13 trigger attivi, zero oggetti non validi, 15.937 fatti di spesa a chiave distinta e 8 orfane. Sono stati eseguiti dieci test Oracle del nucleo e nove interrogazioni dimostrative. Il test che richiede le utenze del portale esteso era fuori dal laboratorio del nucleo.
 
@@ -323,6 +325,12 @@ Il modello testuale principale è **Qwen3 4B**, distribuito localmente tramite O
 Il percorso breve riconosce le domande previste e restituisce sempre lo stesso tipo di azione per lo stesso input normalizzato. Comprende filtri comuni di spesa, conformità, piani, recepimenti, centri e registri. La revisione per l’orale aggiunge il caso Cabozantinib e il riconoscimento di periodi testuali espliciti in coda a domande note. Su quattro chiamate HTTPS di verifica, il server ha dichiarato catalogo_locale e le risposte sono arrivate in 289–658 ms. Sono campioni singoli con rete e database inclusi, senza confronto controllato con Qwen. La data testuale passa dallo stesso parser locale, che ammette ISO, giorno/mese/anno, anno e ultimi N giorni nelle forme previste. Un periodo non valido genera un errore chiaro. I campi form espliciti prevalgono sulla data estratta. Il testo non riconosciuto rimane nel flusso di interpretazione libera. Se una ricerca per principio non ha esito e il nome manca dal catalogo, il sistema può proporre una correzione supportata dai nomi presenti. La trascrizione «bossini dei nib» fa proporre ivosidenib quando il principio è in archivio. Il web offre una domanda corretta con la data originale, mentre al telefono la persona può ripetere il nome. Un nome già riconosciuto senza centri alla data richiesta produce invece un esito documentale vuoto.
 
 L’interprete deterministico riduce l’attesa evitando una chiamata al modello e può rispondere mentre lo slot dell’LLM è occupato. Non memorizza i risultati Oracle. I dati sono riletti quando la domanda viene eseguita, con la stessa autenticazione e gli stessi limiti. “Deterministico” descrive il riconoscimento e la scelta dell’azione, mentre i dati cambiano con sorgenti, snapshot e filtri.
+
+### Una domanda, una vista e una query scritta a mano
+
+La domanda «Quanti atti regionali sono stati emanati il giorno 12 settembre 2024?» viene riconosciuta dalle regole dell’assistente. Health normalizza la data in 2024-09-12 e la passa come parametro alla query predefinita. La vista V_ATTI_REGIONALI_GIORNO raggruppa le righe di ATTO per giorno, così un atto conta una volta anche quando riguarda più indicazioni. La query restituisce zero per un giorno assente dalla vista. Per la data di prova Oracle restituisce sei atti. Il widget mostra l’origine della risposta e la query in Dati, interrogazione e fonti.
+
+Nello stesso widget, un utente autorizzato alle analisi può scrivere una SELECT. Health presenta il SQL validato e i parametri. Dopo la conferma, il percorso Analista esegue la query in sola lettura sulle viste consentite. La domanda sulla data e la SELECT scritta a mano seguono entrambi un percorso senza chiamata al modello.
 
 ### Modello locale e fallback
 Il gateway Ollama è isolato e limitato nel modello, nelle operazioni e nel payload. La versione documentata usa contesto 4096 e temperatura 0 per il testo. Un limite basso di concorrenza impedisce l’accodamento illimitato. L’operazione verso GPT è facoltativa per richiesta, passa da un perimetro di testo pubblico ridotto ed è soggetta a quota conservativa. Le cartelle cliniche non vengono consegnate al fallback. Il fallback aiuta a interpretare la richiesta quando il locale fallisce, mentre Oracle resta responsabile dei risultati.

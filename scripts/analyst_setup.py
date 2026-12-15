@@ -29,6 +29,7 @@ def main():
   for name in ['ha_spesa','ha_conformita','ha_centri']:
    cur.execute(f'GRANT SELECT ON health.{name} TO health_analyst')
    cur.execute(f'CREATE OR REPLACE SYNONYM health_analyst.{name} FOR health.{name}')
- print('Account analista e tre viste aggregate pronti; nessun accesso a tabelle cliniche.')
+  cur.execute('GRANT SELECT ON health.v_atti_regionali_giorno TO health_analyst')
+ print('Account analista e viste aggregate pronti; nessun accesso a tabelle cliniche.')
 
 if __name__=='__main__':main()

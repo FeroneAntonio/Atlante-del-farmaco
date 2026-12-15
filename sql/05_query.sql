@@ -61,6 +61,13 @@ SELECT e.codice, e.data_erogazione, e.costo_euro, e.confezioni,
 FROM v_erogazioni e JOIN confezione c ON c.aic = e.aic
 JOIN principio_attivo a ON a.id = c.principio_id
 /
+CREATE OR REPLACE VIEW v_atti_regionali_giorno AS
+SELECT TO_CHAR(TRUNC(data_atto), 'YYYY-MM-DD') AS giorno,
+       COUNT(*) AS totale_atti
+FROM atto
+WHERE data_atto IS NOT NULL
+GROUP BY TRUNC(data_atto)
+/
 -- Esempi eseguibili in SQLcl. Le date fissano la fotografia didattica.
 -- Il runner installa le viste e lascia queste interrogazioni alla consultazione.
 -- Pazienti attivi per ASL alla data di riferimento.

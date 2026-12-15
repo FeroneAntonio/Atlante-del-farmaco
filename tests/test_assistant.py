@@ -18,6 +18,24 @@ def action(**updates):
     return assistant.Action(**{**values,**updates})
 
 
+@pytest.mark.parametrize('day', ['12/09/2024', '2024-09-12', '12 settembre 2024'])
+def test_daily_regional_acts_use_oracle_view_without_model(monkeypatch, day):
+    monkeypatch.setattr(assistant, 'check_origin', lambda _: None)
+    monkeypatch.setattr(assistant, 'client_key', lambda _: 'daily-acts-test')
+    monkeypatch.setattr(assistant, 'interpret', lambda *args: pytest.fail('Il modello non va invocato'))
+
+    def oracle(sql, binds):
+        assert 'FROM health.v_atti_regionali_giorno' in sql
+        assert binds == {'giorno': '2024-09-12'}
+        return [{'giorno': '2024-09-12', 'totale_atti': 6}]
+
+    monkeypatch.setattr(assistant.database, 'query', oracle)
+    result = assistant.ask(assistant.Question(text=f'Quanti atti regionali sono stati emanati il giorno {day}?'), None)
+    assert result['provider'] == 'catalogo_locale'
+    assert result['reference_date'] == date(2024, 9, 12)
+    assert '6 atti regionali' in result['answer']
+
+
 def test_blank_principle_requests_clarification(monkeypatch):
     monkeypatch.setattr(assistant.database,'query',lambda *a,**k:pytest.fail('Non deve interrogare Oracle per un principio vuoto'))
     result=assistant.execute_action(action(principle='   '))

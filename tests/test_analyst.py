@@ -46,7 +46,9 @@ def test_preview_ticket_is_bound_to_account_and_expiry(monkeypatch):
 def test_real_oracle_reader_has_no_clinical_or_ddl_rights():
  with analyst.database.connection() as conn,conn.cursor() as cur:
   for view in analyst.SCHEMA:
-   cur.execute(f'SELECT COUNT(*) FROM {view}');assert cur.fetchone()[0]>0
+   sql, binds, _ = analyst.scoped_sql(f'SELECT COUNT(*) FROM {view}', None)
+   cur.execute(sql, binds)
+   assert cur.fetchone()[0] > 0
   for sql in ['SELECT * FROM health.paziente FETCH FIRST 1 ROWS ONLY','SELECT * FROM health.hp_account FETCH FIRST 1 ROWS ONLY','DELETE FROM health.ha_spesa WHERE 1=0','CREATE TABLE health_analyst.qa_forbidden(id NUMBER)']:
    with pytest.raises(oracledb.DatabaseError):cur.execute(sql)
   sql,binds,_=analyst.validate_sql("SELECT area,SUM(spesa_euro) totale FROM ha_spesa WHERE mese>='2026-01' GROUP BY area ORDER BY totale DESC")
@@ -64,3 +66,17 @@ def test_rejects_known_semantic_failures(sql):
 
 def test_accepts_requested_grouping_and_month_prefix():
  analyst.validate_semantics('Spesa per area nel 2026',"SELECT area,SUM(spesa_euro) totale FROM ha_spesa WHERE mese LIKE '2026-%' GROUP BY area")
+
+def test_manual_query_skips_model_and_keeps_signed_confirmation(monkeypatch):
+ monkeypatch.setenv('HEALTH_ANALYST_SIGNING_KEY','test-key')
+ monkeypatch.setattr(analyst, 'http_json', lambda *args, **kwargs: pytest.fail('Nessuna chiamata al modello'))
+ account = {'id': 'manual-sql-test', 'role': 'admin'}
+ candidate = "SELECT totale_atti FROM v_atti_regionali_giorno WHERE giorno = '2024-09-12'"
+ result = analyst.generate(analyst.Generate(text=candidate), account)
+ assert result['provider'] == 'sql_diretto'
+ assert 'health.v_atti_regionali_giorno' in result['sql']
+ assert result['parameters'] == {'v0': '2024-09-12'}
+ assert analyst.unseal(result['ticket'], account['id']) == candidate
+ with pytest.raises(HTTPException) as error:
+  analyst.generate(analyst.Generate(text='SELECT * FROM paziente'), account)
+ assert error.value.status_code == 422
