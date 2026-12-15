@@ -99,13 +99,20 @@ Il browser riceve due tipi di risorse. Apache consegna i file della pagina e ino
 
 ### Slide 10
 
-*Apri Analisi con una sessione già verificata. Mostra un solo filtro e uno degli indicatori.*
+*Apri Analisi con una sessione già verificata. Mostra un filtro, poi apri Farmacie e indica la fonte e l’ora di una rilevazione, se disponibile.*
 
-«La dashboard risponde alle richieste statistiche della traccia. Confronta ASL e strutture per pazienti e spesa media, mostra aree e principi con la spesa più alta e la quota concentrata nei primi cinque. Espone andamento di spesa ed erogazioni, piani in scadenza, non conformità, tempi tra Gazzetta e recepimento e confronto tra centri regionali e registri AIFA.
+«La dashboard confronta ASL e strutture per pazienti, spesa e conformità. Se due pazienti hanno un piano attivo e uno solo ha ricevuto due erogazioni da 30 e 70 euro, la spesa media per paziente con erogazioni è 100 euro. Per leggere il risultato mostro il filtro e dico quale popolazione entra nel calcolo. Con il profilo Direttore verificato vedo il perimetro della mia struttura, il Cardarelli nella nostra demo.
 
-Mostro un filtro e spiego come nasce un indicatore. Se ci sono due pazienti con piano attivo e uno solo ha ricevuto due erogazioni da 30 e 70 euro, la spesa media per paziente con erogazioni è 100 euro. La domanda sui piani attivi restituisce due persone. Quindi per leggere un grafico devo sapere che cosa conto, a quale data e con quale denominatore. Nel confronto Regione–AIFA allineo data, sede e indicazione e tengo distinti i casi in cui i dati non sono confrontabili.
+Passo a Farmacie. Quando seleziono una confezione, Health usa il suo codice AIC per cercare riscontri nei siti delle farmacie collegate. Il monitor controlla che la pagina si riferisca alla confezione e all’indirizzo della sede. Poi registra l’esito in Oracle, nella tabella HF_GIACENZA. Ogni rilevazione è associata alla confezione e alla fonte, con l’ora della verifica e la scadenza del dato. Il worker riprende le ricerche in coda e ricontrolla le rilevazioni scadute mentre sono abilitati i ricontrolli.
 
-La dashboard indica a quale perimetro appartengono i dati. Un utente con profilo Direttore e autenticazione a due fattori vede le analisi della struttura a cui è associato. Per la prova usiamo il Cardarelli. Anche la query diretta nell’assistente segue i permessi del profilo. Antonio ora mostra cosa succede con una domanda in italiano e con una SELECT.»
+Qui posso mostrare un riscontro con la sua fonte, oppure spiegare che nell’archivio di Health manca una disponibilità recente. Il link CercaFarmaco apre una ricerca esterna con lo stesso AIC, per consultare quel portale direttamente. Il monitor di Health prende gli esiti dai siti delle farmacie collegate. Antonio ora mostra come l’assistente consulta i dati per rispondere in italiano.»
+
+**File da aprire su GitHub**
+
+- [pharmacy_worker.py · coda e ricontrolli](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_worker.py#L43)
+- [pharmacy_store.py · lettura e registrazione in Oracle](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_store.py#L71)
+- [11_pharmacies.sql · HF_GIACENZA e package HF_MONITOR](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/sql/extra/11_pharmacies.sql#L40)
+- [pharmacies.py · API e link CercaFarmaco](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacies.py#L155)
 
 
 ## Antonio Ferone · 15:30–20:00 · Assistente, query diretta e chiamata
