@@ -11,7 +11,7 @@ Progetto universitario di **Basi di Dati** · [Sito](https://health.rowtech.it/)
 | Documento | Contenuto |
 |---|---|
 | [Traccia originale del corso, PDF](docs/traccia-originale.pdf) | Consegna «Healthcare» del prof. Vincenzo Moscato, a.a. 2026/2027. Dataset, requisiti e formato di consegna |
-| [Relazione tecnica estesa, PDF](relazione.pdf) | 24 pagine con modello E-R, schema relazionale, ETL, progettazione fisica, PL/SQL, dashboard, revisione SQL misurata e ricostruzione |
+| [Relazione tecnica estesa, PDF](relazione.pdf) | 25 pagine su modello E-R, SQL, ETL, dashboard, misure Oracle, privacy, sicurezza e ricostruzione |
 | [Relazione, testo Markdown](docs/relazione/RELAZIONE.md) · [Dizionario SQL e API](docs/relazione/APPENDICI-SQL.md) | Capitoli consultabili su GitHub e inventario di tabelle, vincoli, indici, oggetti Oracle e API |
 | [Verifica SQL su Oracle](docs/verifica-sql/README.md) | Piani, equivalenza dei risultati, letture logiche e tempi prima/dopo |
 | [Dossier per l’orale, PDF](docs/presentazione/Health-dossier-orale.pdf) | Architettura, Oracle, E-R, SQL, transazioni, monitoraggio, AI, voce e traccia da 12 minuti |
@@ -24,6 +24,8 @@ Progetto universitario di **Basi di Dati** · [Sito](https://health.rowtech.it/)
 | [Verifiche del 12 dicembre](docs/presentazione/VERIFICA-2026-12-12.md) | Test, collaudo HTTPS, snapshot, audio e misure con perimetro e data |
 
 Il capitolo 9 della relazione spiega come leggere i piani Oracle, collega le modifiche alle misure prima/dopo e chiarisce il perimetro del benchmark. Le [evidenze SQL](docs/verifica-sql/README.md) contengono i piani e i risultati originali.
+
+La relazione descrive autenticazione e privacy nel capitolo 11 e i confini vocali nel capitolo 14. Il [canale telefonico facoltativo](deploy/PHONE.md) si configura per le sole autorizzazioni pubbliche e resta disattivato senza configurazione.
 
 ## Il nucleo del progetto
 

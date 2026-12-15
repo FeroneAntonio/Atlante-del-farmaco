@@ -236,7 +236,13 @@
           });
           message.textContent = "Domanda salvata.";
         }));
-        if (result.speech_ticket) playAnswer(result.speech_ticket, turn, data, result.answer, automatic);
+        const voice = localItalianVoice();
+        if (voice) {
+          const read = () => readOnDevice(readableAnswer(result), voice);
+          turn.append(button("Ascolta · voce del dispositivo", read));
+          if (automatic) read();
+        }
+        if (result.speech_ticket) playAnswer(result.speech_ticket, turn, data, result.answer);
       }
       suggestions(result.suggestions || []);
       chat.scrollTop = chat.scrollHeight;
@@ -255,7 +261,50 @@
 let currentAudio = null;
 let currentAudioUrl = null;
 let playbackController = null;
+let deviceSpeech = null;
+
+function localItalianVoice() {
+  return window.speechSynthesis?.getVoices().find(voice =>
+    voice.localService && /^it(?:-|$)/i.test(voice.lang)
+  );
+}
+
+function readableAnswer(result) {
+  if (result.spoken_answer) return result.spoken_answer;
+  if (result.intent === "authorizations") {
+    const names = [...new Set((result.rows || []).map(row => row.struttura).filter(Boolean))].slice(0, 3);
+    if (names.length) {
+      const date = result.reference_date && new Date(result.reference_date);
+      const day = date && !Number.isNaN(date.valueOf())
+        ? new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" }).format(date)
+        : "";
+      return `${day ? `Al ${day}, tra` : "Tra"} le strutture documentate: ${names.join(", ")}. Per il dettaglio consulta Percorsi su Health.`;
+    }
+  }
+  return result.answer;
+}
+
+function readOnDevice(text, voice) {
+  stopPlayback();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.voice = voice;
+  utterance.lang = voice.lang;
+  deviceSpeech = utterance;
+  utterance.onend = () => {
+    if (deviceSpeech === utterance) deviceSpeech = null;
+  };
+  utterance.onerror = () => {
+    if (deviceSpeech !== utterance) return;
+    deviceSpeech = null;
+    message.textContent = "La lettura automatica non è partita. Premi Ascolta per riprovare.";
+  };
+  window.speechSynthesis.speak(utterance);
+}
 function stopPlayback() {
+  if (deviceSpeech) {
+    deviceSpeech = null;
+    window.speechSynthesis.cancel();
+  }
   playbackController?.abort();
   playbackController = null;
   if (currentAudio) {
@@ -269,7 +318,7 @@ function stopPlayback() {
   }
 }
 
-function playAnswer(ticket, target, question, answer, automatic = false) {
+function playAnswer(ticket, target, question, answer) {
   const answerVersion = state.assistantVersion;
   const status = el("p", "", "muted");
   status.setAttribute("role", "status");
@@ -342,7 +391,6 @@ function playAnswer(ticket, target, question, answer, automatic = false) {
     }
   });
   target.append(play, status);
-  if (automatic) play.click();
 }
 
   function monitorSpeech(stream, onSilence) {
@@ -362,7 +410,7 @@ function playAnswer(ticket, target, question, answer, automatic = false) {
       if (volume >= 0.025) {
         voiceFrames++;
         lastVoice = now;
-      } else if (voiceFrames >= 3 && now - lastVoice >= 1350) onSilence();
+      } else if (voiceFrames >= 3 && now - lastVoice >= 950) onSilence();
     }, 75);
     audio.resume().catch(() => {});
     return () => { clearInterval(timer); audio.close().catch(() => {}); };

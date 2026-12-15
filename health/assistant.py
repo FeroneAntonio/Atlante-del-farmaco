@@ -9,6 +9,7 @@ import urllib.request
 import http.client
 from health.unix_http import request as unix_request, UnixHTTPStatus
 from datetime import date, datetime, timedelta, timezone
+from difflib import SequenceMatcher
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
@@ -131,10 +132,34 @@ QUICK_ACTIONS={
     'cosa puoi fare':('help','asl',None),
 }
 
-REPORTING_DATE_TOKEN = r'(20[0-9]{2}-[0-9]{2}-[0-9]{2}|[0-9]{1,2}/[0-9]{1,2}/20[0-9]{2})'
+ITALIAN_MONTHS = tuple('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split())
+SPOKEN_DATE = r"[0-9]{1,2} (?:" + '|'.join(ITALIAN_MONTHS) + r") 20[0-9]{2}"
+REPORTING_DATE_TOKEN = rf'(20[0-9]{{2}}-[0-9]{{2}}-[0-9]{{2}}|[0-9]{{1,2}}/[0-9]{{1,2}}/20[0-9]{{2}}|{SPOKEN_DATE})'
 QUICK_PERIOD_SUFFIX = re.compile(
     rf" (?:dal {REPORTING_DATE_TOKEN}(?: al {REPORTING_DATE_TOKEN})?|al {REPORTING_DATE_TOKEN}"
     r"|(?:nel|anno|nell'anno) 20[0-9]{2}|(?:negli )?ultimi [0-9]{1,3} giorni)$"
+)
+PRINCIPLE_NAMES_SQL = 'SELECT nome FROM principio_attivo ORDER BY nome'
+CONFIRMED_TRANSCRIPTIONS = {'bossinideinib': 'ivosidenib'}
+SPOKEN_AUTHORIZATION = re.compile(
+    r'(?:ciao[, ]+)?(?:mi puoi dire )?(?:quali (?:centri|ospedali|strutture) '
+    r'(?:sono autorizzat[ie] per|possono prescrivere)|dove (?:è autorizzato|si può prescrivere)) '
+    r"(?:(?:il|i|lo) |l')?(.+)"
+)
+SIMPLE_PRINCIPLE = re.compile(r'[a-z][a-z0-9-]{4,79}')
+HEALTH_TOPIC = re.compile(
+    r'\b(?:centri?|struttur\w*|ospedal\w*|farmac\w*|medicinal\w*|indicazion\w*|'
+    r'autorizz\w*|prescri\w*|erogazion\w*|pian[oi]|spesa|terapi\w*|'
+    r'aifa|asl|registro|registri|recepiment\w*|gazzetta|conformit\w*|catalogo)\b'
+)
+PERSONAL_QUESTION = re.compile(
+    r'\b(?:mi consigli|cosa posso prendere|quale farmaco (?:prendere|dovrei)|'
+    r'che cosa devo prendere|(?:che |quale )?dosi? (?:devo |posso )?assumere|per i miei sintomi|'
+    r'(?:il mio|la mia|il suo|la sua) (?:fascicolo|cartella|diagnosi|codice fiscale))\b'
+)
+PUBLIC_VOICE_LIMIT = (
+    'Posso rispondere sui centri e sulle autorizzazioni pubbliche di Health. '
+    'Per esempio: quali centri sono autorizzati per ivosidenib?'
 )
 
 
@@ -142,20 +167,34 @@ def normalized_question(text):
     return ' '.join(unicodedata.normalize('NFKC',text).casefold().replace('’',"'").split()).rstrip('?.!').strip()
 
 
+def searchable_principle(text):
+    return ''.join(char for char in text.casefold() if char.isalnum())
+
+
 def catalog_action(text):
-    selected=QUICK_ACTIONS.get(QUICK_PERIOD_SUFFIX.sub('',normalized_question(text)))
+    question = QUICK_PERIOD_SUFFIX.sub('', normalized_question(text))
+    selected = QUICK_ACTIONS.get(question)
+    if selected is None and (spoken := SPOKEN_AUTHORIZATION.fullmatch(question)):
+        term = spoken[1]
+        if SIMPLE_PRINCIPLE.fullmatch(term) or searchable_principle(term) in CONFIRMED_TRANSCRIPTIONS:
+            selected = ('authorizations', 'asl', term)
     if selected is None:return None
     intent,group,principle=selected
     return Action(intent=intent,group=group,principle=principle,structure=None,start=None,end=None)
 
 
-def interpret(text,allow_external):
+def in_health_scope(text):
+    question = normalized_question(text)
+    return bool(HEALTH_TOPIC.search(question) and not PERSONAL_QUESTION.search(question))
+
+
+def interpret(text,allow_external,*,local_timeout=1.5,external_timeout=2.0):
     schema=Action.model_json_schema()
     try:
         response=http_json(os.getenv('HEALTH_OLLAMA_URL','http://127.0.0.1:11436')+'/api/chat',{
             'model':os.getenv('HEALTH_OLLAMA_MODEL','qwen3:4b'),'stream':False,'think':False,
             'format':schema,'messages':[{'role':'system','content':SYSTEM},{'role':'user','content':text}],
-            'options':{'temperature':0,'num_predict':220,'num_ctx':4096,'num_thread':4}})
+            'options':{'temperature':0,'num_predict':160,'num_ctx':4096,'num_thread':4}}, timeout=local_timeout)
         return Action.model_validate_json(response['message']['content']),'locale'
     except (urllib.error.URLError,TimeoutError,ValueError,KeyError,TypeError,ValidationError):
         key=os.getenv('HEALTH_OPENAI_API_KEY','')
@@ -177,7 +216,8 @@ def interpret(text,allow_external):
             if len(json.dumps(payload,ensure_ascii=False).encode())>16_000:
                 raise HTTPException(422,'Domanda troppo complessa per il fallback con budget limitato')
             reserve_external_quota()
-            response=http_json('https://api.openai.com/v1/responses',payload,{'Authorization':'Bearer '+key})
+            response=http_json('https://api.openai.com/v1/responses',payload,{'Authorization':'Bearer '+key},
+                               timeout=external_timeout)
             if response.get('status')=='incomplete':
                 raise ValueError()
             content=''.join(part.get('text','') for item in response.get('output',[]) for part in item.get('content',[]) if part.get('type')=='output_text')
@@ -192,7 +232,7 @@ def minimized_public_context(text):
     vocabulary=set('riepilogo pazienti piani attivi spesa costo costi area aree terapeutica terapeutiche conformità conformita conformi confronto confronta autorizzati autorizzazioni centri centro struttura strutture elenco asl data dal al prima dopo attivo principio farmaco indicazione campania registro registri aifa percentuale quanti quanto quali totale media mese mensile andamento tempo scadenza scadenze recepimento recepimenti giorni ritardo ritardi gazzetta atti regionale regione regionali confronto erogazioni'.split())
     words=sorted(set(re.findall(r"[a-zàèéìòù]+",text.casefold())) & vocabulary)
     principles=[]
-    for row in database.query('SELECT nome FROM principio_attivo ORDER BY nome'):
+    for row in database.query(PRINCIPLE_NAMES_SQL):
         name=row['nome'].casefold()
         if re.search(r'(?<!\w)'+re.escape(name)+r'(?!\w)',text.casefold()):
             principles.append(row['nome'])
@@ -224,8 +264,7 @@ def with_principle_filter(sql,principle,binds):
 
 
 def italian_date(value):
-    months=('gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre')
-    return f'{value.day} {months[value.month-1]} {value.year}'
+    return f'{value.day} {ITALIAN_MONTHS[value.month-1]} {value.year}'
 
 
 def approximate_euros(value):
@@ -245,6 +284,70 @@ def next_questions(action,has_rows):
     if action.intent in ('registries','receipts'):
         return ['Quali centri sono autorizzati'+(topic or ' per ivosidenib')+'?','Confronta la conformità per struttura'+topic,'Mostra la spesa'+topic]
     return ['Quanto si spende'+topic+'?','Confronta la conformità per struttura'+topic,'Mostra l’andamento mensile'+topic]
+
+
+def empty_authorization_answer(principle, end):
+    names = {row['nome'].casefold(): row['nome'] for row in database.query(PRINCIPLE_NAMES_SQL)}
+    day = italian_date(end)
+    if principle.casefold() in names:
+        answer = f'Per {names[principle.casefold()]} non risultano centri autorizzati nei dati di Health al {day}.'
+        return answer, [], answer
+
+    term = searchable_principle(principle)
+    alias = CONFIRMED_TRANSCRIPTIONS.get(term)
+    suggestion = names.get(alias) if alias else None
+    if suggestion is None and len(term) >= 6:
+        scores = sorted(
+            (SequenceMatcher(None, term, searchable_principle(name), autojunk=False).ratio(), name)
+            for name in names.values()
+        )
+        if scores:
+            score, candidate = scores[-1]
+            runner_up = scores[-2][0] if len(scores) > 1 else 0
+            if score >= 0.84 and score - runner_up >= 0.06:
+                suggestion = candidate
+    if suggestion:
+        return (
+            f'Non ho trovato centri per «{principle}» al {day}. Forse intendevi {suggestion}?',
+            [f'Quali centri sono autorizzati per {suggestion} al {end.isoformat()}?'],
+            f'Forse intendeva {suggestion}? Può riprovare indicando questo nome.',
+        )
+    return (
+        f'Non riconosco «{principle}» nel catalogo di Health. Puoi riscrivere il nome del principio attivo?',
+        [],
+        'Non ho riconosciuto il principio attivo nel catalogo di Health.',
+    )
+
+
+def brief_answer(action, result):
+    if action.intent != 'authorizations' or not result['rows']:
+        return result.get('spoken_answer', result['answer'])
+    names = list(dict.fromkeys(row['struttura'] for row in result['rows'] if row.get('struttura')))
+    if not names:
+        return 'Consulta la pagina Percorsi di Health per leggere le autorizzazioni.'
+    day = italian_date(action.end or date(2026, 9, 30))
+    examples = ', '.join(names[:3])
+    return f'Al {day}, tra le strutture documentate: {examples}. Per il dettaglio consulta Percorsi su Health.'
+
+
+def public_voice_answer(text):
+    dates = local_reporting_dates(text)
+    name = normalized_question(text)
+    if SIMPLE_PRINCIPLE.fullmatch(name) or searchable_principle(name) in CONFIRMED_TRANSCRIPTIONS:
+        action = catalog_action('quali centri sono autorizzati per ' + name)
+    else:
+        action = catalog_action(text)
+    if action is None:
+        if not in_health_scope(text) or not capacity.acquire(blocking=False):
+            return PUBLIC_VOICE_LIMIT
+        try:
+            action, _ = interpret(text, False)
+        finally:
+            capacity.release()
+    if action.intent != 'authorizations' or action.structure:
+        return PUBLIC_VOICE_LIMIT
+    action = action.model_copy(update={'start': None, 'end': dates.get('end')})
+    return brief_answer(action, execute_action(action))
 
 
 def execute_action(action):
@@ -295,8 +398,12 @@ def execute_action(action):
     limit=50 if action.intent=='authorizations' else 100
     has_more=len(rows)>limit
     shown=rows[:limit]
+    suggestions = next_questions(action, bool(shown))
+    spoken_answer = None
     answer=label+f'. {len(shown)} '+('riga mostrata' if len(shown)==1 else 'righe mostrate')+(' — elenco troncato: usa i filtri della ricerca per approfondire.' if has_more else '.')
-    if action.intent=='overview' and shown:
+    if action.intent == 'authorizations' and not shown:
+        answer, suggestions, spoken_answer = empty_authorization_answer(principle, end)
+    elif action.intent=='overview' and shown:
         kpi=shown[0]
         answer=f"Al {italian_date(end)}: {kpi['pazienti_attivi']} pazienti in terapia e {kpi['piani_attivi']} piani attivi. Spesa nel periodo: circa {approximate_euros(kpi['spesa_euro'])}."
         if action.principle and action.principle.strip(): answer+=' Principio: '+action.principle.strip()+'.'
@@ -304,9 +411,12 @@ def execute_action(action):
         total=sum(row['spesa_euro'] for row in rows)
         answer=f'Spesa dal {italian_date(start)} al {italian_date(end)}: circa {approximate_euros(total)}. Importi precisi e ripartizione nella tabella.'
         if action.principle and action.principle.strip(): answer+=' Principio: '+action.principle.strip()+'.'
-    return {'answer':answer,
+    result = {'answer':answer,
             'rows':shown,'has_more':has_more,'limit':limit,'sql':sql.strip(),'parameters':binds,
-            'suggestions':next_questions(action,bool(shown))}
+            'suggestions':suggestions}
+    if spoken_answer is not None:
+        result['spoken_answer'] = spoken_answer
+    return result
 
 
 @router.get('/status')
@@ -322,6 +432,9 @@ def local_reporting_dates(text):
     values={}
     def parse(value):
         try:
+            if ' ' in value:
+                day, month, year = value.split()
+                return date(int(year), ITALIAN_MONTHS.index(month) + 1, int(day))
             return date.fromisoformat(value) if '-' in value else datetime.strptime(value,'%d/%m/%Y').date()
         except ValueError:
             raise HTTPException(422,'Data non valida. Usa i campi Dal e Al.') from None
@@ -345,6 +458,8 @@ def local_reporting_dates(text):
 def ask(body: Question,request: Request):
     check_origin(request)
     action=catalog_action(body.text)
+    if action is None and not in_health_scope(body.text):
+        action=catalog_action('cosa puoi fare')
     limiter.check(('assistant-catalog:' if action is not None else 'assistant:')+client_key(request),30 if action is not None else 6,60)
     reporting_dates=local_reporting_dates(body.text)
     acquired=False
@@ -364,11 +479,12 @@ def ask(body: Question,request: Request):
             updates['structure'] = scoped_structure(scope, action.structure)
         action=action.model_copy(update=updates)
         result=execute_action(action)
-        if action.intent not in PRIVATE_INTENTS:
+        if action.intent not in PRIVATE_INTENTS and (action.intent != 'authorizations' or result['rows']):
             result['suggestions'] = ['Quali centri sono autorizzati per ivosidenib?', 'Mostra tutte le strutture']
             if action.intent == 'help':
                 result['answer'] = 'Posso cercare centri e verificare le autorizzazioni per principio attivo. Le analisi sono disponibili nella scrivania autorizzata.'
-        result.update(speech_ticket=speech_ticket(result["answer"]),provider=provider,intent=action.intent,reference_date=action.end or date(2026,9,30),
+        result.update(spoken_answer=brief_answer(action, result),speech_ticket=speech_ticket(result["answer"]),
+                      provider=provider,intent=action.intent,reference_date=action.end or date(2026,9,30),
                       sources=[{'label':'Dataset della traccia Health: 17 CSV e atti originali','url':'/#fonti'}],
                       scope='Dati clinici sintetici. Le autorizzazioni rimandano ai PDF fonte. I risultati sono calcolati da Oracle.')
         return result

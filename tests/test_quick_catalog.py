@@ -58,6 +58,6 @@ def test_unknown_question_preserves_model_busy_guard(monkeypatch):
     monkeypatch.setenv('HEALTH_PUBLIC_ORIGIN','http://127.0.0.1:8046');assistant.limiter._events.clear()
     assistant.capacity.acquire()
     try:
-        with pytest.raises(HTTPException) as error:assistant.ask(assistant.Question(text='Domanda libera da interpretare'),request())
+        with pytest.raises(HTTPException) as error:assistant.ask(assistant.Question(text='Ho bisogno di capire come si collegano questi atti con le autorizzazioni'),request())
         assert error.value.status_code==429
     finally:assistant.capacity.release()

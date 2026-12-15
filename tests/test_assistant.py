@@ -33,6 +33,51 @@ def test_authorizations_reports_truncation_and_escapes_wildcards(monkeypatch):
     assert 'troncato' in result['answer']
 
 
+def test_spoken_authorization_suggests_confirmed_principle_without_switching_drug(monkeypatch):
+    searches = []
+    def oracle(sql, binds=None):
+        if sql == assistant.PRINCIPLE_NAMES_SQL:
+            return [{'nome': 'bosutinib'}, {'nome': 'ivosidenib'}]
+        searches.append(binds['principio'])
+        return [{'struttura': 'Centro documentato'}] if binds['principio'] == '%ivosidenib%' else []
+
+    monkeypatch.setattr(assistant.database, 'query', oracle)
+    monkeypatch.setattr(assistant, 'check_origin', lambda _: None)
+    monkeypatch.setattr(assistant, 'client_key', lambda _: 'spoken-typo-test')
+    monkeypatch.setattr(assistant, 'interpret', lambda *args: pytest.fail('Il caso noto è locale'))
+    monkeypatch.setattr(assistant, 'speech_ticket', lambda answer: answer)
+    text = 'Ciao, mi puoi dire quali centri sono autorizzati per i bossini dei nib al 01/01/2025?'
+    result = assistant.ask(assistant.Question(text=text), None)
+    assert result['rows'] == []
+    assert result['answer'].endswith('Forse intendevi ivosidenib?')
+    assert result['speech_ticket'] == result['answer']
+    assert searches == ['%bossini dei nib%']
+    followup, = result['suggestions']
+    assert followup.endswith('ivosidenib al 2025-01-01?')
+    confirmed = assistant.ask(assistant.Question(text=followup), None)
+    assert confirmed['reference_date'] == date(2025, 1, 1)
+    assert confirmed['rows'] == [{'struttura': 'Centro documentato'}]
+    assert searches == ['%bossini dei nib%', '%ivosidenib%']
+
+
+@pytest.mark.parametrize(('term', 'names', 'message', 'has_suggestion'), [
+    ('ivozidenib', ['ivosidenib', 'cabozantinib'], 'Forse intendevi ivosidenib?', True),
+    ('ivosidenib', ['ivosidenib', 'cabozantinib'], 'non risultano centri autorizzati', False),
+    ('antipiretico', ['ivosidenib', 'cabozantinib'], 'Non riconosco', False),
+    ('ivosxdenib', ['ivosidenib', 'ivosadenib'], 'Non riconosco', False),
+    ('bossini dei nib', ['bosutinib'], 'Non riconosco', False),
+])
+def test_empty_authorizations_distinguishes_catalog_matches_and_guesses(monkeypatch, term, names, message, has_suggestion):
+    def oracle(sql, binds=None):
+        return [{'nome': name} for name in names] if sql == assistant.PRINCIPLE_NAMES_SQL else []
+
+    monkeypatch.setattr(assistant.database, 'query', oracle)
+    result = assistant.execute_action(action(principle=term))
+    assert message in result['answer']
+    assert result['rows'] == []
+    assert bool(result['suggestions']) is has_suggestion
+
+
 def test_centers_applies_structure(monkeypatch):
     calls=[];monkeypatch.setattr(assistant.database,'query',lambda sql,binds:(calls.append((sql,binds)) or []))
     assistant.execute_action(action(intent='centers',structure='STR001'))

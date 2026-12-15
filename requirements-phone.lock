@@ -1,0 +1,2 @@
+# Optional dependency for the inbound Health telephone webhook.
+twilio==9.14.0

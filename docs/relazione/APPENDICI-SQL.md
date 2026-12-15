@@ -734,6 +734,16 @@ GET    /api/portal/sources/{act_id}/metadata
 GET    /api/portal/sources/{act_id}/pages/{page}/{operation}
 ```
 
+### health/phone.py
+
+Adapter Twilio facoltativo per richieste pubbliche. L'API verifica firma, conto e numero destinatario. La raccolta vocale è preceduta da una scelta da tastiera.
+
+```text
+POST   /api/phone/incoming
+POST   /api/phone/listen
+POST   /api/phone/answer
+```
+
 ### health/voice.py
 
 ```text

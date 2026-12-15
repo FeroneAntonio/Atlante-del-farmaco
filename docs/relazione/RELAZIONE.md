@@ -263,8 +263,18 @@ I piani, i risultati JSON e il ragionamento sulle dipendenze sono in docs/verifi
 
 Un guasto audio può convivere con un assistente testuale funzionante, come un guasto del modello può convivere con una query deterministica. L’errore va localizzato sul percorso, evitando restart indiscriminati. Le misure riportano ambiente, data e percorso verificato.
 
-## 11 · Autenticazione, ruoli e documenti
+## 11 · Privacy, sicurezza e autorizzazioni
 Il portale separa identità, ruolo e autorizzazione sulle risorse. Sessioni revocabili, cookie con attributi protettivi in produzione, controlli di origine e token CSRF limitano l’uso involontario di credenziali dal browser. MFA TOTP e codici di recupero proteggono i ruoli che la richiedono. L’utente accede con account, non mediante il solo identificativo personale. Le deleghe sono esplicite, revocabili e documentate. L’accesso straordinario al fascicolo richiede motivazione e audit. Il direttore analizza la struttura associata al proprio account. L’amministratore e il revisore svolgono compiti diversi.
+
+### Che cosa viene trattato e chi può accedervi
+
+**Dati pubblici.** Atti regolatori, centri autorizzati, indicazioni e fonti amministrative si consultano per la finalità informativa del progetto. Ogni risultato pubblico ha un perimetro di fonte e di data. I dati clinici forniti nella traccia sono sintetici. Gli account, le credenziali e gli eventuali documenti caricati nel portale appartengono a un altro perimetro e richiedono le protezioni descritte qui.
+
+**Identità e credenziali.** Le password sono verificate con hash scrypt e salt per account. La ricerca di un codice fiscale usa un indice HMAC con una chiave separata. Il valore recuperabile è cifrato, come i documenti privati, tramite Fernet. L’API custodisce le chiavi nella configurazione privata. La sessione identifica l’utente, il ruolo definisce le operazioni disponibili e il controllo della risorsa verifica che l’utente possa effettuare quella specifica operazione.
+
+**Richieste e accessi.** In produzione HTTPS protegge il trasporto. Le API usano limiti di richiesta, controlli di origine, CSRF sulle operazioni previste e intestazioni come Cache-Control: no-store. Il browser espone interfacce differenti per ruolo, ma il server verifica permessi e struttura a ogni operazione pertinente. L’audit traccia operazioni significative quali accesso clinico, caricamento, download, revoca delle deleghe e apertura dell’accesso straordinario. Il progetto distingue la tracciabilità delle operazioni dalla conservazione di un contenuto clinico.
+
+**Oracle e assistente.** Il proprietario che installa il DDL, l’utenza operativa del portale e gli accessi di lettura hanno finalità distinte. Le query predefinite passano i parametri come bind. Nell’analista Text-to-SQL, una SELECT deve superare la convalida ed è eseguita con accesso in sola lettura dopo conferma. Per una domanda al widget, il modello decide un intento tipizzato. L’API determina perimetro e permessi indipendentemente da ciò che propone il modello. Il fallback esterno richiede scelta esplicita, è soggetto a quota e riceve vocabolario pubblico minimizzato.
 
 ### Caricamento PDF
 
@@ -336,6 +346,16 @@ La voce usa un worker separato con socket Unix, modelli in lettura, profilo di c
 Il TTS ex novo può richiedere decine di secondi su CPU. Gli audio preparati sono ammessi solo per un insieme ristretto di frasi pubbliche. L’impronta della cache comprende testo, revisione, riferimento, trascrizione e preset. Una hit è byte-identica e resta soggetta a consenso, sessione e quota. Le risposte dinamiche sono calcolate prima, e usano una cache solo se il testo effettivo coincide. La sintesi non viene accelerata alterando il WAV.
 
 Il 12 dicembre il pulsante era presente ma il socket audio già abilitato era inattivo. Non risultava un cambiamento del widget che l’avesse tolto. Il ripristino ha avviato il solo socket voce. Il worker ha confermato il profilo attivo e quattro clip preparate. Una prova interna ha restituito un WAV valido di 11,04 secondi in 4,4 ms dalla cache. Questo dato misura il percorso interno del file pronto. Sintesi di una frase nuova, latenza HTTPS, riproduzione browser e ascolto umano sono prove separate.
+
+### Lettura rapida sul sito e chiamate in ingresso
+
+La revisione aggiunge formulazioni dirette su centri, ospedali e principio attivo. Il testo arriva appena l’API ha verificato la richiesta e interrogato Oracle. Nei browser che dispongono di una voce italiana locale, il dispositivo può leggere subito una versione breve della risposta, senza chiedere al server di generare un WAV. La voce sintetica autorizzata rimane un’opzione esplicita. Il worker locale continua a trascrivere l’audio del microfono e le misure di generazione della voce sintetica appartengono a un percorso distinto.
+
+Un input ammesso ma ambiguo può passare al modello locale, con un timeout di trasporto di 1,5 secondi. Sul web, se l’utente ha abilitato il fallback, la chiamata esterna usa un timeout di connessione o lettura di 2 secondi, oltre alla minimizzazione e al budget configurato. Questi limiti riducono le attese del modello. Il tempo completo comprende anche rete, accodamento, database, fine frase, trascrizione e riproduzione.
+
+L’adattatore per chiamate in ingresso usa la configurazione Twilio Voice già adottata in Row Tech. Il provider invia le callback HTTPS a Health. L’API verifica firma, conto e numero destinatario. Prima della raccolta del parlato il messaggio presenta il servizio automatico e l’utente può proseguire premendo 1. La callback di risposta deve presentare un’autorizzazione temporanea legata all’identificativo della stessa chiamata (CallSid). Il percorso consulta le autorizzazioni pubbliche, compone una risposta breve usando i centri documentati e termina la chiamata. Il fallback del telefono interpreta richieste pertinenti esclusivamente con il modello locale. Dati di pazienti, cartelle, dashboard riservate, consigli terapeutici ed esecuzione di SQL proposto sono fuori dal perimetro telefonico.
+
+Health non scrive audio, trascrizioni o numero del chiamante nelle tabelle o nei log applicativi di questo flusso. Il provider tratta la chiamata e la trascrizione per offrire il servizio. Conservazione e trattamento lato provider richiedono una verifica con le impostazioni del conto utilizzato. L’adattatore viene provato con callback firmate e scenari di rifiuto. Il tempo reale udito dal chiamante richiede una misura dalla linea telefonica. La configurazione di produzione prevista punta a health.rowtech.it. Quando il numero è collegato, il servizio risiede sul server e resta indipendente dal computer usato per il collaudo.
 
 ## 15 · Farmacie, centri e ricerca sul farmaco
 Il catalogo pubblico AIFA, le abilitazioni e i punti di consegna derivano da fonti differenti. Lo sportello documentato viene associato al singolo AIC attraverso due evidenze: identificazione univoca della confezione e protocollo/servizio che ne determina il canale di erogazione. I collegamenti sono campani e rappresentano condizioni, come prima consegna in farmacia ospedaliera o prosecuzione alla ASL di residenza. Le API espongono separatamente i centri e le modalità di ritiro. I medicinali di uso comune sono stati esclusi dal perimetro specialistico della ricerca, con eccezioni verificate nel catalogo dedicato.

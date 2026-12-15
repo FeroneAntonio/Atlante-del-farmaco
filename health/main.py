@@ -31,6 +31,7 @@ from health.portal.mfa_router import router as mfa_router
 from health.portal.recovery import router as recovery_router
 from health.portal.store import portal_db
 from health.voice import router as voice_router
+from health.phone import router as phone_router
 from health.catalog import router as catalog_router, database as catalog_database
 from health.analyst import router as analyst_router, database as analyst_database
 from health.pharmacy_store import database as pharmacy_database
@@ -74,6 +75,7 @@ app.include_router(evidence_router)
 app.include_router(publication_router)
 app.include_router(assistant_router)
 app.include_router(voice_router)
+app.include_router(phone_router)
 app.include_router(catalog_router)
 app.include_router(pharmacies_router)
 app.include_router(analyst_router)
@@ -151,7 +153,7 @@ async def security_headers(request: Request, call_next):
             chunks.append(chunk)
         request._body = b"".join(chunks)
     response = await call_next(request)
-    if request.url.path.startswith(("/api/portal", "/api/voice", "/api/assistant", "/api/analyst", "/api/analisi", "/api/farmacie/disponibilita/")) or request.url.path in {
+    if request.url.path.startswith(("/api/portal", "/api/voice", "/api/phone", "/api/assistant", "/api/analyst", "/api/analisi", "/api/farmacie/disponibilita/")) or request.url.path in {
         "/api/filtri", "/api/indicatori", "/api/pazienti-spesa", "/api/spesa", "/api/andamento",
         "/api/conformita", "/api/recepimenti", "/api/registri", "/api/qualita", "/api/erogazioni-struttura",
     }:
