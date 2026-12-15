@@ -11,7 +11,7 @@ Progetto universitario di **Basi di Dati** · [Sito](https://health.rowtech.it/)
 | Documento | Contenuto |
 |---|---|
 | [Traccia originale del corso, PDF](docs/traccia-originale.pdf) | Consegna «Healthcare» del prof. Vincenzo Moscato, a.a. 2026/2027. Dataset, requisiti e formato di consegna |
-| [Relazione tecnica estesa, PDF](relazione.pdf) | 27 pagine con modello E-R, SQL, ETL, dashboard, benchmark, sicurezza, ricostruzione e collaudo telefonico |
+| [Relazione tecnica estesa, PDF](relazione.pdf) | 29 pagine con modello E-R, SQL, ETL, dashboard, benchmark, sicurezza, ricostruzione e collaudo telefonico |
 | [Relazione, testo Markdown](docs/relazione/RELAZIONE.md) · [Dizionario SQL e API](docs/relazione/APPENDICI-SQL.md) | Capitoli consultabili su GitHub e inventario di tabelle, vincoli, indici, oggetti Oracle e API |
 | [Verifica SQL su Oracle](docs/verifica-sql/README.md) | Piani, equivalenza dei risultati, letture logiche e tempi prima/dopo |
 | [Dossier per l’orale, PDF](docs/presentazione/Health-dossier-orale.pdf) | Architettura, Oracle, E-R, SQL, transazioni, monitoraggio, AI, voce e traccia da 12 minuti |

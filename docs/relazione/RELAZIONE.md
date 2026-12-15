@@ -268,7 +268,13 @@ I piani, i risultati JSON e il ragionamento sulle dipendenze sono in docs/verifi
 - **Worker.** Voce, parser PDF ed estrazione degli atti hanno socket e confini propri. Una unit socket deve ascoltare perché il servizio possa essere attivato su richiesta. Questa distinzione spiega il problema audio riscontrato a dicembre.
 - **Fonti farmacie.** Il monitor delle fonti raccoglie il riscontro tecnico, mentre le osservazioni hanno data e affidabilità. Un errore di accesso non equivale a indisponibilità del farmaco.
 - **Sicurezza operativa.** ClamAV separa scansione e aggiornamento definizioni. La validità delle firme viene controllata. Audit, backup, ritenzione e log dei servizi hanno responsabilità diverse.
-- **Ripristino.** Data Pump esporta a uno SCN coerente. La verifica documentata a novembre ha confrontato 54 tabelle e 132.941 righe in uno schema distinto. `RPO` misura dati potenzialmente persi, `RTO` durata del recupero. Una replica logica differita è un progetto descritto e il collaudo di failover automatico resta distinto.
+### Backup, prova di ripristino e replica
+
+**Prova eseguita.** Il 12 novembre 2026 Oracle Data Pump ha esportato lo schema HEALTH a uno SCN fissato, cioè a una fotografia coerente del database. Il dump è stato importato con REMAP_SCHEMA in uno schema temporaneo e bloccato, dentro FREEPDB1 nello stesso container Oracle sul server Neltharion. Sono state confrontate le impronte del contenuto di 54 tabelle e 132.941 righe. Le impronte coincidevano. La ricompilazione ha lasciato zero oggetti non validi e lo schema di prova è stato rimosso. Export e import hanno impiegato circa 69 e 48 secondi. Una copia cifrata del dump è stata trasferita sul Mac, con impronte di trasferimento coincidenti e chiave custodita separatamente.
+
+**Piano di esercizio.** La frequenza proposta per Data Pump è un export ogni 24 ore, con sette copie giornaliere e quattro settimanali. Dopo ogni ciclo, il dump cifrato può essere trasferito su un server di backup con un indirizzo IP diverso oppure su una macchina locale dedicata, verificandone l’impronta. Un archivio di dump permette di recuperare le copie disponibili. Una seconda istanza Oracle isolata, su un host distinto ancora da scegliere, può importare tali copie per mantenere una replica logica differita.
+
+**Stato della pianificazione.** L’export di collaudo è stato avviato manualmente. Il ciclo giornaliero e l’host di replica restano da configurare. Gli obiettivi proposti sono RPO di 24 ore, ossia la massima finestra di perdita dati prevista come obiettivo, e RTO di due ore, ossia il tempo obiettivo per rimettere in servizio il sistema. Le durate del test riguardano il dump e l’import nello schema di collaudo. Un’interruzione dell’intero host richiede una prova che includa anche applicazione, configurazione e verifica del servizio.
 
 Un guasto audio può convivere con un assistente testuale funzionante, come un guasto del modello può convivere con una query deterministica. L’errore va localizzato sul percorso, evitando restart indiscriminati. Le misure riportano ambiente, data e percorso verificato.
 
@@ -330,15 +336,15 @@ L’interprete deterministico riduce l’attesa evitando una chiamata al modello
 
 La domanda «Quanti atti regionali sono stati emanati il giorno 12 settembre 2024?» viene riconosciuta dalle regole dell’assistente. Health normalizza la data in 2024-09-12 e la passa come parametro alla query predefinita. La vista V_ATTI_REGIONALI_GIORNO raggruppa le righe di ATTO per giorno, così un atto conta una volta anche quando riguarda più indicazioni. La query restituisce zero per un giorno assente dalla vista. Per la data di prova Oracle restituisce sei atti. Il widget mostra l’origine della risposta e la query in Dati, interrogazione e fonti.
 
-Nello stesso widget, un utente autorizzato alle analisi può scrivere una SELECT. Health presenta il SQL validato e i parametri. Dopo la conferma, il percorso Analista esegue la query in sola lettura sulle viste consentite. La domanda sulla data e la SELECT scritta a mano seguono entrambi un percorso senza chiamata al modello.
+Nello stesso widget, un utente autorizzato alle analisi può scrivere una SELECT. Il widget riconosce la parola SELECT e mostra l’anteprima su più righe, con parole chiave evidenziate e parametri separati. Dopo la conferma, l’Analista esegue la query in sola lettura sulle viste consentite e riporta il risultato in tabella. L’amministratore e il direttore autenticato con MFA accedono secondo il proprio perimetro. Il profilo base riceve un rifiuto prima dell’esecuzione. La domanda sulla data e la SELECT scritta a mano seguono entrambi un percorso senza chiamata al modello.
 
 ### Modello locale e fallback
 Il gateway Ollama è isolato e limitato nel modello, nelle operazioni e nel payload. La versione documentata usa contesto 4096 e temperatura 0 per il testo. Un limite basso di concorrenza impedisce l’accodamento illimitato. L’operazione verso GPT è facoltativa per richiesta, passa da un perimetro di testo pubblico ridotto ed è soggetta a quota conservativa. Le cartelle cliniche non vengono consegnate al fallback. Il fallback aiuta a interpretare la richiesta quando il locale fallisce, mentre Oracle resta responsabile dei risultati.
 
 ## 13 · Analista SQL: il caso in cui l’IA propone una query
-L’analista avanzato ha un flusso distinto e accesso professionale. Il modello vede lo schema ristretto di tre viste aggregate e propone una SELECT. SQLGlot analizza l’albero sintattico nel dialetto Oracle. Il sistema ammette una vista consentita e controlla colonne, funzioni, struttura e limite. Joins, subquery e comandi di modifica sono fuori dal sottoinsieme scelto. I letterali vengono convertiti in bind. Vi sono controlli semantici mirati, per esempio l’uso di GROUP BY per una richiesta che dice “per ASL”.
+L’analista avanzato ha un flusso distinto e accesso professionale. Il modello riceve lo schema delle viste aggregate consentite per il profilo e propone una SELECT. Le viste coprono spesa, conformità, centri e numero giornaliero di atti. Il profilo determina quali viste può interrogare. SQLGlot analizza l’albero sintattico nel dialetto Oracle. Il sistema ammette una vista consentita e controlla colonne, funzioni, struttura e limite. Joins, subquery e comandi di modifica sono fuori dal sottoinsieme scelto. I letterali vengono convertiti in bind. Vi sono controlli semantici mirati, per esempio l’uso di GROUP BY per una richiesta che dice “per ASL”.
 
-La query viene mostrata e l’esecuzione richiede una conferma con ticket firmato. In esecuzione si rivalidano ticket, permesso, scope e SQL. Il direttore riceve il filtro per la struttura anche quando la proposta non lo contiene. Oracle usa un account in sola lettura, transazione READ ONLY, timeout e un massimo di 100 righe restituite. Si legge fino a 101 per segnalare la troncatura. L’audit conserva il tipo di vista e un’impronta ridotta dell’operazione. Il parser controlla l’istruzione ammessa. L’account con privilegi minimi limita ciò che il processo può leggere in Oracle.
+La query viene mostrata e l’esecuzione richiede una conferma con ticket firmato. In esecuzione si rivalidano ticket, permesso, scope e SQL. Nelle viste soggette al perimetro di struttura il direttore riceve il filtro della propria struttura. Il conteggio degli atti per giorno riguarda l’archivio pubblico regionale. Oracle usa un account in sola lettura, transazione READ ONLY, timeout e un massimo di 100 righe restituite. Si legge fino a 101 per segnalare la troncatura. L’audit conserva il tipo di vista e un’impronta ridotta dell’operazione. Il parser controlla l’istruzione ammessa. L’account con privilegi minimi limita ciò che il processo può leggere in Oracle.
 
 Una SQL sintatticamente valida può formulare una metrica sbagliata. Si controllano grana, date, unità, denominatore e corrispondenza alla domanda. Le query di 05_query.sql consentono di verificare le metriche indipendentemente dal modello.
 
@@ -375,10 +381,31 @@ Health non scrive audio, trascrizioni o numero del chiamante nelle tabelle o nei
 ## 15 · Farmacie, centri e ricerca sul farmaco
 Il catalogo pubblico AIFA, le abilitazioni e i punti di consegna derivano da fonti differenti. Lo sportello documentato viene associato al singolo AIC attraverso due evidenze: identificazione univoca della confezione e protocollo/servizio che ne determina il canale di erogazione. I collegamenti sono campani e rappresentano condizioni, come prima consegna in farmacia ospedaliera o prosecuzione alla ASL di residenza. Le API espongono separatamente i centri e le modalità di ritiro. I medicinali di uso comune sono stati esclusi dal perimetro specialistico della ricerca, con eccezioni verificate nel catalogo dedicato.
 
-La release del catalogo contiene 597 AIC con sportello documentato, 4.760 coppie AIC-sportello e 77 sedi. Il 12 dicembre l’API ha verificato tutti i 223 AIC aggiunti e le 1.082 nuove coppie. Le singole confezioni sono consultabili per AIC. I numeri si riferiscono alla fotografia del catalogo, non a confezioni in stock. Le prove campione includono la rete delle malattie emorragiche congenite al Ruggi, Moscati e Pausilipon, lo sportello ASL di Sant’Angelo dei Lombardi e la distribuzione documentata al Cotugno. I protocolli contengono specifiche per indicazione e terapia. Le associazioni non estendono automaticamente il ritiro a farmaci simili o a tutte le sedi dello stesso ente.
+Nella verifica del 15 dicembre 2026, la sezione Farmacie contava 23.104 confezioni AIC cercabili. La fotografia dei percorsi di ritiro conteneva 601 AIC con almeno uno sportello documentato e 4.765 coppie AIC-sportello distribuite su 73 sedi con almeno un abbinamento. Il registro dei punti di distribuzione diretta comprendeva 77 sedi. Le quattro cifre misurano il catalogo, i collegamenti documentati e le anagrafiche. La disponibilità viene verificata separatamente al momento della consultazione.
 
-### La giacenza è un’altra informazione
-La disponibilità può provenire da una fonte pubblica verificabile con identificativo e indirizzo coerenti. La ricerca distingue osservazione recente, anagrafica, fonte consultabile e assenza di riscontro. Il worker interroga soltanto fonti previste e registra lo stato tecnico, anche quando il dato manca. L’assenza di una rilevazione non autorizza a concludere che l’AIC sia esaurito. Un catalogo DPC regionale e uno sportello di primo ciclo non promettono consegna fuori dal pertinente perimetro.
+### Autocompletamento del catalogo e delle sedi
+
+Nel campo del farmaco, dopo due caratteri, il browser interroga l’API del catalogo e propone fino a sei confezioni con nome, formato e AIC. Selezionare un suggerimento cerca la confezione esatta. Il campo Comune, CAP o farmacia usa invece l’anagrafe già caricata nella pagina. Permette di scegliere un comune, un CAP o una sede. La scelta restringe l’elenco e la mappa evidenzia la farmacia selezionata quando ha coordinate. Entrambi i menu permettono la scelta da tastiera.
+
+### Come funziona il monitor delle disponibilità
+
+```mermaid
+flowchart LR
+A["Confezione selezionata · AIC"]
+B["Sito della farmacia · verifica"]
+C["Oracle · HF_GIACENZA"]
+D["Scheda Health · fonte e orario"]
+A --> B --> C --> D
+```
+
+Per le confezioni previste dal monitor, l’endpoint delle disponibilità può accodare una ricerca per AIC. Health consulta un insieme di siti delle farmacie registrate come fonti. Per associare la pagina al prodotto e alla sede confronta il codice AIC e l’indirizzo. Il worker prende in carico le ricerche in coda, interpreta il riscontro della pagina e ricontrolla le rilevazioni scadute mentre sono abilitati i ricontrolli.
+
+Oracle conserva lo stato operativo in HF_RICERCA e le rilevazioni in HF_GIACENZA. Nella seconda tabella la chiave è la coppia AIC e fonte. La riga riporta l’URL, l’esito, l’ora del controllo e fino a quando il dato è considerato recente. I package HF_RICERCHE e HF_MONITOR riservano il lavoro alla singola elaborazione e registrano l’esito. L’API separa conferme, segnalazioni e assenza di un dato recente. Quando il controllo è ancora in corso, la pagina espone lo stato. Una farmacia può essere presente nell’anagrafe anche senza una fonte di disponibilità consultabile.
+
+**CercaFarmaco.** Per le confezioni previste, Health genera un collegamento che apre sul portale esterno la ricerca dello stesso AIC. L’osservazione restituita da Health proviene dai siti delle farmacie collegate e si può consultare dalla fonte mostrata accanto al risultato.
+
+Riferimenti nel repository. [Worker e ricontrolli](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_worker.py), [registrazione lato Python](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_store.py), [tabelle e package Oracle](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/sql/extra/11_pharmacies.sql), [API disponibilità e CercaFarmaco](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacies.py#L155).
+
 
 ## 16 · Collaudo, limiti e lavoro del gruppo
 Le prove appartengono a categorie diverse. I test unitari controllano parsing, sicurezza applicativa, assistente e regole. I test su Oracle verificano le transazioni, il lock concorrente, la compilazione degli oggetti e gli aggregati. Le prove HTTP misurano il prodotto servito. Le prove del worker verificano WAV, trascrizione e fallback di errore. I log di Data Pump e le impronte del restore dimostrano una prova di ripristino, non la continuità del servizio in ogni guasto.
