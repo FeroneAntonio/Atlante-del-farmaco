@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import oracledb
-from health.config import ROOT,Settings
+from health.config import Settings, SQL_ROOT
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
         if existing and existing!={'HC_SOURCE','HC_SITE'}:
             raise RuntimeError('Schema catalogo parziale: verificare prima di procedere')
         if not existing:
-            for statement in re.split(r'^/\s*$',(ROOT/'sql/extra/02_catalog.sql').read_text(),flags=re.M):
+            for statement in re.split(r'^/\s*$',(SQL_ROOT / 'extra/02_catalog.sql').read_text(),flags=re.M):
                 if statement.strip():cur.execute(statement.strip())
         cur.execute('SELECT COUNT(*) FROM hc_source WHERE sha256=:sha',{'sha':source['sha256']})
         if not cur.fetchone()[0]:

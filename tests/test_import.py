@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from health.config import SQL_ROOT
 from health.import_data import Dataset, FILES, parse_date, source_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,7 +120,7 @@ def test_documents_exist_and_external_references_are_marked(dataset):
 def test_all_primary_foreign_keys_and_field_lengths(dataset):
     """Controlla la trasformazione sulle dichiarazioni DDL effettive."""
     import re
-    ddl = (ROOT / "sql/01_ddl.sql").read_text()
+    ddl = (SQL_ROOT / "01_ddl.sql").read_text()
     primary = {}
     tables = re.findall(r"CREATE TABLE (\w+) \((.*?)\n\)\n/", ddl, re.S)
     for name, body in tables:

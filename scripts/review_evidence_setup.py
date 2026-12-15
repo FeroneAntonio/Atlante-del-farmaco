@@ -4,7 +4,7 @@ import os,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import oracledb
-from health.config import ROOT,Settings
+from health.config import Settings, SQL_ROOT
 
 
 def main():
@@ -16,7 +16,7 @@ def main():
         if applied and tables!=3:raise RuntimeError('Migrazione incoerente; verificare prima di proseguire')
         if not applied:
             if tables:raise RuntimeError('Migrazione parziale; nessun DDL eseguito')
-            for statement in re.split(r'^/\s*$',(ROOT/'sql/extra/07_review_evidence.sql').read_text(),flags=re.M):
+            for statement in re.split(r'^/\s*$',(SQL_ROOT / 'extra/07_review_evidence.sql').read_text(),flags=re.M):
                 if statement.strip():cursor.execute(statement.strip())
             connection.commit()
     with oracledb.connect(user=settings.user,password=settings.password,dsn=settings.dsn) as connection:
@@ -26,7 +26,7 @@ def main():
         if applied and not target_constraint:raise RuntimeError('Vincolo riscontro chiusura mancante')
         if not applied:
             if target_constraint:raise RuntimeError('Migrazione target parziale; riconciliare prima di proseguire')
-            for statement in re.split(r'^/\s*$',(ROOT/'sql/extra/08_review_target.sql').read_text(),flags=re.M):
+            for statement in re.split(r'^/\s*$',(SQL_ROOT / 'extra/08_review_target.sql').read_text(),flags=re.M):
                 if statement.strip():cursor.execute(statement.strip())
             connection.commit()
     with oracledb.connect(user='system',password=os.environ['ORACLE_SYSTEM_PASSWORD'],dsn=settings.dsn) as connection:

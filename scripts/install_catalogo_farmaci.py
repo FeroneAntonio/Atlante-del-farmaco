@@ -4,7 +4,7 @@ from datetime import date
 from hashlib import sha256
 import json
 
-from health.config import ROOT
+from health.config import SQL_ROOT
 from health.pharmacy_catalog import snapshot
 from scripts.manage import connect, statements
 
@@ -23,7 +23,7 @@ def install(connection):
     with connection.cursor() as cursor:
         cursor.execute('SELECT object_name FROM user_objects WHERE object_type IN (\'TABLE\', \'INDEX\')')
         existing = {row[0].lower() for row in cursor}
-        for ddl in statements(ROOT / 'sql/extra/15_catalogo_farmaci_pubblico.sql'):
+        for ddl in statements(SQL_ROOT / 'extra/15_catalogo_farmaci_pubblico.sql'):
             words = ddl.split()
             if words[0] != 'CREATE' or words[2].split('(')[0] not in existing:
                 cursor.execute(ddl)

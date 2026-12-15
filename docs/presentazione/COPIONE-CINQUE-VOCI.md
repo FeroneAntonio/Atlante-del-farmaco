@@ -1,147 +1,186 @@
-# Health · Copione a cinque voci
+# Health · Copione sincronizzato con la presentazione
 
-**Durata prevista:** circa 20 minuti con le demo. Le fasce sono indicative. Ogni relatore mantiene un blocco consecutivo.
+**Appello del 17 dicembre 2026 · Gruppo Neltharion**
+Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi Panariello
 
-**Realizzato da** Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi Panariello.
+Il copione segue le 14 slide di **Health - Presentazione**. La 13 chiude l’esposizione, la 14 è di riserva. I tempi sono obiettivi da provare a voce e includono clic, passaggi di parola e una breve demo. I numeri dei clic seguono l’animazione del PowerPoint. In Keynote usate anche il nome del blocco che deve comparire.
 
-| Tempo | Relatore | Argomento | Slide |
+| Tempo indicativo | Relatore | Slide | Argomento |
 |---|---|---|---|
-| 0:00–4:00 | Alfonso De Falco | Traccia, modello E-R e DDL | 1–3 |
-| 4:00–8:00 | Nello Ferraiuolo | Caricamento, regole e prestazioni Oracle | 4–6 |
-| 8:00–11:30 | Luigi Panariello | Percorso del farmaco e caso Cabozantinib | 7–8 |
-| 11:30–15:30 | Andriy Hnylianskyy | Sito, API e dashboard | 9–10 |
-| 15:30–20:00 | Antonio Ferone | Assistente, query diretta e chiamata | 11–12 |
+| 0:00–3:55 | Alfonso | 1–3 | Traccia, E-R, DDL, chiavi e indice |
+| 3:55–8:10 | Nello | 4–6 | Caricamento, regole, concorrenza, backup e benchmark |
+| 8:10–11:25 | Gigi | 7–8 | Percorso regolatorio, Cabozantinib e ritiro |
+| 11:25–15:05 | Andrea | 9–10 | Architettura web, dashboard e monitor Farmacie |
+| 15:05–19:45 | Antonio | 11–13 | Assistente, accessi SQL, telefono e chiusura |
+| Domande | Alfonso o Nello | 14 | Le 28 tabelle Oracle |
 
-## Alfonso De Falco · 0:00–4:00 · Traccia, modello E-R e DDL
+## Slide 1 · Health
 
-### Slide 1–2
+**Alfonso · 0:00–0:35**
 
-*Apri la traccia a pagina 3. Passa alla panoramica E-R e indica la relazione tra struttura, indicazione e atto.*
+- **A schermo.** Si avviano il video di copertina e la domanda. Resta sulla slide finché compare la frase completa.
+- **Cosa indicare.** Data, struttura, farmaco e indicazione. Sono i quattro termini che tornano nello schema.
 
-«Il progetto parte da una domanda di un farmacista: alla data che mi interessa, la mia struttura è autorizzata a prescrivere questo farmaco per questa indicazione? Per rispondere bisogna collegare documenti europei, nazionali e regionali. Poi bisogna capire che cosa quell’autorizzazione comporta per piani, prescrizioni ed erogazioni.
+«Il progetto parte dalla domanda qui a schermo. Alla data che mi interessa, la mia struttura è autorizzata a prescrivere questo farmaco per questa indicazione? Per rispondere, Health collega i documenti regolatori alle autorizzazioni e al percorso dal piano del paziente all’erogazione. Vi mostriamo prima come abbiamo progettato Oracle, poi cosa vede chi usa il sito.»
 
-La traccia chiedeva di progettare una base dati Oracle a tre livelli, concettuale, logico e fisico, di caricarla a partire dai dati forniti e di implementare operazioni e controlli con procedure, trigger, viste e query. Chiedeva anche dashboard statistiche, indici, una scelta motivata per la concorrenza e strategie di backup, recupero e replica. L’interrogazione in linguaggio naturale era facoltativa.
+## Slide 2 · Che cosa chiedeva la traccia
 
-Il dataset era composto da 17 CSV. Nove descrivono il percorso regolatorio e provengono da fonti pubbliche. Otto descrivono il percorso clinico e sono sintetici. I PDF regionali conservano la fonte amministrativa. Il nostro punto di partenza è stato capire che cosa rappresenta ogni riga e quali regole devono valere anche quando all’applicazione web si affianca un altro client.
+**Alfonso · 0:35–2:10**
 
-Il punto di incontro è l’indicazione. Il principio attivo identifica la sostanza, l’indicazione rappresenta l’impiego e l’AIC identifica una confezione. Perciò chiedere se una sede può prescrivere un principio senza precisare l’indicazione può includere impieghi diversi. In AUTORIZZAZIONE registriamo atto, struttura, indicazione e validità. Il principio si ricava dall’indicazione.»
+- **All’apertura.** Parti dai tre livelli sulla sinistra. Richiama le dashboard e i vincoli richiesti.
+- **Clic 1.** Mostra i 17 CSV e indica la differenza tra le due fonti.
+- **Clic 2 e 3.** Segui a destra principio, AIC e indicazione. Quando compare AUTORIZZAZIONE, indica atto, struttura e validità.
 
-### Slide 3
+«Il modello concettuale rappresenta il dominio con entità e cardinalità. Il logico le traduce in tabelle, chiavi e dipendenze. Il fisico le realizza in Oracle con tipi, vincoli e indici. Oltre allo schema, la traccia chiede di caricare i dati, applicare regole con PL/SQL e presentare statistiche nelle dashboard. L’assistente è la parte facoltativa.
 
-*Apri lo schema relazionale. Mostra AUTORIZZAZIONE, PIANO e TESTO_ATTO dal DDL.*
+Partiamo da 17 CSV. Nove descrivono gli eventi regolatori e otto descrivono il percorso clinico con dati sintetici. Gli atti regionali in PDF restano la fonte amministrativa. Il principio attivo identifica la sostanza, l’AIC identifica una confezione e l’indicazione precisa l’impiego. In AUTORIZZAZIONE colleghiamo l’indicazione, la struttura e l’atto con un intervallo di validità. Il principio si risale dall’indicazione.»
 
-«Passando al relazionale, un paziente può avere più piani. In PIANO memorizziamo la chiave esterna del paziente. Per le abilitazioni dei medici ai registri abbiamo una tabella di associazione, perché un medico può essere abilitato a più registri e un registro può riguardare più medici. Per il testo degli atti la chiave è la coppia atto e pagina. La pagina tre, da sola, può appartenere a documenti diversi.
+## Slide 3 · Chiavi, vincoli e un indice
 
-Il DDL è la definizione fisica che consegniamo a Oracle. La chiave primaria identifica la riga, la chiave esterna impone l’esistenza dell’oggetto collegato e NOT NULL rende obbligatorio il valore. In TESTO_ATTO la chiave composta è ATTO_ID più PAGINA. In PIANO la chiave esterna rende verificabile il collegamento al paziente. Una chiave esterna garantisce che una struttura esista. Per decidere se quella struttura è autorizzata per un piano, bisogna anche controllare l’indicazione e le date di validità.
+**Alfonso · 2:10–3:55**
 
-L’indice IX_AUT_RICERCA mette prima il codice struttura e quello dell’indicazione, che confrontiamo per uguaglianza. Dopo questi campi arriva la data di inizio, che usiamo come intervallo. La regola considera anche la fine dell’autorizzazione, che può essere assente. Ora Nello mostra come abbiamo importato i dati e come Oracle controlla queste regole in pratica.»
+- **All’apertura.** Segui PAZIENTE → PIANO e indica dove va la FK.
+- **Clic 1 e 2.** Mostra l’associazione MEDICO_REGISTRO e poi la chiave composta di TESTO_ATTO.
+- **Clic 3 e 4.** Indica la FK verso la struttura nel DDL e poi l’ordine delle colonne nell’indice. Passa a Nello dopo l’ultima colonna.
 
+«Un paziente può avere più piani, quindi la chiave del paziente entra in PIANO come riferimento. Tra MEDICO e REGISTRO il rapporto è molti a molti, e usiamo la tabella MEDICO_REGISTRO. Per il testo degli atti serve una chiave composta: la pagina tre esiste in molti documenti, quindi ci vogliono insieme l’identificativo dell’atto e il numero di pagina.
 
-## Nello Ferraiuolo · 4:00–8:00 · Caricamento, regole e prestazioni Oracle
+Nel DDL di AUTORIZZAZIONE la chiave esterna garantisce che una struttura referenziata esista. La validità per un’indicazione si verifica usando anche la data. Nell’indice mettiamo prima struttura e indicazione, perché le cerchiamo per uguaglianza. Poi entrano gli estremi dell’intervallo. Nello mostra come abbiamo caricato i dati e fatto valere queste regole in Oracle.»
 
-### Slide 4–5
+## Slide 4 · Dal CSV a Oracle
 
-*Mostra il percorso CSV → tabella integrata → registrazione anomalie, poi il controllo su una prescrizione.*
+**Nello · 3:55–5:20**
 
-«I file della traccia erano già una prima rappresentazione del dominio, con ripetizioni, campi a più valori e anomalie. Con Python abbiamo normalizzato date e codici, separato gli elenchi e integrato i riferimenti. Una pubblicazione in Gazzetta può riguardare più determine, quindi i suoi estremi vengono conservati una volta. La riga fonte e l’anomalia rimangono consultabili: possiamo spiegare da dove arriva un dato e che cosa è successo durante l’import.
+- **All’apertura.** Segui CSV → Python → Oracle.
+- **Clic 1–4.** Fai comparire i quattro numeri in sequenza e fermati su «8 orfani».
+- **Clic 5.** Usa la fila in basso per mostrare in che ordine si costruisce lo schema.
 
-Prendiamo il CSV delle erogazioni. Dentro c’erano 15.943 righe. Sei erano copie esatte, quindi in Oracle abbiamo caricato 15.937 eventi distinti. Fra questi ce ne sono otto che chiamiamo orfani. Sappiamo quanto sono costati, ma non abbiamo una prescrizione certa a cui agganciarli. Li contiamo nella spesa totale. Quando dividiamo la spesa per struttura o ASL, quegli otto costi restano senza attribuzione.
+«Python normalizza date e codici e collega le righe. In Oracle registriamo sia la riga originale sia l’anomalia, quando c’è. Nel CSV delle erogazioni c’erano 15.943 righe. Sei erano copie esatte. Restano 15.937 eventi distinti, tra cui otto senza una prescrizione certa. Il loro costo entra nella spesa totale e resta senza attribuzione per struttura o ASL.
 
-Partiamo da uno schema Oracle vuoto. Lo script Python fa eseguire a Oracle il DDL, che crea le tabelle, poi importa i dati storici dai CSV e registra le anomalie. A quel punto installa il package PL/SQL, che contiene le regole, e i trigger, che le fanno scattare quando si inseriscono o si modificano i dati. Così possiamo conservare le anomalie dello storico e controllare le nuove registrazioni. Infine lo script crea le viste da cui leggono le dashboard.
+Nella fascia in basso vedete l’ordine di ricostruzione. Il DDL crea le tabelle vuote. Python carica lo storico e registra le anomalie. Poi Oracle installa il package con le regole, i trigger che le applicano sulle nuove scritture e infine le viste per la consultazione.»
 
-Per esempio, una prescrizione viene respinta se il piano è scaduto o se manca l’autorizzazione richiesta. Quando un nuovo atto sostituisce integralmente un precedente con effetto dal primo luglio, la validità precedente termina il 30 giugno. Un richiamo conserva il riferimento. Per le quantità, immaginiamo una prescrizione da una confezione e un unico inserimento che propone due erogazioni da una confezione. Il trigger composto raccoglie le prescrizioni interessate e controlla il totale dopo l’istruzione. Se il totale supera il prescritto, Oracle annulla tutte le righe dell’istruzione.»
+## Slide 5 · Le regole scattano in Oracle
 
-### Slide 6
+**Nello · 5:20–6:35**
 
-*Mostra il prima e il dopo del riepilogo Oracle, poi il risultato del collaudo.*
+- **All’apertura.** Indica il rifiuto della prescrizione.
+- **Clic 1.** Segui la linea temporale tra il 30 giugno e il 1° luglio.
+- **Clic 2.** Aspetta che compaiano le due righe e il riquadro AFTER STATEMENT, poi indica il confronto 2 > 1.
 
-«Per la concorrenza, immaginiamo che una sessione stia chiudendo un’autorizzazione mentre un’altra emette una prescrizione. Le scritture coinvolte acquisiscono una riga di guardia. La seconda sessione aspetta o riceve un timeout. Il blocco si libera al commit o al rollback. Abbiamo verificato questa situazione con due sessioni. Il compromesso è che la stessa guardia serializza anche scritture indipendenti.
+«Oracle rifiuta la prescrizione se il piano è scaduto o se manca l’autorizzazione necessaria. Se un atto sostituisce completamente il precedente dal primo luglio, la vecchia validità si chiude al 30 giugno.
 
-Nella prova abbiamo avviato manualmente Oracle Data Pump. Abbiamo importato il dump in uno schema temporaneo dello stesso Oracle, su Neltharion, e confrontato 54 tabelle e 132.941 righe. Una copia cifrata è stata trasferita sul Mac. Nel piano, l’export parte ogni 24 ore. Dopo ogni ciclo si può trasferire il dump cifrato su un server di backup con un indirizzo IP diverso oppure su una macchina locale dedicata, verificando l’impronta del file. Se il secondo server ospiterà anche un’istanza Oracle, potrà importare il dump e mantenere una copia differita. L’host di replica e la pianificazione automatica sono ancora da configurare.
+A destra c’è il caso delle quantità. Per una prescrizione da una confezione qualcuno prova a inserire due erogazioni in una sola istruzione. Il trigger composto raccoglie le prescrizioni interessate. Alla fine dell’istruzione controlla il totale. Due supera uno, quindi Oracle annulla tutte le righe di quell’istruzione.»
 
-Prima, per i cinque numeri del riepilogo, la query aveva cinque sottoquery. Due leggevano gli stessi piani, una per contarli e una per contare i pazienti distinti. Tre calcolavano spesa, numero di erogazioni e orfane. Dopo, abbiamo messo insieme i conti che condividono gli stessi filtri. Un aggregato dà i due numeri sui piani. L’altro dà i tre numeri sulle erogazioni. Oracle affianca le due righe e restituisce ancora tutti e cinque i valori. A parità di dati e filtri, abbiamo verificato che coincidessero. Nel riepilogo generale le letture logiche passano da circa 1.796 a 569, il 68 per cento in meno. La mediana nel nostro laboratorio passa da 16,81 a 8,68 millisecondi.
+## Slide 6 · Concorrenza, backup, prestazioni
 
-Le letture logiche contano gli accessi ai blocchi, anche quando sono in memoria. Gigi ora mostra da quali atti arrivano i dati di un caso reale.»
+**Nello · 6:35–8:10**
 
+- **All’apertura.** Segui le righe Sessione A e Sessione B fino al commit.
+- **Clic 1.** Indica dove è stato fatto il ripristino e poi la voce «Il piano».
+- **Clic 2.** Lascia apparire le due barre. Spiega prima i cinque valori, poi il 68%. Passa a Gigi.
 
-## Luigi Panariello · 8:00–11:30 · Percorso del farmaco e caso Cabozantinib
+«La sessione A prende una guardia prima di chiudere l’autorizzazione. La B, che deve prescrivere, aspetta il commit o riceve un timeout. Lo abbiamo provato con due sessioni.
 
-### Slide 7
+Per il backup abbiamo avviato Data Pump a mano e ripristinato il dump in uno schema temporaneo dello stesso Oracle, su Neltharion. Abbiamo confrontato 54 tabelle e 132.941 righe. Una copia cifrata è sul Mac. Nel piano l’export parte ogni 24 ore e si trasferisce a una macchina locale o a un host con IP diverso. L’automazione e l’host di replica sono ancora da configurare.
 
-*Apri Percorsi sul caso IND0019. Metti a schermo le tappe del percorso e il riferimento all’atto regionale.*
+A destra c’è il riepilogo Oracle. Prima c’erano cinque sottoquery. Ora un aggregato produce i due indicatori sui piani e uno produce i tre indicatori sulle erogazioni. Con gli stessi dati e filtri, i risultati coincidono. In laboratorio passiamo da circa 1.796 a 569 letture logiche e da 16,81 a 8,68 millisecondi di mediana. Gigi mostra un dato regolatorio che possiamo ricondurre al documento.»
 
-«Nel modello concettuale si vedono due percorsi. Nel primo, l’EMA valuta il medicinale e la Commissione europea decide sull’autorizzazione. L’AIFA interviene sulla rimborsabilità in Italia con una determina pubblicata in Gazzetta Ufficiale. Un atto regionale recepisce la decisione e individua le sedi autorizzate. Nel secondo percorso, un medico emette un piano per un paziente. Dal piano derivano prescrizioni ed erogazioni. Le visite seguono l’andamento della terapia.
+## Slide 7 · Dagli atti ai centri prescrittori
 
-Nel caso Cabozantinib parto dall’indicazione IND0019 e scelgo il 30 settembre 2026. Seguo determina, atto regionale e centri. Nella verifica del progetto l’atto elencava 19 sedi. L’API restituiva 15 centri riconciliati per quella data. I numeri hanno due origini: uno conta le sedi nell’atto e l’altro quelle collegate ai dati applicativi. Se cambiamo la data cambia la domanda, perché ci interessano le autorizzazioni efficaci in quel giorno.
+**Gigi · 8:10–9:55**
 
-Apro il PDF dell’atto PG/2024/0097721. L’elenco nel documento è il riferimento amministrativo. Per entrare nella query dei centri alla data scelta ciascun record deve avere un collegamento verificabile alla struttura e all’indicazione. Ecco perché sullo stesso schermo posso spiegare sia i 19 nominativi del documento sia i 15 centri riconciliati del 30 settembre 2026.»
+- **All’apertura e clic 1.** Segui le due catene da sinistra a destra. Mostra dove la documentazione diventa autorizzazione.
+- **Clic 2.** Indica il riquadro con la pagina 2 dell’atto e il numero 19.
+- **Clic 3.** Mostra il 15 accanto al 19 e spiega origine e data di entrambi.
 
-### Slide 8
+«L’EMA valuta il medicinale e la Commissione europea decide sull’autorizzazione. In Italia interviene AIFA con la determina e la pubblicazione in Gazzetta. L’atto regionale individua le sedi per l’indicazione. Sotto vedete il percorso del paziente, dal piano alle prescrizioni, alle erogazioni e alle visite.
 
-*Cambia la data se il sito è pronto. Passa alla ricerca Farmacie con un esempio di confezione e sportello.*
+Per Cabozantinib apriamo l’indicazione IND0019. Nell’atto PG/2024/0097721 la pagina 2 elenca 19 sedi. L’API restituisce 15 centri riconciliati al 30 settembre 2026. Per conteggiare un centro in quella query, il progetto deve poter collegare la sede alla struttura e all’indicazione e verificare la validità. Il PDF conserva l’elenco amministrativo da cui partire.»
 
-«Se torno al primo gennaio 2024, per il caso IND0019 l’archivio restituisce zero centri documentati. È un confronto sulla validità nel tempo e sulla copertura del dataset. Un codice IND individua l’indicazione nella catena regolatoria. Per collegare il ritiro alla confezione serve invece il suo codice AIC.
+## Slide 8 · Una data, due codici, tre luoghi
 
-Un centro prescrittore emette il piano. Uno sportello dell’ASL o una farmacia ospedaliera può effettuare il ritiro della confezione se la fonte indica quel servizio. La giacenza riguarda la disponibilità osservata in un momento preciso. Quando mostro una scheda faccio vedere quale di queste informazioni è presente e da quale fonte arriva.
+**Gigi · 9:55–11:25**
 
-Abbiamo seguito il dato dal documento alla scheda del medicinale. Andrea mostra cosa succede nel sito quando l’utente sceglie una data e come gli stessi dati alimentano la dashboard.»
+- **All’apertura e clic 1.** Mostra lo zero del 2024 e poi i 15 centri del 2026.
+- **Clic 2.** Indica IND e AIC.
+- **Clic 3–5.** Mostra in ordine il centro prescrittore, lo sportello di ritiro e la giacenza. Passa ad Andrea lasciando pronta la vista Percorsi.
 
+«È la stessa indicazione con due date diverse. Al primo gennaio 2024 l’archivio documenta zero centri per IND0019. Al 30 settembre 2026 ne restituisce 15. Conta l’autorizzazione efficace nel giorno scelto, entro la copertura del dataset.
 
-## Andriy Hnylianskyy · 11:30–15:30 · Sito, API e dashboard
+IND identifica l’indicazione, mentre AIC identifica la confezione. Il centro prescrittore può emettere il piano. Lo sportello documentato è il luogo in cui si può ritirare quella confezione secondo la fonte. La giacenza indica una disponibilità osservata in un preciso momento. Andrea mostra cosa succede sul sito quando cambiamo una data o cerchiamo una confezione.»
 
-### Slide 9
+## Slide 9 · Dal browser a Oracle, e ritorno
 
-*Mostra Percorsi e la sequenza browser → Apache → Uvicorn → FastAPI → Oracle.*
+**Andrea · 11:25–13:05**
 
-«Quando apro Percorsi, Apache mi consegna la pagina e il JavaScript. Se scelgo Cabozantinib e il 30 settembre, il browser manda all’API il codice IND0019 e la data. Apache inoltra la richiesta a Uvicorn, che la passa alla nostra applicazione Python, FastAPI. FastAPI valida i parametri e usa python-oracledb per interrogare Oracle. Oracle restituisce gli atti e le autorizzazioni validi per la ricerca. La risposta torna in JSON al browser, che aggiorna la schermata. Nelle dashboard i filtri seguono lo stesso flusso. Il data warehouse distingue fatti di piano e di erogazione. I pazienti distinti si contano sul periodo, perché la stessa persona può comparire in più mesi.
+- **All’apertura.** Percorri le sei caselle.
+- **Clic 1 e 2.** Segui la freccia della richiesta GET verso Oracle, poi quella di ritorno con il JSON.
+- **Clic 3–5.** Indica file e API, bind e fatti del data warehouse.
 
-Il browser riceve due tipi di risorse. Apache consegna i file della pagina e inoltra le richieste che cominciano con /api/ all’applicazione. Per questo la modifica della data scatena una richiesta al backend. Con i parametri separati dalla query, Oracle riceve i filtri come valori. Il sito ripete lo stesso flusso quando si passa dalla vista generale di Analisi al perimetro di una singola struttura.»
+«Apro Percorsi e scelgo il 30 settembre 2026. Apache ha già consegnato la pagina e il JavaScript al browser. Quando cambio la data, il browser invia all’API il codice IND0019 e la data. Apache inoltra la richiesta a Uvicorn, che la consegna alla nostra applicazione Python, FastAPI. Il backend valida i parametri e python-oracledb li passa a Oracle come valori, separati dal testo SQL.
 
-### Slide 10
+Oracle risponde e FastAPI restituisce il JSON. Il JavaScript aggiorna atti e centri sulla pagina. In Analisi seguiamo lo stesso flusso. Il data warehouse distingue il fatto piano dal fatto erogazione. Contiamo i pazienti distinti sul periodo, perché una persona può comparire in più mesi.»
 
-*Apri Analisi con una sessione già verificata. Mostra un filtro, poi apri Farmacie e indica la fonte e l’ora di una rilevazione, se disponibile.*
+## Slide 10 · Dashboard e monitor Farmacie
 
-«La dashboard confronta ASL e strutture per pazienti, spesa e conformità. Se due pazienti hanno un piano attivo e uno solo ha ricevuto due erogazioni da 30 e 70 euro, la spesa media per paziente con erogazioni è 100 euro. Per leggere il risultato mostro il filtro e dico quale popolazione entra nel calcolo. Con il profilo Direttore verificato vedo il perimetro della mia struttura, il Cardarelli nella nostra demo.
+**Andrea · 13:05–15:05**
 
-Passo a Farmacie. Quando seleziono una confezione, Health usa il suo codice AIC per cercare riscontri nei siti delle farmacie collegate. Il monitor controlla che la pagina si riferisca alla confezione e all’indirizzo della sede. Poi registra l’esito in Oracle, nella tabella HF_GIACENZA. Ogni rilevazione è associata alla confezione e alla fonte, con l’ora della verifica e la scadenza del dato. Il worker riprende le ricerche in coda e ricontrolla le rilevazioni scadute mentre sono abilitati i ricontrolli.
+- **All’apertura e clic 1.** Indica i due pazienti e le erogazioni del primo. Mostra il denominatore che porta a 100 euro e il perimetro del Direttore.
+- **Clic 2.** Segui AIC → sito farmacia → HF_GIACENZA → scheda Health. Indica data e fonte di un riscontro.
+- **Solo se pronto.** Su Farmacie mostra un suggerimento di confezione e uno di comune o CAP. Torna alla slide prima di passare ad Antonio. I sorgenti nella scheda demo sono di riserva.
 
-Qui posso mostrare un riscontro con la sua fonte, oppure spiegare che nell’archivio di Health manca una disponibilità recente. Il link CercaFarmaco apre una ricerca esterna con lo stesso AIC, per consultare quel portale direttamente. Il monitor di Health prende gli esiti dai siti delle farmacie collegate. Antonio ora mostra come l’assistente consulta i dati per rispondere in italiano.»
+«Qui due pazienti hanno un piano attivo. Solo il primo ha ricevuto erogazioni, da 30 e 70 euro. Per la spesa media per paziente con erogazioni il denominatore è uno, quindi la media è 100 euro. Il Direttore vede le analisi della struttura a cui è associato.
 
-**File da aprire su GitHub**
+In Farmacie seleziono un AIC. Il monitor cerca riscontri sui siti delle farmacie collegate e verifica sia la confezione sia l’indirizzo. Oracle conserva l’esito in HF_GIACENZA per coppia AIC e fonte, con ora e scadenza. Il worker riprende le ricerche in coda e ricontrolla le rilevazioni scadute mentre il ricontrollo è abilitato. Il link CercaFarmaco apre una ricerca esterna sullo stesso AIC. Ora Antonio mostra un altro modo di interrogare i dati.»
 
-- [pharmacy_worker.py · coda e ricontrolli](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_worker.py#L43)
-- [pharmacy_store.py · lettura e registrazione in Oracle](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_store.py#L71)
-- [11_pharmacies.sql · HF_GIACENZA e package HF_MONITOR](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/sql/extra/11_pharmacies.sql#L40)
-- [pharmacies.py · API e link CercaFarmaco](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacies.py#L155)
+## Slide 11 · Una domanda in italiano, una SELECT
 
+**Antonio · 15:05–17:30**
 
-## Antonio Ferone · 15:30–20:00 · Assistente, query diretta e chiamata
+- **All’apertura.** Mostra la domanda, la data passata alla vista e il risultato di sei atti. Se il sito è pronto, incolla la domanda e apri «Dati, interrogazione e fonti».
+- **Clic 1 e 2.** Indica il fallback Qwen e il suggerimento di correzione della dettatura.
+- **Clic 3 e 4.** Mostra prima il profilo base, poi il Direttore. Se fai la prova live, usa due sessioni già autenticate e la stessa SELECT riportata nella scheda demo.
 
-### Slide 11
+«Chiedo quanti atti regionali sono stati emanati il giorno 12 settembre 2024. Le regole riconoscono la domanda e passano la data alla vista V_ATTI_REGIONALI_GIORNO. Oracle restituisce sei atti. Nella risposta posso aprire la query e il risultato. Il modello non interviene in questo caso.
 
-*Mostra prima i sei atti. Poi usa due sessioni già aperte per mostrare il blocco del profilo base e l’anteprima del Direttore.*
+Per una domanda non riconosciuta, Qwen3 4B con Ollama può proporre un’azione con campi strutturati. Il backend la valida e sceglie una query già scritta. Whisper trascrive la dettatura. Se un nome è ambiguo, Health può suggerire ivosidenib e aspettare la conferma.
 
-«Con le query e la dashboard abbiamo completato il percorso obbligatorio. Come parte facoltativa abbiamo aggiunto l’interrogazione in italiano. Nell’assistente chiedo quanti atti regionali sono stati emanati il giorno 12 settembre 2024. Le regole riconoscono la domanda e passano la data alla query. La vista Oracle restituisce sei atti. Apro Dati, interrogazione e fonti per mostrare la query e il risultato. Il modello non viene chiamato. Per una domanda libera, Qwen3 4B, eseguito con Ollama, restituisce un’azione con campi strutturati. Il backend li valida e seleziona SQL già scritto. Il modello è preaddestrato. Abbiamo scritto l’integrazione, i prompt e i controlli. I CSV alimentano Oracle.
+In basso c’è una SELECT scritta dall’utente. Il profilo base viene bloccato. Andrea può vedere l’anteprima con il suo profilo Direttore verificato. Dopo la conferma la query viene eseguita in sola lettura e l’esito appare in tabella.»
 
-La dettatura web usa Whisper. Se una trascrizione come bossini dei nib non trova riscontro, l’assistente può chiedere “Forse intendevi ivosidenib?”. Mantiene la data nella domanda suggerita e aspetta la conferma prima di cambiare il farmaco. Il testo arriva appena la query risponde. Il browser può farlo leggere da una voce locale quando disponibile. La lettura autorizzata del server usa Qwen TTS in un worker separato.
+## Slide 12 · Health al telefono
 
-Per provare una SELECT, uso la stessa query in due sessioni. Con il profilo base l’esecuzione è bloccata. Con Andrea come Direttore verificato compare l’anteprima, con le parole chiave evidenziate. Dopo la conferma il backend esegue in sola lettura e mostra la tabella. In questa modalità la SELECT arriva dall’utente. Quando invece si usa Text-to-SQL, il modello propone la SELECT e passiamo per la stessa validazione e conferma.»
+**Antonio · 17:30–19:20**
 
-### Slide 12
+- **All’apertura.** Segui la catena dal numero di Health fino alla voce Luca.
+- **Clic 1.** Leggi la domanda. Se chiamate dal vivo, aspetta il saluto e dilla una volta.
+- **Clic 2 e 3.** Mostra data ISO e zero centri, quindi indica che cosa misurano i due tempi. Se la chiamata non parte, usa questi stessi riquadri.
 
-*Avvia la chiamata dopo il saluto. Se la linea tarda, usa la scheda con domanda, data ISO e risposta.*
-
-«Quando chiamo Health posso consultare le informazioni pubbliche del sito. Uso lo stesso archivio Oracle delle autorizzazioni e le stesse fonti pubbliche per confezioni, farmacie, sportelli, strutture, atti e studi. Dopo il saluto parlo direttamente. Il server riceve da Twilio la trascrizione attraverso un webhook firmato e seleziona la ricerca. Per le domande che le regole non riconoscono esiste un fallback locale.
+«Twilio trascrive la domanda e la invia a Health con un webhook firmato. Le regole ricavano i parametri e interroghiamo le fonti pubbliche del sito. La voce Luca di ElevenLabs legge il risultato.
 
 Quali centri erano autorizzati per ivosidenib il primo gennaio duemila ventiquattro?
 
-Nella prova reale la trascrizione aveva capito la data. Il problema era nel nostro parser, che non riconosceva l’ordinale e la frase al passato. Dopo la correzione normalizziamo la data a 2024-01-01. Il risultato atteso è “Per ivosidenib non risultano centri autorizzati nei dati di Health al 1 gennaio 2024”. I 235 millisecondi della callback e i 356 dello scaricamento sono misure di un collaudo HTTPS successivo. Il tempo che percepiamo comprende anche trascrizione, fine frase, rete e riproduzione.
+Nel collaudo la trascrizione aveva capito la data. Abbiamo corretto il parser per riconoscere ordinale e formulazione al passato. Oracle ha restituito zero centri documentati per il primo gennaio 2024. I 235 millisecondi riguardano il webhook e i 356 lo scaricamento dell’audio nella prova HTTPS. Il tempo udito comprende anche fine frase, trascrizione e riproduzione. Health non conserva audio, trascrizione o numero del chiamante. Il portale protegge l’accesso ai fascicoli con login e permessi.»
 
-Per il parlato usiamo Luca di ElevenLabs. Il saluto, la domanda di seguito e alcune risposte sono già pronti. Il server calcola comunque il risultato prima di riusare l’audio corrispondente. Dopo la risposta possiamo fare un’altra domanda, fino a tre turni totali. Health offre in chiamata la consultazione pubblica e lascia i fascicoli al portale con login e permessi. Twilio tratta il parlato per trascriverlo e Health non conserva audio, trascrizioni o il numero del chiamante. Il sintetizzatore riceve il testo pubblico da pronunciare.
+## Slide 13 · Una base di dati ricostruibile
 
-Il risultato del progetto è una base di dati ricostruibile. Possiamo partire da una domanda su una struttura e una data, risalire al documento, spiegare il controllo che vale quando si scrive e mostrare la stessa informazione in dashboard, chat o al telefono. Nella consegna ci sono gli script SQL, il codice delle dashboard e la relazione con i piani e le verifiche.»
+**Antonio · 19:20–19:45**
+
+- **All’apertura.** Indica domanda, documento, controllo e tre canali.
+- **Clic 1.** Fai comparire SQL, codice e relazione. Chiudi qui e tieni pronta la slide 14.
+
+«Siamo partiti da una domanda su una struttura e una data. Possiamo risalire al documento, verificare la regola che Oracle applica quando si scrive e mostrare il dato in dashboard, chat o al telefono. Con gli script SQL, il codice delle dashboard e la relazione si può ricostruire il progetto. Grazie.»
+
+## Slide 14 · Appendice sulle 28 tabelle Oracle
+
+**Alfonso o Nello · solo su domanda**
+
+- **A schermo.** Usa la tabella a sette gruppi. Parti da Regione o Clinica in base alla domanda.
+- **Fonti.** Il DDL del nucleo è in [01_ddl.sql](../../sql/01_ddl.sql). Per una colonna o una FK precisa, apri lo [schema relazionale](https://health.rowtech.it/schema-er).
+
+«Le 28 tabelle realizzano il nucleo Oracle. Seguiamo la domanda partendo da AUTORIZZAZIONE o PIANO, poi risaliamo alle chiavi necessarie. Le quattro tabelle tecniche consentono anche di tracciare il caricamento, registrare le anomalie e coordinare le scritture.»
 
 ## Scheda demo
+
 
 - **Atti regionali.** «Quanti atti regionali sono stati emanati il giorno 12 settembre 2024?» In produzione sono stati verificati sei atti. Aprire Dati, interrogazione e fonti e indicare V_ATTI_REGIONALI_GIORNO.
 - **SELECT.** Provare con il profilo base e con quello Direttore già verificato. Mai proiettare password, schermate di accesso o codici MFA. La query è la stessa per entrambi.
@@ -154,6 +193,8 @@ WHERE giorno = '2024-09-12'
 
 - **Chiamata.** «Quali centri erano autorizzati per ivosidenib il primo gennaio duemila ventiquattro?» Tenere pronti il filtro 2024-01-01 e il risultato di zero centri documentati.
 - **Se la rete tarda.** Mostrare l’E-R, il PDF dell’atto, la schermata del filtro, una copia dell’anteprima SQL e la scheda della chiamata.
+
+- **Sorgenti del monitor Farmacie.** [Worker](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_worker.py#L43) · [Accesso Oracle](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_store.py#L71) · [HF_GIACENZA e package](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/sql/extra/11_pharmacies.sql#L40) · [API e link CercaFarmaco](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacies.py#L155).
 
 ## Versione breve · circa 9 minuti
 

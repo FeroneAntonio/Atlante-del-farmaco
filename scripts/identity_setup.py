@@ -4,7 +4,7 @@ import os,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import oracledb
-from health.config import ROOT,Settings
+from health.config import Settings, SQL_ROOT
 from scripts.director_setup import install as install_director
 
 COHERENT="""(role='patient' AND patient_code IS NOT NULL AND clinician_code IS NULL)
@@ -23,7 +23,7 @@ def main():
             for table in ('hp_account','hp_invite'):
                 cur.execute('SELECT COUNT(*) FROM '+table+' WHERE NOT('+COHERENT+')')
                 if cur.fetchone()[0]:raise RuntimeError('Associazioni incoerenti in '+table+': nessun dato modificato')
-            for statement in re.split(r'^/\s*$',(ROOT/'sql/extra/04_identity.sql').read_text(),flags=re.M):
+            for statement in re.split(r'^/\s*$',(SQL_ROOT / 'extra/04_identity.sql').read_text(),flags=re.M):
                 if statement.strip():cur.execute(statement.strip())
             conn.commit()
         install_director(conn)

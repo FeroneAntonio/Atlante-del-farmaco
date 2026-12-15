@@ -20,4 +20,11 @@ Health collega gli atti regolatori della Campania ai dati clinici sintetici forn
 
 ## Preparare la consegna
 
-Leggere `relazione.pdf`, poi seguire il README per riprodurre Oracle. Lo ZIP contiene i materiali della traccia, i cinque file SQL, il caricatore, il codice FastAPI e il frontend. Generarlo con `python scripts/package.py --gruppo NomeGruppo` usando il nome concordato. Il comando produce la cartella interna `gruppo_NomeGruppo_Health` e aggiorna il frontespizio. La consegna sulla relativa Attività Teams spetta al gruppo. Per la parte applicativa consultare anche [ruoli, farmacie e studi in sviluppo](PORTALE-CAMPANIA.md).
+Il file dell’appello del 17 dicembre si chiama **gruppo_Neltharion_Health.zip**. Comprende lo schema e gli script in sql/, il codice delle dashboard in CODICE/, la relazione sintetica e quella dettagliata in RELAZIONE/ e i materiali dell’assistente facoltativo in assistente/.
+
+Dal clone GitHub preparare prima i materiali del corso, poi generare lo ZIP.
+
+    python scripts/manage.py prepare --archive /percorso/Health.zip
+    python scripts/package.py --gruppo Neltharion
+
+Il generatore usa la relazione finale già presente nel repository e include i 17 CSV e i PDF regionali preparati in locale. Se sono già estratti altrove, passare il percorso della cartella materiali con l’opzione --materiali. Aprire il README dentro lo ZIP per seguire i comandi di ricostruzione dalla cartella CODICE.

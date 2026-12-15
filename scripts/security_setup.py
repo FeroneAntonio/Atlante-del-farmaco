@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import oracledb
-from health.config import ROOT,Settings
+from health.config import Settings, SQL_ROOT
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
         if not applied:
             if table or column:
                 raise RuntimeError('Stato parziale rilevato: nessun DDL eseguito')
-            for statement in re.split(r'^/\s*$',(ROOT/'sql/extra/03_security.sql').read_text(),flags=re.M):
+            for statement in re.split(r'^/\s*$',(SQL_ROOT / 'extra/03_security.sql').read_text(),flags=re.M):
                 if statement.strip():cur.execute(statement.strip())
             conn.commit()
     with oracledb.connect(user='system',password=os.environ['ORACLE_SYSTEM_PASSWORD'],dsn=settings.dsn) as conn:

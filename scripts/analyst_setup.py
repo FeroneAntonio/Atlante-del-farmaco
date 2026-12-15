@@ -3,7 +3,7 @@
 import os,re,secrets,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from health.config import ROOT,Settings
+from health.config import ROOT, Settings, SQL_ROOT
 from dotenv import load_dotenv
 import oracledb
 
@@ -15,7 +15,7 @@ def main():
  load_dotenv(env,override=True);s=Settings.from_env(owner=True)
  with oracledb.connect(user=s.user,password=s.password,dsn=s.dsn) as conn:
   cur=conn.cursor()
-  for statement in re.split(r'^/\s*$',(ROOT/'sql/extra/05_analyst.sql').read_text(),flags=re.M):
+  for statement in re.split(r'^/\s*$',(SQL_ROOT / 'extra/05_analyst.sql').read_text(),flags=re.M):
    if statement.strip():cur.execute(statement.strip())
   cur.execute("SELECT object_name FROM user_objects WHERE object_name LIKE 'HA!_%' ESCAPE '!' AND status='INVALID'")
   if cur.fetchall():raise RuntimeError('Vista analista non compilata')

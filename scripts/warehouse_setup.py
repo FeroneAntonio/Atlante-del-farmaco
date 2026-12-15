@@ -10,7 +10,7 @@ import oracledb
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from health.config import ROOT, Settings
+from health.config import Settings, SQL_ROOT
 from scripts.manage import statements
 
 SCHEMA = "HEALTH_DW"
@@ -38,7 +38,7 @@ def install(cursor, owner, reader):
     if extended and (len(extended) != len(base_views) or set(extended.values()) != {"VALID"}):
         raise RuntimeError("Le viste del portale sono incomplete o non valide")
     views = tuple(f"HP_{name}" for name in base_views) if extended else base_views
-    source = (ROOT / "sql/extra/13_warehouse_source.sql").read_text(encoding="utf-8").strip()
+    source = (SQL_ROOT / "extra/13_warehouse_source.sql").read_text(encoding="utf-8").strip()
     for name, value in zip(("OWNER", "SPENDING", "DISPENSING", "PLANS"), (owner, *views)):
         source = source.replace(f"@{name}@", value)
     cursor.execute(source)
@@ -46,7 +46,7 @@ def install(cursor, owner, reader):
 
     cursor.execute("SELECT table_name FROM dba_tables WHERE owner=:name", name=SCHEMA)
     tables = {name for (name,) in cursor}
-    for sql in statements(ROOT / "sql/extra/13_warehouse.sql"):
+    for sql in statements(SQL_ROOT / "extra/13_warehouse.sql"):
         table = re.match(r"CREATE (?:GLOBAL TEMPORARY )?TABLE health_dw\.(\w+)", sql)
         if table and table[1].upper() in tables:
             continue

@@ -5,6 +5,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
+SQL_ROOT = ROOT / "sql" if (ROOT / "sql").is_dir() else ROOT.parent / "sql"
 load_dotenv(ROOT / ".env")
 
 

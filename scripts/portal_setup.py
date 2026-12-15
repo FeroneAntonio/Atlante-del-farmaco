@@ -9,7 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import oracledb
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
-from health.config import ROOT
+from health.config import ROOT, SQL_ROOT
 from health.portal.security import password_hash
 from health.portal.store import uid
 
@@ -52,7 +52,7 @@ def main():
         cursor=owner.cursor()
         cursor.execute("SELECT COUNT(*) FROM user_tables WHERE table_name='HP_MIGRATION'")
         if not cursor.fetchone()[0]:
-            for statement in re.split(r'^/\s*$',(ROOT/'sql/extra/01_portal.sql').read_text(),flags=re.M):
+            for statement in re.split(r'^/\s*$',(SQL_ROOT / 'extra/01_portal.sql').read_text(),flags=re.M):
                 if statement.strip():
                     if not statement.strip():
                         continue

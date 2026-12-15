@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from health.config import ROOT, Settings
+from health.config import ROOT, Settings, SQL_ROOT
 from health.import_data import Dataset, LOAD_ORDER
 
 
@@ -70,7 +70,7 @@ def statements(path: Path):
 
 def execute_file(connection, name, *, ddl_only=False):
     with connection.cursor() as cursor:
-        for code in statements(ROOT / "sql" / name):
+        for code in statements(SQL_ROOT / name):
             if ddl_only and not code.upper().startswith("CREATE"):
                 continue
             cursor.execute(code)

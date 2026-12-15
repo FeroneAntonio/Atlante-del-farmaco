@@ -14,7 +14,7 @@ from urllib.parse import urlparse
 import oracledb
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from health.config import ROOT, Settings
+from health.config import ROOT, Settings, SQL_ROOT
 from health.pharmacies import AIFA_PACKAGES, CATALOG, OBSERVATIONS, SOURCES, packages
 from scripts.manage import statements
 
@@ -95,7 +95,7 @@ def install(connection, *, sources_only=False):
         cursor.execute("SELECT COUNT(*) FROM user_tab_columns WHERE table_name='HF_GIACENZA' AND column_name='RICONTROLLA_FINO'")
         has_refresh_column = bool(cursor.fetchone()[0])
         for filename in ('11_pharmacies.sql', '12_pharmacy_discovery.sql'):
-            for ddl in statements(ROOT / 'sql/extra' / filename):
+            for ddl in statements(SQL_ROOT / 'extra' / filename):
                 table = re.match(r'CREATE TABLE (\w+)', ddl, re.IGNORECASE)
                 if ddl.startswith('ALTER TABLE hf_giacenza ADD ricontrolla_fino') and has_refresh_column:
                     continue

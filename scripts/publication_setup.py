@@ -4,7 +4,7 @@ import os,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import oracledb
-from health.config import ROOT,Settings
+from health.config import Settings, SQL_ROOT
 
 
 def statements(path):
@@ -23,17 +23,17 @@ def main():
         if applied and (tables!=5 or column!=1):raise RuntimeError('Schema pubblicazione incoerente')
         if not applied:
             if tables or column:raise RuntimeError('DDL pubblicazione parziale: riconciliare prima di proseguire')
-            for sql in statements(ROOT/'sql/extra/09_publication.sql'):c.execute(sql)
+            for sql in statements(SQL_ROOT / 'extra/09_publication.sql'):c.execute(sql)
             conn.commit()
-        effective = next(sql for sql in statements(ROOT/'sql/extra/09_publication.sql')
+        effective = next(sql for sql in statements(SQL_ROOT / 'extra/09_publication.sql')
                          if sql.startswith('CREATE OR REPLACE VIEW hp_effective_authorization AS'))
         c.execute(effective)
-        for sql in statements(ROOT/'sql/extra/10_publication_package.sql'):c.execute(sql)
+        for sql in statements(SQL_ROOT / 'extra/10_publication_package.sql'):c.execute(sql)
         c.execute("SELECT line,position,text FROM user_errors WHERE name='HP_PUBLICATION_API' ORDER BY sequence")
         errors=c.fetchall()
         if errors:raise RuntimeError('Package non compilato: '+repr(errors))
         # Product copies of the course views: original names and underlying course tables stay intact.
-        for sql in statements(ROOT/'sql/05_query.sql'):
+        for sql in statements(SQL_ROOT / '05_query.sql'):
             match=re.match(r'CREATE OR REPLACE VIEW (v_piani|v_erogazioni|v_fatti_spesa) AS',sql)
             if not match:continue
             sql=re.sub(r'\bautorizzazione\b','hp_effective_authorization',sql)
