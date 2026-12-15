@@ -5,20 +5,14 @@
 
 Usare insieme [dossier](DOSSIER.md), [appendici](APPENDICI.md), [laboratorio](LABORATORIO-ORALE.md), [verifiche](VERIFICA-2026-12-12.md), [DDL](../../sql/01_ddl.sql), [trigger](../../sql/03_trigger.sql), [package](../../sql/04_procedure.sql) e [viste](../../sql/05_query.sql). Aprire il [caso IND0019](https://health.rowtech.it/percorsi?indicazione=IND0019).
 
-## Consegne richieste
+## Copione, studio e adattamenti
 
-- Copione da 12 minuti per cinque persone, con transizioni pronunciate e versione di riserva da circa 7 minuti. L’assegnazione definitiva degli speaker spetta al gruppo. Non inventare contributi individuali.
-- Cinque schede di studio. Ognuna deve includere definizioni, dipendenze, due esempi, possibili obiezioni, risposte e riferimenti esatti a tabelle o componenti.
-- Un’interrogazione simulata con domande progressive su vincoli, concorrenza, qualità del dato, metriche, modelli e sicurezza. Chiedere di motivare i compromessi.
-- Una variante offline della demo che usi SVG, DDL, rapporti e screenshot già raccolti. La voce può essere illustrata anche senza riprodurla.
+Il [copione finale a tre voci](COPIONE-TRE-VOCI.md) e il [PDF per le prove](Health-copione-tre-voci.pdf) governano tempi, turni e ordine delle dimostrazioni. I cinque nomi restano gli autori del progetto. Ogni relatore studia l’intero nucleo e sa spiegare autonomamente lo stesso caso. I materiali derivati per slide e video rispettano questo ordine.
 
-| Tempo | Blocco | Evidenza da mostrare |
-|---|---|---|
-| 0:00–2:10 | Problema, dominio e dataset | Caso IND0019 e distinzione indicazione-principio-AIC |
-| 2:10–4:30 | E-R, modello relazionale e DDL | Panoramica, attributo multivalore, relazione ricorsiva, FK di PIANO |
-| 4:30–7:10 | ETL, trigger e concorrenza | Una riga fonte, la guardia, l’intervallo e AFTER STATEMENT |
-| 7:10–9:40 | Percorsi e dashboard | Due date, origine dei 15 centri, spesa media, warehouse |
-| 9:40–12:00 | IA, voce, prestazioni e prova | Domanda deterministica, evidenza SQL, test e limiti |
+- Aprire con la traccia, passare da modello e DDL a ETL, regole PL/SQL, dashboard e revisione Oracle, poi presentare assistente e telefono come estensioni.
+- Collegare a ogni slide una prova esatta, una frase del copione e una schermata di riserva. Per il telefono usare il caso di ivosidenib al 1 gennaio 2024.
+- Preparare schede di studio sui tre blocchi e una simulazione con domande incrociate. Per le misure e la revisione del telefono consultare il capitolo 18 della relazione.
+- Conservare la versione breve e la demo offline incluse nel copione.
 
 ## Affermazioni da mantenere precise
 

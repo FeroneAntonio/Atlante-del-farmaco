@@ -11,7 +11,7 @@ Progetto universitario di **Basi di Dati** · [Sito](https://health.rowtech.it/)
 | Documento | Contenuto |
 |---|---|
 | [Traccia originale del corso, PDF](docs/traccia-originale.pdf) | Consegna «Healthcare» del prof. Vincenzo Moscato, a.a. 2026/2027. Dataset, requisiti e formato di consegna |
-| [Relazione tecnica estesa, PDF](relazione.pdf) | 25 pagine su modello E-R, SQL, ETL, dashboard, misure Oracle, privacy, sicurezza e ricostruzione |
+| [Relazione tecnica estesa, PDF](relazione.pdf) | 27 pagine con modello E-R, SQL, ETL, dashboard, benchmark, sicurezza, ricostruzione e collaudo telefonico |
 | [Relazione, testo Markdown](docs/relazione/RELAZIONE.md) · [Dizionario SQL e API](docs/relazione/APPENDICI-SQL.md) | Capitoli consultabili su GitHub e inventario di tabelle, vincoli, indici, oggetti Oracle e API |
 | [Verifica SQL su Oracle](docs/verifica-sql/README.md) | Piani, equivalenza dei risultati, letture logiche e tempi prima/dopo |
 | [Dossier per l’orale, PDF](docs/presentazione/Health-dossier-orale.pdf) | Architettura, Oracle, E-R, SQL, transazioni, monitoraggio, AI, voce e traccia da 12 minuti |
@@ -19,13 +19,14 @@ Progetto universitario di **Basi di Dati** · [Sito](https://health.rowtech.it/)
 | [Appendici](docs/presentazione/APPENDICI.md) | Colonne e vincoli delle 28 tabelle, indici, inventario SQL e superfici HTTP |
 | [Guida tecnica per il gruppo](docs/presentazione/GUIDA-TECNICA-APEX-SSH-CODEX.md) | Oracle e APEX, accesso SSH, ruolo di Codex e comandi di installazione, rilascio e verifica |
 | [Laboratorio d’esame](docs/presentazione/LABORATORIO-ORALE.md) | Query da spiegare, casi di concorrenza, dimostrazione dei filtri e piano offline |
-| [Brief copione e studio](docs/presentazione/BRIEF-COPIONE.md) | Tempi, sequenza a cinque voci, obiezioni e dati da citare |
+| [Copione finale a tre voci, PDF](docs/presentazione/Health-copione-tre-voci.pdf) · [Testo Markdown](docs/presentazione/COPIONE-TRE-VOCI.md) | Parlato completo, scaletta, demo e ripasso per tutti |
+| [Brief copione e studio](docs/presentazione/BRIEF-COPIONE.md) | Istruzioni per prove, slide e materiali di supporto |
 | [Brief PowerPoint](docs/presentazione/BRIEF-SLIDE.md) · [Brief video](docs/presentazione/BRIEF-VIDEO.md) | Scaletta delle slide, note tecniche e storyboard per le riprese |
 | [Verifiche del 12 dicembre](docs/presentazione/VERIFICA-2026-12-12.md) | Test, collaudo HTTPS, snapshot, audio e misure con perimetro e data |
 
 Il capitolo 9 della relazione spiega come leggere i piani Oracle, collega le modifiche alle misure prima/dopo e chiarisce il perimetro del benchmark. Le [evidenze SQL](docs/verifica-sql/README.md) contengono i piani e i risultati originali.
 
-La relazione descrive autenticazione e privacy nel capitolo 11 e i confini vocali nel capitolo 14. Il [canale telefonico facoltativo](deploy/PHONE.md) si configura per le sole autorizzazioni pubbliche e resta disattivato senza configurazione.
+La relazione descrive autenticazione e privacy nel capitolo 11 e i confini vocali nel capitolo 14. Il capitolo 18 documenta il [canale telefonico facoltativo](deploy/PHONE.md), che consulta le fonti pubbliche del sito per centri, indicazioni, atti, confezioni, ritiro, strutture e studi.
 
 ## Il nucleo del progetto
 
@@ -58,7 +59,7 @@ Il data mart **HEALTH_DW** ha fatti separati per piano ed erogazione, dimensioni
 
 Qwen3 4B è un interprete preaddestrato eseguito con Ollama. Prima di chiamarlo, l’applicazione riconosce le domande previste e date esplicite con regole locali. Domande come «Quali centri sono autorizzati per cabozantinib al 01/01/2024?» passano direttamente all’interrogazione Oracle. I dati vengono ricalcolati sul periodo richiesto. Per una domanda libera, Qwen restituisce un’azione JSON tipizzata. L’analista avanzato ha un flusso separato con SQLGlot, anteprima, conferma firmata, scope e account in sola lettura.
 
-La dettatura usa Whisper Small tramite faster-whisper. La lettura usa Qwen3-TTS Base 1.7B, condizionato a inferenza da un riferimento autorizzato. Il gruppo ha sviluppato l’integrazione e i controlli, senza riaddestrare i modelli. La risposta pronta e il WAV pronto possono avere tempi molto diversi. Il dossier documenta entrambi i percorsi e spiega che cosa è stato misurato.
+La dettatura usa Whisper Small tramite faster-whisper. La lettura usa Qwen3-TTS Base 1.7B, condizionato a inferenza da un riferimento autorizzato. Il gruppo ha sviluppato l’integrazione e i controlli, senza riaddestrare i modelli. La risposta pronta e il WAV pronto possono avere tempi molto diversi. La relazione distingue i tempi del worker web, delle callback telefoniche e del download audio. Il telefono è raggiungibile attraverso il collegamento Chiama Health nella homepage e usa Luca di ElevenLabs, con Bianca Neural di ripiego. Le risposte sono ricavate dalle fonti pubbliche prima di riusare una clip già pronta.
 
 ## Avvio in locale
 

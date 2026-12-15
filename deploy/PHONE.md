@@ -16,6 +16,8 @@ Il webhook Voice in ingresso usa `POST https://health.rowtech.it/api/phone/incom
 
 ## Sintesi telefonica
 
+Il profilo in uso nella demo pubblica è Luca - Warm Italian Narrator, servito con eleven_flash_v2_5. Per l’evoluzione del canale e le misure della callback su ivosidenib consultare il [capitolo 18 della relazione](../docs/relazione/RELAZIONE.md#18--revisione-finale-e-verifica-telefonica).
+
 Il profilo ElevenLabs autorizzato si configura con `HEALTH_ELEVEN_VOICE_ID` e `HEALTH_ELEVEN_API_KEY` nell’ambiente privato di Health. Saluto, domanda di seguito, congedo e alcune risposte pubbliche già verificate si possono preparare in formato µ-law mono a 8 kHz. I file restano nella directory privata `phone-audio/<voice-id>`. Twilio li riproduce con URL firmati e a scadenza. La scelta della clip corrisponde al testo generato dai risultati Oracle effettivi. Se il testo cambia, Health può sintetizzare la nuova risposta con un timeout breve e riusarla da una cache a dimensione limitata. A ElevenLabs va il testo della risposta pubblica da pronunciare. L’audio del chiamante e la trascrizione non sono inoltrati.
 
 `HEALTH_PHONE_VOICE=Polly.Bianca-Neural` seleziona la voce Twilio di ripiego per Health quando la clip ElevenLabs manca. Il sito web mantiene il proprio percorso vocale.
