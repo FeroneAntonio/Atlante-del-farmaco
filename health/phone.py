@@ -11,16 +11,21 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import FormData
 
-from health.assistant import PUBLIC_VOICE_LIMIT, public_voice_answer
+from health.assistant import PUBLIC_VOICE_LIMIT, normalized_question, public_voice_answer
 from health.portal.security import limiter
 
 PREFIX = '/api/phone'
 router = APIRouter(prefix=PREFIX, include_in_schema=False)
 NOTICE = (
-    "Assistente automatico Health. Parliamo solo di autorizzazioni pubbliche. "
-    "Il servizio telefonico trascrive la domanda. Non dica dati personali o clinici. "
-    "Prema uno per continuare."
+    "Sono Health, l’assistente automatico dei centri autorizzati. "
+    "La domanda viene trascritta. Non dica dati personali o clinici. Quale farmaco cerca?"
 )
+NEURAL_VOICE = 'Polly.Bianca-Neural'
+FOLLOWUP = 'Vuole sapere altro? Può dire il nome di un altro principio attivo.'
+GOODBYE = 'Arrivederci.'
+QUESTION_LIMIT = 3
+HOSPITAL_AGENCY = re.compile(r'\bA\.O\.R\.N\.\s*', re.I)
+HOSPITAL_SITE = re.compile(r'\s*-\s*P\.O\.\s*', re.I)
 
 
 async def verified_form(request: Request):
@@ -34,7 +39,7 @@ async def verified_form(request: Request):
         raise HTTPException(404)
     query = request.url.query
     valid_query = not query or (
-        request.url.path == PREFIX+'/answer' and re.fullmatch(r'grant=[0-9]{1,12}\.[0-9a-f]{64}', query)
+        request.url.path == PREFIX+'/answer' and re.fullmatch(r'grant=[0-9]{1,12}\.(?:[1-3]\.)?[0-9a-f]{64}', query)
     )
     if not valid_query or request.headers.get('content-type', '').partition(';')[0] != 'application/x-www-form-urlencoded':
         raise HTTPException(400)
@@ -63,21 +68,33 @@ async def verified_form(request: Request):
     return form, token
 
 
-def voice_grant(token, call_sid, expires):
-    mac = hmac.new(token.encode(), f'health-phone:{call_sid}:{expires}'.encode(), 'sha256').hexdigest()
-    return f'{expires}.{mac}'
+def voice_grant(token, call_sid, expires, turn):
+    mac = hmac.new(token.encode(), f'health-phone:{call_sid}:{expires}:{turn}'.encode(), 'sha256').hexdigest()
+    return f'{expires}.{turn}.{mac}'
 
 
-def accepted_voice_grant(token, call_sid, grant):
-    expires, dot, _ = grant.partition('.')
-    if not dot or not expires.isascii() or not expires.isdecimal() or len(expires) > 12:
-        return False
+def accepted_voice_turn(token, call_sid, grant):
+    parts = grant.split('.')
+    if len(parts) not in (2, 3) or not re.fullmatch(r'[0-9]{1,12}', parts[0]):
+        return None
+    expires = parts[0]
     now = int(time.time())
-    return now <= int(expires) <= now + 90 and hmac.compare_digest(voice_grant(token, call_sid, expires), grant)
+    if not now <= int(expires) <= now + 90:
+        return None
+    if len(parts) == 2:
+        mac = hmac.new(token.encode(), f'health-phone:{call_sid}:{expires}'.encode(), 'sha256').hexdigest()
+        return 1 if hmac.compare_digest(mac, parts[1]) else None
+    if parts[1] not in ('1', '2', '3'):
+        return None
+    turn = int(parts[1])
+    return turn if hmac.compare_digest(voice_grant(token, call_sid, expires, turn), grant) else None
 
 
 def say(node, text):
-    XML.SubElement(node, 'Say', language='it-IT').text = text
+    attributes = {'language': 'it-IT'}
+    if os.getenv('HEALTH_PHONE_VOICE') == NEURAL_VOICE:
+        attributes['voice'] = NEURAL_VOICE
+    XML.SubElement(node, 'Say', attributes).text = text
 
 
 def finished(root, text):
@@ -91,37 +108,47 @@ def twiml(root):
                     headers={'Cache-Control': 'no-store'})
 
 
+def listen_for_question(token, call_sid, turn, *messages):
+    root = XML.Element('Response')
+    grant = voice_grant(token, call_sid, int(time.time()) + 90, turn)
+    action = PREFIX+'/answer?' + urlencode({'grant': grant})
+    gather = XML.SubElement(root, 'Gather', input='speech', language='it-IT', speechTimeout='auto',
+                           timeout='5', method='POST', action=action, hints='ivosidenib, cabozantinib')
+    for text in messages:
+        say(gather, text)
+    return finished(root, GOODBYE)
+
+
 @router.post('/incoming')
 async def incoming(request: Request):
-    await verified_form(request)
-    root = XML.Element('Response')
-    prompt = XML.SubElement(root, 'Gather', input='dtmf', numDigits='1', timeout='5', method='POST',
-                            action=PREFIX+'/listen')
-    say(prompt, NOTICE)
-    return finished(root, 'Arrivederci.')
+    form, token = await verified_form(request)
+    return listen_for_question(token, form['CallSid'], 1, NOTICE)
 
 
 @router.post('/listen')
 async def listen(request: Request):
     form, token = await verified_form(request)
-    root = XML.Element('Response')
     if form.get('Digits') != '1':
-        return finished(root, 'Arrivederci.')
-    grant = voice_grant(token, form['CallSid'], int(time.time()) + 90)
-    action = PREFIX+'/answer?' + urlencode({'grant': grant})
-    prompt = XML.SubElement(root, 'Gather', input='speech', language='it-IT', speechTimeout='auto',
-                            timeout='5', method='POST', action=action)
-    say(prompt, 'Quale principio attivo vuole cercare?')
-    return finished(root, 'Non ho ricevuto una domanda. Arrivederci.')
+        return finished(XML.Element('Response'), GOODBYE)
+    return listen_for_question(token, form['CallSid'], 1, 'Dica il nome del principio attivo.')
 
 
 @router.post('/answer')
 async def answer(request: Request):
     form, token = await verified_form(request)
-    if not accepted_voice_grant(token, form['CallSid'], request.query_params.get('grant', '')):
+    call_sid = form['CallSid']
+    turn = accepted_voice_turn(token, call_sid, request.query_params.get('grant', ''))
+    if turn is None:
         raise HTTPException(403)
-    limiter.check('phone:answer:' + form['CallSid'], 1, 120)
+    limiter.check(f'phone:answer:{call_sid}:{turn}', 1, 120)
     question = form.get('SpeechResult', '').strip()
+    normalized = normalized_question(question).replace(',', '')
+    if not normalized or normalized in {'no', 'no grazie', 'basta', 'arrivederci', 'a posto così'}:
+        return finished(XML.Element('Response'), GOODBYE)
+    if normalized in {'sì', 'si', 'sì grazie', 'si grazie', 'certo'}:
+        if turn == QUESTION_LIMIT:
+            return finished(XML.Element('Response'), GOODBYE)
+        return listen_for_question(token, call_sid, turn+1, 'Dica pure il nome del principio attivo.')
     if 3 <= len(question) <= 300:
         try:
             spoken = await run_in_threadpool(public_voice_answer, question)
@@ -129,4 +156,9 @@ async def answer(request: Request):
             spoken = 'In questo momento non riesco a consultare i dati pubblici. Può usare la pagina Percorsi su Health.'
     else:
         spoken = PUBLIC_VOICE_LIMIT
-    return finished(XML.Element('Response'), spoken)
+    if spoken.startswith('Al ') and 'tra le strutture documentate' in spoken:
+        spoken = HOSPITAL_AGENCY.sub('', spoken)
+        spoken = HOSPITAL_SITE.sub(', presidio ', spoken)
+    if turn < QUESTION_LIMIT:
+        return listen_for_question(token, call_sid, turn+1, spoken, FOLLOWUP)
+    return finished(XML.Element('Response'), f'{spoken} {GOODBYE}')

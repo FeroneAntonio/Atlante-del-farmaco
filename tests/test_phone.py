@@ -32,29 +32,49 @@ def call(monkeypatch):
         yield post
 
 
-def test_phone_continues_only_after_signed_keypad_choice(call, monkeypatch):
+def test_phone_accepts_speech_directly_and_stops_when_the_caller_says_no(call, monkeypatch):
     asked = []
     def lookup(text):
         asked.append(text)
-        return 'Centro A & Centro B'
+        return 'Al 30 settembre 2026, tra le strutture documentate: A.O.R.N. Centro A & Centro B - P.O. Centro C.'
     monkeypatch.setattr(phone, 'public_voice_answer', lookup)
     prefix = phone.PREFIX
     assert call(prefix+'/incoming', signed=False).status_code == 403
     entry = call(prefix+'/incoming')
     assert entry.status_code == 200 and entry.headers['cache-control'] == 'no-store'
-    assert XML.fromstring(entry.text).find('Gather').attrib['input'] == 'dtmf'
-    assert call(prefix+'/answer', {'SpeechResult': 'ivosidenib'}).status_code == 403
-    declined = XML.fromstring(call(prefix+'/listen', {'Digits': '2'}).text)
-    assert declined.find('Gather') is None
-    accepted = XML.fromstring(call(prefix+'/listen', {'Digits': '1'}).text)
-    gather = accepted.find('Gather')
+    gather = XML.fromstring(entry.text).find('Gather')
     assert gather.attrib['input'] == 'speech' and gather.attrib['language'] == 'it-IT'
+    assert 'trascritta' in gather.findtext('Say')
+    assert gather.attrib['hints'] == 'ivosidenib, cabozantinib'
+    assert call(prefix+'/answer', {'SpeechResult': 'ivosidenib'}).status_code == 403
     path = gather.attrib['action']
     assert call(path, {'CallSid': 'CA'+'3'*32, 'SpeechResult': 'ivosidenib'}).status_code == 403
     answer = call(path, {'SpeechResult': 'ivosidenib'})
-    assert XML.fromstring(answer.text).find('Say').text == 'Centro A & Centro B'
+    followup = XML.fromstring(answer.text).find('Gather')
+    assert followup.find('Say').text == (
+        'Al 30 settembre 2026, tra le strutture documentate: Centro A & Centro B, presidio Centro C.'
+    )
+    assert followup.findall('Say')[1].text.startswith('Vuole sapere altro?')
+    goodbye = XML.fromstring(call(followup.attrib['action'], {'SpeechResult': 'No, grazie.'}).text)
+    assert goodbye.find('Gather') is None and goodbye.findtext('Say') == 'Arrivederci.'
     assert call(path, {'SpeechResult': 'ivosidenib'}).status_code == 429
     assert asked == ['ivosidenib']
+
+
+def test_phone_uses_a_fixed_prompt_for_yes_and_limits_the_number_of_turns(call, monkeypatch):
+    phrases = []
+    def lookup(text):
+        phrases.append(text)
+        return 'Centro A'
+    monkeypatch.setattr(phone, 'public_voice_answer', lookup)
+    first = XML.fromstring(call(phone.PREFIX+'/incoming').text).find('Gather')
+    second = XML.fromstring(call(first.attrib['action'], {'SpeechResult': 'ivosidenib'}).text).find('Gather')
+    third = XML.fromstring(call(second.attrib['action'], {'SpeechResult': 'Sì.'}).text).find('Gather')
+    assert third.findtext('Say') == 'Dica pure il nome del principio attivo.'
+    final = XML.fromstring(call(third.attrib['action'], {'SpeechResult': 'cabozantinib'}).text)
+    assert final.find('Gather') is None
+    assert final.findtext('Say') == 'Centro A Arrivederci.'
+    assert phrases == ['ivosidenib', 'cabozantinib']
 
 
 def test_phone_without_configuration_is_disabled(monkeypatch):
@@ -63,6 +83,17 @@ def test_phone_without_configuration_is_disabled(monkeypatch):
     app.include_router(phone.router)
     with TestClient(app) as client:
         assert client.post(phone.PREFIX+'/incoming').status_code == 404
+
+
+def test_phone_voice_configuration_only_applies_to_twiML(monkeypatch):
+    root = XML.Element('Response')
+    monkeypatch.delenv('HEALTH_PHONE_VOICE', raising=False)
+    phone.say(root, 'Saluto')
+    monkeypatch.setenv('HEALTH_PHONE_VOICE', phone.NEURAL_VOICE)
+    phone.say(root, 'Risposta')
+    default, neural = root.findall('Say')
+    assert default.attrib == {'language': 'it-IT'}
+    assert neural.attrib == {'language': 'it-IT', 'voice': 'Polly.Bianca-Neural'}
 
 
 def test_phone_public_query_reads_names_and_date_without_model(monkeypatch):
