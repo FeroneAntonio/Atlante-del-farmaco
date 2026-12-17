@@ -163,6 +163,19 @@ SPOKEN_AUTHORIZATION = re.compile(
     r'(?:possono|potevano) prescrivere)|dove (?:è autorizzato|si può prescrivere)) '
     r"(?:(?:il|i|lo) |l')?(.+)"
 )
+NAMED_AUTHORIZATION = re.compile(
+    r"(?:[0-9]+[.)] )?(?:l'ospedale |ospedale |l'|(?:il|lo|la) )?"
+    r"(?P<name>[\w][\w .’'/-]{0,99}?) (?:è|era|risulta|risultava) autorizzat[oa] "
+    r"(?:per|a prescrivere) (?:(?:il|lo|i) |l')?(?P<principle>[^?]{1,200})"
+)
+AUTHORIZATION_STRUCTURE_SQL = """
+SELECT codice, denominazione,
+       CASE WHEN LOWER(codice) = :nome OR LOWER(denominazione) = :nome THEN 0 ELSE 1 END priorita
+FROM struttura
+WHERE LOWER(codice) = :nome OR INSTR(LOWER(denominazione), :nome) > 0
+ORDER BY priorita, denominazione, codice
+FETCH FIRST 5 ROWS ONLY
+"""
 SIMPLE_PRINCIPLE = re.compile(r'[a-z][a-z0-9-]{4,79}')
 HEALTH_TOPIC = re.compile(
     r'\b(?:centri?|struttur\w*|ospedal\w*|farmac\w*|medicinal\w*|indicazion\w*|'
@@ -328,11 +341,14 @@ def next_questions(action,has_rows):
     return ['Quanto si spende'+topic+'?','Confronta la conformità per struttura'+topic,'Mostra l’andamento mensile'+topic]
 
 
-def empty_authorization_answer(principle, end):
+def empty_authorization_answer(principle, end, structure_name=None):
     names = {row['nome'].casefold(): row['nome'] for row in database.query(PRINCIPLE_NAMES_SQL)}
     day = italian_date(end)
     if principle.casefold() in names:
-        answer = f'Per {names[principle.casefold()]} non risultano centri autorizzati nei dati di Health al {day}.'
+        if structure_name:
+            answer = f'Al {day}, nei dati di Health non risulta un’autorizzazione per {names[principle.casefold()]} presso {structure_name}.'
+        else:
+            answer = f'Per {names[principle.casefold()]} non risultano centri autorizzati nei dati di Health al {day}.'
         return answer, [], answer
 
     term = searchable_principle(principle)
@@ -349,9 +365,13 @@ def empty_authorization_answer(principle, end):
             if score >= 0.84 and score - runner_up >= 0.06:
                 suggestion = candidate
     if suggestion:
+        followup = (
+            f'{structure_name} è autorizzato per {suggestion} al {end.isoformat()}?'
+            if structure_name else f'Quali centri sono autorizzati per {suggestion} al {end.isoformat()}?'
+        )
         return (
-            f'Non ho trovato centri per «{principle}» al {day}. Forse intendevi {suggestion}?',
-            [f'Quali centri sono autorizzati per {suggestion} al {end.isoformat()}?'],
+            f'Non ho trovato autorizzazioni per «{principle}» al {day}. Forse intendevi {suggestion}?',
+            [followup],
             f'Forse intendeva {suggestion}? Può riprovare indicando questo nome.',
         )
     return (
@@ -424,7 +444,7 @@ def public_voice_answer(text):
     return brief_answer(action, execute_action(action))
 
 
-def execute_action(action):
+def execute_action(action, *, structure_name=None):
     if action.intent == 'regional_act_count':
         if action.end is None:
             return dict(answer='Per quale giorno vuoi contare gli atti regionali? Indica la data completa.',
@@ -450,7 +470,8 @@ def execute_action(action):
                     'rows':[],'sql':None,'parameters':{},'suggestions':['Centri autorizzati per ivosidenib','Mostra tutte le strutture']}
         term=principle.casefold().replace('!','!!').replace('%','!%').replace('_','!_')
         sql=queries.AUTHORIZATIONS
-        binds=dict(al=end,struttura=action.structure,principio='%'+term+'%',indicazione=None,offset=0,limit=51)
+        pattern = term if structure_name else '%'+term+'%'
+        binds=dict(al=end,struttura=action.structure,principio=pattern,indicazione=None,offset=0,limit=51)
         label=f'Autorizzazioni documentate per {action.principle} al {end.isoformat()}'
     elif action.intent=='centers':
         sql='SELECT codice,denominazione,azienda,tipo,comune,provincia FROM struttura WHERE (:code IS NULL OR codice=:code) ORDER BY denominazione FETCH FIRST 101 ROWS ONLY'
@@ -486,7 +507,10 @@ def execute_action(action):
     spoken_answer = None
     answer=label+f'. {len(shown)} '+('riga mostrata' if len(shown)==1 else 'righe mostrate')+(' — elenco troncato: usa i filtri della ricerca per approfondire.' if has_more else '.')
     if action.intent == 'authorizations' and not shown:
-        answer, suggestions, spoken_answer = empty_authorization_answer(principle, end)
+        answer, suggestions, spoken_answer = empty_authorization_answer(principle, end, structure_name)
+    elif action.intent == 'authorizations' and structure_name:
+        answer = f'Sì. Al {italian_date(end)}, nei dati di Health risultano autorizzazioni per {shown[0]["principio"]} presso {structure_name}.'
+        spoken_answer = answer
     elif action.intent=='overview' and shown:
         kpi=shown[0]
         answer=f"Al {italian_date(end)}: {kpi['pazienti_attivi']} pazienti in terapia e {kpi['piani_attivi']} piani attivi. Spesa nel periodo: circa {approximate_euros(kpi['spesa_euro'])}."
@@ -538,10 +562,38 @@ def local_reporting_dates(text):
     return values
 
 
+def named_authorization(action, name):
+    binds = {'nome': name}
+    matches = database.query(AUTHORIZATION_STRUCTURE_SQL, binds)
+    if matches:
+        matches = [row for row in matches if row['priorita'] == matches[0]['priorita']]
+    if len(matches) == 1:
+        structure = matches[0]
+        scoped = action.model_copy(update={'structure': structure['codice']})
+        return execute_action(scoped, structure_name=structure['denominazione'])
+
+    if matches:
+        answer = f'Ho trovato più strutture per «{name}». Quale intendi?'
+    else:
+        answer = f'Non trovo una struttura per «{name}» nel catalogo Health. Prova con il nome ufficiale o il codice.'
+    suggestions = [f'{row["codice"]} è autorizzato per {action.principle} al {(action.end or date(2026, 9, 30)).isoformat()}?'
+                   for row in matches]
+    if matches:
+        answer += ' ' + ', '.join(f'{row["denominazione"]} ({row["codice"]})' for row in matches) + '.'
+    return dict(answer=answer, rows=[], sql=AUTHORIZATION_STRUCTURE_SQL.strip(), parameters=binds, suggestions=suggestions)
+
+
 @router.post('/ask')
 def ask(body: Question,request: Request):
     check_origin(request)
-    action=catalog_action(body.text)
+    question = normalized_reporting_question(body.text)
+    named = NAMED_AUTHORIZATION.fullmatch(QUICK_PERIOD_SUFFIX.sub('', question))
+    if named and not PERSONAL_QUESTION.search(question):
+        action = Action(intent='authorizations', principle=named['principle'], structure=None,
+                        start=None, end=None, group='asl')
+    else:
+        named = None
+        action = catalog_action(body.text)
     if action is None and not in_health_scope(body.text):
         action=catalog_action('cosa puoi fare')
     limiter.check(('assistant-catalog:' if action is not None else 'assistant:')+client_key(request),30 if action is not None else 6,60)
@@ -565,12 +617,12 @@ def ask(body: Question,request: Request):
             scope = analytics_scope(request)
             updates['structure'] = scoped_structure(scope, action.structure)
         action=action.model_copy(update=updates)
-        result=execute_action(action)
+        result = named_authorization(action, named['name']) if named else execute_action(action)
         if action.intent not in PRIVATE_INTENTS and (action.intent != 'authorizations' or result['rows']):
             result['suggestions'] = ['Quali centri sono autorizzati per ivosidenib?', 'Mostra tutte le strutture']
             if action.intent == 'help':
                 result['answer'] = 'Posso cercare centri e verificare le autorizzazioni per principio attivo. Le analisi sono disponibili nella scrivania autorizzata.'
-        result.update(spoken_answer=brief_answer(action, result),speech_ticket=speech_ticket(result["answer"]),
+        result.update(spoken_answer=result['answer'] if named else brief_answer(action, result),speech_ticket=speech_ticket(result["answer"]),
                       provider=provider,intent=action.intent,reference_date=action.end or date(2026,9,30),
                       sources=[{'label':'Dataset della traccia Health: 17 CSV e atti originali','url':'/#fonti'}],
                       scope='Dati clinici sintetici. Le autorizzazioni rimandano ai PDF fonte. I risultati sono calcolati da Oracle.')

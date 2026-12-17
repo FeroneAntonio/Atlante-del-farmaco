@@ -36,6 +36,50 @@ def test_daily_regional_acts_use_oracle_view_without_model(monkeypatch, day):
     assert '6 atti regionali' in result['answer']
 
 
+@pytest.mark.parametrize(('text', 'found', 'expected_date', 'expected'), [
+    ("1. l'ospedale cardarelli è autorizzato per ivosidenib", True, date(2026, 9, 30), 'Sì.'),
+    ("Il Cardarelli era autorizzato a prescrivere ivosidenib al 01/01/2025?", False, date(2025, 1, 1), 'non risulta'),
+])
+def test_named_authorization_uses_structure_code_without_model(monkeypatch, text, found, expected_date, expected):
+    name = 'A.O.R.N. Antonio Cardarelli'
+
+    def oracle(sql, binds=None):
+        if sql == assistant.AUTHORIZATION_STRUCTURE_SQL:
+            assert binds == {'nome': 'cardarelli'}
+            return [{'codice': 'STR001', 'denominazione': name, 'priorita': 1}]
+        if sql == assistant.PRINCIPLE_NAMES_SQL:
+            return [{'nome': 'ivosidenib'}]
+        assert sql == assistant.queries.AUTHORIZATIONS
+        assert binds['struttura'] == 'STR001'
+        assert binds['principio'] == 'ivosidenib'
+        assert binds['al'] == expected_date
+        return [{'struttura': name, 'principio': 'ivosidenib'}] if found else []
+
+    monkeypatch.setattr(assistant.database, 'query', oracle)
+    monkeypatch.setattr(assistant, 'check_origin', lambda _: None)
+    monkeypatch.setattr(assistant, 'client_key', lambda _: 'named-authorization-test')
+    monkeypatch.setattr(assistant, 'interpret', lambda *args: pytest.fail('Il modello non va invocato'))
+    result = assistant.ask(assistant.Question(text=text), None)
+    assert result['provider'] == 'catalogo_locale'
+    assert result['reference_date'] == expected_date
+    assert bool(result['rows']) is found
+    assert result['answer'] == result['spoken_answer']
+    assert expected in result['answer'] and name in result['answer']
+
+
+def test_ambiguous_named_authorization_requests_structure(monkeypatch):
+    def oracle(sql, binds):
+        assert sql == assistant.AUTHORIZATION_STRUCTURE_SQL
+        return [{'codice': 'STR001', 'denominazione': 'San Giovanni A', 'priorita': 1},
+                {'codice': 'STR002', 'denominazione': 'San Giovanni B', 'priorita': 1}]
+
+    monkeypatch.setattr(assistant.database, 'query', oracle)
+    result = assistant.named_authorization(action(), 'san giovanni')
+    assert result['rows'] == []
+    assert 'più strutture' in result['answer']
+    assert result['suggestions'][1].startswith('STR002 è autorizzato')
+
+
 def test_blank_principle_requests_clarification(monkeypatch):
     monkeypatch.setattr(assistant.database,'query',lambda *a,**k:pytest.fail('Non deve interrogare Oracle per un principio vuoto'))
     result=assistant.execute_action(action(principle='   '))
