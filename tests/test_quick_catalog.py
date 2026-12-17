@@ -61,3 +61,17 @@ def test_unknown_question_preserves_model_busy_guard(monkeypatch):
         with pytest.raises(HTTPException) as error:assistant.ask(assistant.Question(text='Ho bisogno di capire come si collegano questi atti con le autorizzazioni'),request())
         assert error.value.status_code==429
     finally:assistant.capacity.release()
+
+
+def test_web_model_path_passes_local_deadline_and_keeps_external_fallback_opt_in(monkeypatch):
+    monkeypatch.setenv('HEALTH_PUBLIC_ORIGIN', 'http://127.0.0.1:8046')
+    assistant.limiter._events.clear()
+    text = 'Mi elenchi gli ospedali con una autorizzazione documentata per cabozantinib?'
+    model = Mock(return_value=(assistant.catalog_action('quali centri sono autorizzati per cabozantinib'), 'locale'))
+    monkeypatch.setattr(assistant, 'interpret', model)
+    monkeypatch.setattr(assistant, 'execute_action', lambda action: {
+        'answer': 'Autorizzazioni documentate', 'rows': [{'struttura': 'Centro documentato'}]
+    })
+    result = assistant.ask(assistant.Question(text=text), request())
+    assert result['provider'] == 'locale'
+    model.assert_called_once_with(text, False, local_timeout=25)

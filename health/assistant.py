@@ -603,8 +603,10 @@ def ask(body: Question,request: Request):
         raise HTTPException(429,'L’assistente sta rispondendo a un’altra domanda. Riprova tra poco.',headers={'Retry-After':'15'})
     if action is None:acquired=True
     try:
-        if action is None:action,provider=interpret(body.text,body.allow_external_fallback)
-        else:provider='catalogo_locale'
+        if action is None:
+            action, provider = interpret(body.text, body.allow_external_fallback, local_timeout=25)
+        else:
+            provider = 'catalogo_locale'
         updates=dict(reporting_dates)
         if provider=='gpt_fallback' and not updates and body.start is None and body.end is None and re.search(r'\b20[0-9]{2}\b|\b(?:oggi|ieri|domani|prossimi|ultimi)\b',body.text,re.I):
             raise HTTPException(422,'Per rispettare il periodo richiesto, specifica le date nei campi Dal e Al.')
