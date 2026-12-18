@@ -1,12 +1,12 @@
-# Operatività Health
+# Operatività dell’Atlante del farmaco
 
-Stato del 12 novembre 2026. Questo documento riguarda il sito Health sul server condiviso Row Tech. I percorsi dei segreti sono riferimenti operativi, non contengono i segreti stessi.
+Stato del 12 novembre 2026. Questo documento riguarda il sito Atlante del farmaco sul server condiviso Row Tech. I percorsi dei segreti sono riferimenti operativi, non contengono i segreti stessi.
 
 ## Accessi e responsabilità
 
 - Sito: https://health.rowtech.it/workspace.html; dashboard didattica: https://health.rowtech.it.
 - Backend FastAPI e Oracle sono separati dalla webroot Apache. Le configurazioni gestite da ISPConfig si modificano tramite il pannello.
-- Deploy dei file applicativi con l’utenza SSH dedicata al sito, senza sudo. Root soltanto per infrastruttura Health, controlli e riavvii dei servizi dedicati.
+- Deploy dei file applicativi con l’utenza SSH dedicata al sito, senza sudo. Root soltanto per infrastruttura Atlante del farmaco, controlli e riavvii dei servizi dedicati.
 - Prima di un rilascio: verifica spazio/mount, copia privata dei file modificati, test proporzionati e percorso di ripristino. Non copiare una vecchia cartella di staging sopra sorgenti più recenti.
 - Niente credenziali proprietario Oracle o SYSTEM nell’ambiente web. Le migrazioni si eseguono dall’ambiente di manutenzione.
 
@@ -48,7 +48,7 @@ Il backend aggiunge una prenotazione conservativa di **0,02 USD per tentativo**,
 
 Configurazione attiva: `HEALTH_GPT_DAILY_CALLS=10`, `HEALTH_GPT_MONTHLY_MICRO_USD=5000000`. Con budget mensile assente/zero il fallback resta disabilitato. Una chiave scaduta o il limite del provider produce indisponibilità gestita; filtri e ricerca restano utilizzabili.
 
-La chiave beta è dedicata, con permessi Responses Write e scadenza di 30 giorni dalla creazione. Prima della scadenza: creare nuova chiave con gli stessi vincoli, conservarla privatamente, aggiornare solo l’ambiente del servizio Health, verificare una richiesta minimizzata e revocare la precedente. Mai inserire chiavi in chat, frontend, Git, report o archivio Teams. Non riutilizzare chiavi di altri progetti.
+La chiave beta è dedicata, con permessi Responses Write e scadenza di 30 giorni dalla creazione. Prima della scadenza: creare nuova chiave con gli stessi vincoli, conservarla privatamente, aggiornare solo l’ambiente del servizio Atlante del farmaco, verificare una richiesta minimizzata e revocare la precedente. Mai inserire chiavi in chat, frontend, Git, report o archivio Teams. Non riutilizzare chiavi di altri progetti.
 
 ## Analista SQL
 
@@ -62,13 +62,13 @@ Il consenso è stato dichiarato dall’utente per il professor Francesco Bonavol
 
 ## Backup e recupero
 
-È stata eseguita una prova Data Pump a SCN consistente e importata in uno schema distinto, bloccato e privo di accesso per le utenze web. Tutte le 43 tabelle della fotografia coincidono; il live non è stato sovrascritto. Dump e configurazioni Health sono cifrati, verificati anche dopo decifratura e copiati fuori host con chiave separata. Il backup precede le ultime migrazioni: acquisire e ricollaudare una fotografia finale prima della release.
+È stata eseguita una prova Data Pump a SCN consistente e importata in uno schema distinto, bloccato e privo di accesso per le utenze web. Tutte le 43 tabelle della fotografia coincidono; il live non è stato sovrascritto. Dump e configurazioni Atlante del farmaco sono cifrati, verificati anche dopo decifratura e copiati fuori host con chiave separata. Il backup precede le ultime migrazioni: acquisire e ricollaudare una fotografia finale prima della release.
 
 Questo non è ancora un servizio di backup periodico, PITR o failover automatico. RPO/RTO e retention restano obiettivi da approvare e misurare; controllare accesso alla chiave e disponibilità effettiva della copia fuori host. Un volume persistente non è un backup.
 
 ## Limiti da chiudere prima di dati sanitari reali
 
-PDF fino a 5 MB/100 pagine: antivirus Health aggiornato prima del parser isolato, rifiuto su indisponibilità, cifratura dopo i controlli e download come allegato. La prova dal sito è riuscita; configurazione e rollback in deploy/README.md. Non vengono archiviati in chiaro PDF in quarantena. Commit incerto può lasciare un file cifrato da riconciliare; il controllo di sicurezza non dimostra assenza di ogni exploit. Nessun connettore FSE/SPID/CIE reale. Worker voce, parser PDF e modello testuale sono isolati. Ollama Health usa il gateway Unix privato descritto in deploy/LLM.md, senza porte host; la precedente11436 è chiusa. Audit append-only per il runtime non impedisce interventi del proprietario DB. I test automatici e i 100 agenti non sono un audit indipendente né una validazione clinica.
+PDF fino a 5 MB/100 pagine: antivirus Atlante del farmaco aggiornato prima del parser isolato, rifiuto su indisponibilità, cifratura dopo i controlli e download come allegato. La prova dal sito è riuscita; configurazione e rollback in deploy/README.md. Non vengono archiviati in chiaro PDF in quarantena. Commit incerto può lasciare un file cifrato da riconciliare; il controllo di sicurezza non dimostra assenza di ogni exploit. Nessun connettore FSE/SPID/CIE reale. Worker voce, parser PDF e modello testuale sono isolati. Ollama Atlante del farmaco usa il gateway Unix privato descritto in deploy/LLM.md, senza porte host; la precedente11436 è chiusa. Audit append-only per il runtime non impedisce interventi del proprietario DB. I test automatici e i 100 agenti non sono un audit indipendente né una validazione clinica.
 
 ### Riscontri prima della decisione
 

@@ -1,4 +1,4 @@
-# Health DBMS AI Campania
+# Atlante del farmaco · Oracle, IA e dati della Campania
 
 **Brief di prodotto e piano di lavoro per il gruppo di Basi di Dati**
 **Versione 0.1 · 6 novembre 2026**

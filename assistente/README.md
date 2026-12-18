@@ -1,4 +1,4 @@
-# Assistente Health — estensione facoltativa della traccia
+# Assistente dell’Atlante del farmaco — estensione facoltativa della traccia
 
 Schema e query sono sviluppati dal gruppo; il progetto non impiega funzioni Oracle native di interrogazione in linguaggio naturale.
 
@@ -21,7 +21,7 @@ Il sottoinsieme SQL consente una SELECT su una sola vista; esclude join, CTE, so
 
 ## Fallback e voce
 
-Il fallback GPT del catalogo pubblico richiede scelta esplicita per domanda, chiave dedicata e budget configurato. Il progetto Health ha limite autorizzato di 5 USD/mese con enforcement; il backend applica anche prenotazioni conservative e quota giornaliera. Il fallback è attivo e una prova reale è riuscita in 3,487 s; evidenza in docs/gpt-fallback-verifica.json. Il backend prenota 0,02 USD per tentativo: massimo 250 tentativi mensili, dieci al giorno, periodi UTC.
+Il fallback GPT del catalogo pubblico richiede scelta esplicita per domanda, chiave dedicata e budget configurato. Il progetto Atlante del farmaco ha limite autorizzato di 5 USD/mese con enforcement; il backend applica anche prenotazioni conservative e quota giornaliera. Il fallback è attivo e una prova reale è riuscita in 3,487 s; evidenza in docs/gpt-fallback-verifica.json. Il backend prenota 0,02 USD per tentativo: massimo 250 tentativi mensili, dieci al giorno, periodi UTC.
 
 Audio: faster-whisper per trascrizione e Qwen3-TTS per voce sintetica da riferimento autorizzato. Sono servizi separati dall’ambiente API; non inviano documenti o cartelle a GPT. Nessun fine-tuning personalizzato dichiarato.
 

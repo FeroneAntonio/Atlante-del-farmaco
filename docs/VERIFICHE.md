@@ -1,4 +1,4 @@
-# Verifiche Health
+# Verifiche dell’Atlante del farmaco
 
 Aggiornamento: 12 novembre 2026. Le prove descrivono il dataset sintetico e questa configurazione, senza certificare idoneità clinica o assenza di vulnerabilità.
 
@@ -27,7 +27,7 @@ Assistente e analista SQL usano un gateway Unix0600 su directory0700. Modello e 
 
 ## Caricamento PDF e isolamento
 
-Antivirus dedicato a Health con firme caricate 11/11/2026, protocollo Unix INSTREAM e verifica di freschezza entro 72 ore. Il campione di prova antivirus standard e il suo allegato PDF sono stati bloccati con 422 in una prova del client server; non si tratta di malware reale. Lo scanner di posta condiviso non è stato modificato.
+Antivirus dedicato all’Atlante del farmaco con firme caricate 11/11/2026, protocollo Unix INSTREAM e verifica di freschezza entro 72 ore. Il campione di prova antivirus standard e il suo allegato PDF sono stati bloccati con 422 in una prova del client server; non si tratta di malware reale. Lo scanner di posta condiviso non è stato modificato.
 
 Il parser viene eseguito con un’identità dinamica diversa da quella API, senza rete e senza ambiente DB/chiavi. Prove nel namespace del servizio: lettura app.env/worker.env negata, modifica del codice negata, API host irraggiungibile; socket 0600 del sito, altro utente Unix respinto. Il processo figlio impone CPU, memoria, descrittori e output; prova reale con output eccessivo interrotta e processo raccolto. In produzione l’assenza del parser o dello scanner blocca l’importazione.
 
@@ -76,7 +76,7 @@ Sette viste controllate su Chrome a 320, 390, 768 e 1440 px, con grafici e tabel
 
 ## Presentazione PC del 3 dicembre 2026
 
-Il sito mostra due percorsi dell’E‑R originale, con cardinalità e corrispondenze con le FK. Lo schema relazionale ricercabile è ricavato da sql/01_ddl.sql, scaricabile con gli stessi byte. Il dizionario Oracle ha confermato 28 tabelle della traccia, 28 PK e 34 FK attive, zero oggetti invalidi e 63.906 righe originali. Il volume è tornato disponibile con il medesimo hash del dataset dopo l’avvio delle unità esistenti di Health. Il riavvio dell’host non è stato riprovato.
+Il sito mostra due percorsi dell’E‑R originale, con cardinalità e corrispondenze con le FK. Lo schema relazionale ricercabile è ricavato da sql/01_ddl.sql, scaricabile con gli stessi byte. Il dizionario Oracle ha confermato 28 tabelle della traccia, 28 PK e 34 FK attive, zero oggetti invalidi e 63.906 righe originali. Il volume è tornato disponibile con il medesimo hash del dataset dopo l’avvio delle unità esistenti dell’Atlante del farmaco. Il riavvio dell’host non è stato riprovato.
 
 Controllate 21 combinazioni di pagina e viewport in Chrome. A 1366 × 640 il grafico mensile e il percorso clinico E‑R entrano nella prima schermata. Sul sito pubblico sono stati riconciliati gli hash dei 12 file distribuiti. Il filtro Ematologia ha portato i pazienti attivi da 1.985 a 567 alla data di osservazione, tornando a 1.985 dopo il ripristino del filtro. Il riepilogo precompilato risponde con l’SQL e 1.985 piani attivi. Una domanda libera con il modello locale già caricato ha risposto in circa 3,8 s dopo un primo timeout del client a 25 s a modello freddo. Il collaudo non ricopre i flussi autenticati o la resa in proiezione. Evidenze in qa/pc-demo-verifica.json.
 

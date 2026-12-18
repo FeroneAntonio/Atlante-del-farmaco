@@ -1,4 +1,4 @@
-# Health: backup e prova di recupero
+# Atlante del farmaco: backup e prova di recupero
 
 Il dump Oracle da solo non recupera chiavi di cifratura, PDF clinici cifrati, codice dei worker, consenso e riferimento della voce. La copia corrente comprende un export Data Pump dello schema HEALTH a SCN consistente e un archivio runtime distinto; entrambi sono cifrati GPG AES256 prima della copia fuori host. Il segreto GPG è custodito separatamente; non è nel pacchetto del gruppo.
 
@@ -6,7 +6,7 @@ Il dump Oracle da solo non recupera chiavi di cifratura, PDF clinici cifrati, co
 
 Usare la workstation di manutenzione autorizzata, l'ambiente Python del progetto, la chiave SSH root di manutenzione e una configurazione privata locale con ORACLE_DSN e ORACLE_SYSTEM_PASSWORD. L'account SYSTEM non appartiene alla configurazione web. Controllare prima host/container/mount, spazio e inode di sorgente e destinazione. Il runtime verificato usa health-oracle, FREEPDB1, /var/lib/rowtech-health/oradata sul volume /var. Non è un installer universale per altri server.
 
-Eseguire `python scripts/recovery_drill.py --state-dir /percorso/privato/nuovo-drill`. La cartella deve essere nuova per quel tentativo; log, inventario e impronte delle tabelle restano privati. Lo script richiede l'assenza di job schedulati/DBMS_JOB, trigger DDL e database link nello schema Health prima di un restore nello stesso database. La presenza di tali oggetti richiede un'istanza di prova separata e un nuovo piano.
+Eseguire `python scripts/recovery_drill.py --state-dir /percorso/privato/nuovo-drill`. La cartella deve essere nuova per quel tentativo; log, inventario e impronte delle tabelle restano privati. Lo script richiede l'assenza di job schedulati/DBMS_JOB, trigger DDL e database link nello schema Atlante del farmaco prima di un restore nello stesso database. La presenza di tali oggetti richiede un'istanza di prova separata e un nuovo piano.
 
 Dopo una prova riuscita eseguire `python scripts/seal_health_backup.py --state-dir /stessa/directory`: verifica il report riuscito e cifra dump e runtime sul server in una nuova directory privata senza sovrascrivere copie precedenti. Il segreto GPG deve già esistere e avere una copia separata. Se la cifratura si interrompe, verificare file e processo prima di ripetere; non cancellare copie per forzare il comando.
 
@@ -16,7 +16,7 @@ La prova rifiuta oggetti invalidi, grant, autenticazione del clone e dipendenze 
 
 ## Contenuto e chiavi
 
-L'archivio runtime raccoglie configurazione Oracle e API, sorgenti API/SQL/worker, dati originali e manifest, documenti già cifrati e unità Health correnti; conserva il riferimento vocale verificato, manifest delle frasi e stato del consenso attuale. L'inventario delle dipendenze Python è incluso. Modelli e virtualenv sono dipendenze da reinstallare usando revisioni e versioni fissate, non duplicati da archiviare a ogni copia. La cache vocale è rigenerabile e non costituisce un dato clinico da recuperare.
+L'archivio runtime raccoglie configurazione Oracle e API, sorgenti API/SQL/worker, dati originali e manifest, documenti già cifrati e unità Atlante del farmaco correnti; conserva il riferimento vocale verificato, manifest delle frasi e stato del consenso attuale. L'inventario delle dipendenze Python è incluso. Modelli e virtualenv sono dipendenze da reinstallare usando revisioni e versioni fissate, non duplicati da archiviare a ogni copia. La cache vocale è rigenerabile e non costituisce un dato clinico da recuperare.
 
 Una fixture sintetica cifrata con la chiave clinica corrente consente di verificare che la chiave estratta dall'archivio sia utilizzabile. Non è una cartella clinica reale e non viene aggiunta al database. La verifica dell'archivio decifra in streaming senza estrarre configurazioni o PDF su disco. La copia off host deve coincidere negli SHA256; la copia separata del segreto deve essere disponibile e verificata senza mostrarla.
 

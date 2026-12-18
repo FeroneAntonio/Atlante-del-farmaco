@@ -1,11 +1,11 @@
-# Health · Relazione sintetica
+# Atlante del farmaco · Relazione sintetica
 
 **Gruppo Neltharion · Corso di Basi di Dati · A.A. 2026/2027**
 Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi Panariello
 
 ## 1 · Progettazione concettuale
 
-Health risponde a una domanda della traccia. Data un’indicazione terapeutica e una data di riferimento, quali strutture della Campania sono autorizzate a prescrivere il trattamento e quale atto lo documenta?
+L’Atlante del farmaco risponde a una domanda della traccia. Data un’indicazione terapeutica e una data di riferimento, quali strutture della Campania sono autorizzate a prescrivere il trattamento e quale atto lo documenta?
 
 Il modello E-R collega due percorsi. In quello regolatorio, il principio attivo ha indicazioni e confezioni. La decisione europea, la determina AIFA, la Gazzetta Ufficiale e gli atti regionali documentano gli impieghi. AUTORIZZAZIONE lega l’atto, la struttura e l’indicazione a un intervallo di validità. In quello clinico, un paziente può avere più piani. Da un piano derivano prescrizioni e visite. Una prescrizione può generare più erogazioni, ciascuna con confezione, farmacia, quantità e costo.
 

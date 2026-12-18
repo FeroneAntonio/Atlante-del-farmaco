@@ -1,4 +1,4 @@
-# Health · Copione sincronizzato con la presentazione
+# Atlante del farmaco · Copione sincronizzato con la presentazione
 
 **Appello del 17 dicembre 2026 · Gruppo Neltharion**
 Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi Panariello
@@ -14,14 +14,14 @@ Il copione segue le 14 slide di **Health - Presentazione**. La 13 chiude l’esp
 | 15:05–19:45 | Antonio | 11–13 | Assistente, accessi SQL, telefono e chiusura |
 | Domande | Alfonso o Nello | 14 | Le 28 tabelle Oracle |
 
-## Slide 1 · Health
+## Slide 1 · Atlante del farmaco
 
 **Alfonso · 0:00–0:35**
 
 - **A schermo.** Si avviano il video di copertina e la domanda. Resta sulla slide finché compare la frase completa.
 - **Cosa indicare.** Data, struttura, farmaco e indicazione. Sono i quattro termini che tornano nello schema.
 
-«Il progetto parte dalla domanda qui a schermo. Alla data che mi interessa, la mia struttura è autorizzata a prescrivere questo farmaco per questa indicazione? Per rispondere, Health collega i documenti regolatori alle autorizzazioni e al percorso dal piano del paziente all’erogazione. Vi mostriamo prima come abbiamo progettato Oracle, poi cosa vede chi usa il sito.»
+«Il progetto parte dalla domanda qui a schermo. Alla data che mi interessa, la mia struttura è autorizzata a prescrivere questo farmaco per questa indicazione? Per rispondere, L’Atlante del farmaco collega i documenti regolatori alle autorizzazioni e al percorso dal piano del paziente all’erogazione. Vi mostriamo prima come abbiamo progettato Oracle, poi cosa vede chi usa il sito.»
 
 ## Slide 2 · Che cosa chiedeva la traccia
 
@@ -126,7 +126,7 @@ Oracle risponde e FastAPI restituisce il JSON. Il JavaScript aggiorna atti e cen
 **Andrea · 13:05–15:05**
 
 - **All’apertura e clic 1.** Indica i due pazienti e le erogazioni del primo. Mostra il denominatore che porta a 100 euro e il perimetro del Direttore.
-- **Clic 2.** Segui AIC → sito farmacia → HF_GIACENZA → scheda Health. Indica data e fonte di un riscontro.
+- **Clic 2.** Segui AIC → sito farmacia → HF_GIACENZA → scheda del farmaco. Indica data e fonte di un riscontro.
 - **Solo se pronto.** Su Farmacie mostra un suggerimento di confezione e uno di comune o CAP. Torna alla slide prima di passare ad Antonio. I sorgenti nella scheda demo sono di riserva.
 
 «Qui due pazienti hanno un piano attivo. Solo il primo ha ricevuto erogazioni, da 30 e 70 euro. Per la spesa media per paziente con erogazioni il denominatore è uno, quindi la media è 100 euro. Il Direttore vede le analisi della struttura a cui è associato.
@@ -143,23 +143,23 @@ In Farmacie seleziono un AIC. Il monitor cerca riscontri sui siti delle farmacie
 
 «Chiedo quanti atti regionali sono stati emanati il giorno 12 settembre 2024. Le regole riconoscono la domanda e passano la data alla vista V_ATTI_REGIONALI_GIORNO. Oracle restituisce sei atti. Nella risposta posso aprire la query e il risultato. Il modello non interviene in questo caso.
 
-Per una domanda non riconosciuta, Qwen3 4B con Ollama può proporre un’azione con campi strutturati. Il backend la valida e sceglie una query già scritta. Whisper trascrive la dettatura. Se un nome è ambiguo, Health può suggerire ivosidenib e aspettare la conferma.
+Per una domanda non riconosciuta, Qwen3 4B con Ollama può proporre un’azione con campi strutturati. Il backend la valida e sceglie una query già scritta. Whisper trascrive la dettatura. Se un nome è ambiguo, Atlante del farmaco può suggerire ivosidenib e aspettare la conferma.
 
 In basso c’è una SELECT scritta dall’utente. Il profilo base viene bloccato. Andrea può vedere l’anteprima con il suo profilo Direttore verificato. Dopo la conferma la query viene eseguita in sola lettura e l’esito appare in tabella.»
 
-## Slide 12 · Health al telefono
+## Slide 12 · Atlante del farmaco al telefono
 
 **Antonio · 17:30–19:20**
 
-- **All’apertura.** Segui la catena dal numero di Health fino alla voce Luca.
+- **All’apertura.** Segui la catena dal numero dell’Atlante del farmaco fino alla voce Luca.
 - **Clic 1.** Leggi la domanda. Se chiamate dal vivo, aspetta il saluto e dilla una volta.
 - **Clic 2 e 3.** Mostra data ISO e zero centri, quindi indica che cosa misurano i due tempi. Se la chiamata non parte, usa questi stessi riquadri.
 
-«Twilio trascrive la domanda e la invia a Health con un webhook firmato. Le regole ricavano i parametri e interroghiamo le fonti pubbliche del sito. La voce Luca di ElevenLabs legge il risultato.
+«Twilio trascrive la domanda e la invia all’Atlante del farmaco con un webhook firmato. Le regole ricavano i parametri e interroghiamo le fonti pubbliche del sito. La voce Luca di ElevenLabs legge il risultato.
 
 Quali centri erano autorizzati per ivosidenib il primo gennaio duemila ventiquattro?
 
-Nel collaudo la trascrizione aveva capito la data. Abbiamo corretto il parser per riconoscere ordinale e formulazione al passato. Oracle ha restituito zero centri documentati per il primo gennaio 2024. I 235 millisecondi riguardano il webhook e i 356 lo scaricamento dell’audio nella prova HTTPS. Il tempo udito comprende anche fine frase, trascrizione e riproduzione. Health non conserva audio, trascrizione o numero del chiamante. Il portale protegge l’accesso ai fascicoli con login e permessi.»
+Nel collaudo la trascrizione aveva capito la data. Abbiamo corretto il parser per riconoscere ordinale e formulazione al passato. Oracle ha restituito zero centri documentati per il primo gennaio 2024. I 235 millisecondi riguardano il webhook e i 356 lo scaricamento dell’audio nella prova HTTPS. Il tempo udito comprende anche fine frase, trascrizione e riproduzione. Atlante del farmaco non conserva audio, trascrizione o numero del chiamante. Il portale protegge l’accesso ai fascicoli con login e permessi.»
 
 ## Slide 13 · Una base di dati ricostruibile
 
@@ -194,7 +194,7 @@ WHERE giorno = '2024-09-12'
 - **Chiamata.** «Quali centri erano autorizzati per ivosidenib il primo gennaio duemila ventiquattro?» Tenere pronti il filtro 2024-01-01 e il risultato di zero centri documentati.
 - **Se la rete tarda.** Mostrare l’E-R, il PDF dell’atto, la schermata del filtro, una copia dell’anteprima SQL e la scheda della chiamata.
 
-- **Sorgenti del monitor Farmacie.** [Worker](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_worker.py#L43) · [Accesso Oracle](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_store.py#L71) · [HF_GIACENZA e package](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/sql/extra/11_pharmacies.sql#L40) · [API e link CercaFarmaco](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacies.py#L155).
+- **Sorgenti del monitor Farmacie.** [Worker](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/pharmacy_worker.py#L43) · [Accesso Oracle](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/pharmacy_store.py#L71) · [HF_GIACENZA e package](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/sql/extra/11_pharmacies.sql#L40) · [API e link CercaFarmaco](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/pharmacies.py#L155).
 
 ## Versione breve · circa 9 minuti
 
@@ -206,7 +206,7 @@ WHERE giorno = '2024-09-12'
 
 ## Giro completo da saper raccontare tutti · circa un minuto
 
-«Health nasce dalla traccia sui farmaci innovativi. Oracle collega gli atti europei, AIFA e regionali alle autorizzazioni valide per struttura, indicazione e data, e da lì ai piani, alle prescrizioni e alle erogazioni. Abbiamo progettato l’E-R, lo schema relazionale e il DDL, poi abbiamo integrato i 17 CSV in Python conservando provenienza e anomalie. Il package e i trigger applicano le regole, per esempio rifiutano una prescrizione con piano scaduto. Una guardia serializza le scritture critiche. Le query alimentano le dashboard di spesa, attività, conformità e recepimento. Abbiamo confrontato i risultati prima e dopo la revisione SQL e verificato il ripristino di una copia Oracle. La replica periodica è una strategia documentata. Con l’assistente e la voce abbiamo aggiunto altre modalità di accesso ai dati. Il catalogo specialistico distingue prescrizione, ritiro e giacenza. Al telefono il server traduce la frase in una ricerca sulle stesse fonti pubbliche, come nel caso di una data pronunciata per ivosidenib.»
+«L’Atlante del farmaco nasce dalla traccia sui farmaci innovativi. Oracle collega gli atti europei, AIFA e regionali alle autorizzazioni valide per struttura, indicazione e data, e da lì ai piani, alle prescrizioni e alle erogazioni. Abbiamo progettato l’E-R, lo schema relazionale e il DDL, poi abbiamo integrato i 17 CSV in Python conservando provenienza e anomalie. Il package e i trigger applicano le regole, per esempio rifiutano una prescrizione con piano scaduto. Una guardia serializza le scritture critiche. Le query alimentano le dashboard di spesa, attività, conformità e recepimento. Abbiamo confrontato i risultati prima e dopo la revisione SQL e verificato il ripristino di una copia Oracle. La replica periodica è una strategia documentata. Con l’assistente e la voce abbiamo aggiunto altre modalità di accesso ai dati. Il catalogo specialistico distingue prescrizione, ritiro e giacenza. Al telefono il server traduce la frase in una ricerca sulle stesse fonti pubbliche, come nel caso di una data pronunciata per ivosidenib.»
 
 ## Domande da fare a turno prima dell’orale
 
@@ -234,7 +234,7 @@ WHERE giorno = '2024-09-12'
 | Come distinguete conformità e accesso al registro? | Si verifica se il percorso rispetta date e ruoli previsti. L’abilitazione a un registro AIFA e l’autorizzazione regionale provengono da fonti diverse. L’intersezione ha senso solo con data, sede e indicazione confrontabili. |
 | Perché la seconda domanda telefonica falliva? | Twilio aveva trascritto correttamente la data. Il backend non riconosceva ordinale e domanda al passato. Dopo la normalizzazione a 2024-01-01, la callback usa la query Oracle per quella data. |
 | Perché preparare l’audio se il database è interrogato al momento? | SQL e letture del catalogo producono il testo corrente. La cache lavora sul testo da pronunciare. Se il risultato cambia, cambia anche la chiave della clip. |
-| Cosa può dire il telefono e chi tratta la voce? | Il canale offre le ricerche pubbliche del sito in forma breve. Twilio riceve il parlato e trascrive. Health elabora la domanda senza persistere audio, trascrizione o numero, ElevenLabs riceve il testo pubblico da leggere. |
+| Cosa può dire il telefono e chi tratta la voce? | Il canale offre le ricerche pubbliche del sito in forma breve. Twilio riceve il parlato e trascrive. L’Atlante del farmaco elabora la domanda senza persistere audio, trascrizione o numero, ElevenLabs riceve il testo pubblico da leggere. |
 | Che cosa misurano i 235 e i 356 millisecondi? | Webhook e download audio in una prova firmata dopo la correzione. Il tempo percepito comprende anche fine frase, trascrizione e riproduzione. |
 | Come funziona il suggerimento per un nome mal trascritto? | La correzione è proposta se trova supporto nel catalogo. L’utente la conferma. Un principio valido con zero centri alla data richiesta resta un esito della ricerca. |
 

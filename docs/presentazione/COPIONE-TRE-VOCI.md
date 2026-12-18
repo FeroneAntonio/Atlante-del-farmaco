@@ -1,4 +1,4 @@
-# Health · Copione per l’orale a tre voci
+# Atlante del farmaco · Copione per l’orale a tre voci
 
 **Durata di prova** · circa 14 minuti, con un solo scambio dimostrativo al telefono. Le voci A, B e C indicano i turni. Tutti studiano il copione intero e la mappa in fondo.
 
@@ -70,21 +70,21 @@ Abbiamo esteso la consultazione anche alle confezioni specialistiche. La fotogra
 
 ## 6. Demo telefonica, privacy e chiusura · Voce A · 11:45–14:00
 
-*[Slide 12. Aprire Chiama Health dalla Home se la linea è pronta. Alla fine del saluto dire per intero la domanda della demo. Tenere pronta la slide di riserva con trascrizione, data e risposta.]*
+*[Slide 12. Aprire Chiama l’Atlante del farmaco dalla Home se la linea è pronta. Alla fine del saluto dire per intero la domanda della demo. Tenere pronta la slide di riserva con trascrizione, data e risposta.]*
 
-«Quando chiamo Health posso consultare le informazioni pubbliche del sito. Uso lo stesso archivio Oracle delle autorizzazioni e le stesse fonti pubbliche per confezioni, farmacie, sportelli, strutture, atti e studi. Dopo il saluto parlo direttamente. Il server riceve da Twilio la trascrizione attraverso un webhook firmato e seleziona la ricerca. Per le domande che le regole non riconoscono esiste un fallback locale.
+«Quando chiamo l’Atlante del farmaco posso consultare le informazioni pubbliche del sito. Uso lo stesso archivio Oracle delle autorizzazioni e le stesse fonti pubbliche per confezioni, farmacie, sportelli, strutture, atti e studi. Dopo il saluto parlo direttamente. Il server riceve da Twilio la trascrizione attraverso un webhook firmato e seleziona la ricerca. Per le domande che le regole non riconoscono esiste un fallback locale.
 
 Quali centri erano autorizzati per ivosidenib il primo gennaio duemila ventiquattro?
 
-Nella prova reale la trascrizione aveva capito la data. Il problema era nel nostro parser, che non riconosceva l’ordinale e la frase al passato. Dopo la correzione normalizziamo la data a 2024-01-01. Il risultato atteso è “Per ivosidenib non risultano centri autorizzati nei dati di Health al 1 gennaio 2024”. I 235 millisecondi della callback e i 356 dello scaricamento sono misure di un collaudo HTTPS successivo. Il tempo che percepiamo comprende anche trascrizione, fine frase, rete e riproduzione.
+Nella prova reale la trascrizione aveva capito la data. Il problema era nel nostro parser, che non riconosceva l’ordinale e la frase al passato. Dopo la correzione normalizziamo la data a 2024-01-01. Il risultato atteso è “Per ivosidenib non risultano centri autorizzati nei dati dell’Atlante del farmaco al 1 gennaio 2024”. I 235 millisecondi della callback e i 356 dello scaricamento sono misure di un collaudo HTTPS successivo. Il tempo che percepiamo comprende anche trascrizione, fine frase, rete e riproduzione.
 
-Per il parlato usiamo Luca di ElevenLabs. Il saluto, la domanda di seguito e alcune risposte sono già pronti. Il server calcola comunque il risultato prima di riusare l’audio corrispondente. Dopo la risposta possiamo fare un’altra domanda, fino a tre turni totali. Health offre in chiamata la consultazione pubblica e lascia i fascicoli al portale con login e permessi. Twilio tratta il parlato per trascriverlo e Health non conserva audio, trascrizioni o il numero del chiamante. Il sintetizzatore riceve il testo pubblico da pronunciare.
+Per il parlato usiamo Luca di ElevenLabs. Il saluto, la domanda di seguito e alcune risposte sono già pronti. Il server calcola comunque il risultato prima di riusare l’audio corrispondente. Dopo la risposta possiamo fare un’altra domanda, fino a tre turni totali. Atlante del farmaco offre in chiamata la consultazione pubblica e lascia i fascicoli al portale con login e permessi. Twilio tratta il parlato per trascriverlo e Atlante del farmaco non conserva audio, trascrizioni o il numero del chiamante. Il sintetizzatore riceve il testo pubblico da pronunciare.
 
 Il risultato del progetto è una base di dati ricostruibile. Possiamo partire da una domanda su una struttura e una data, risalire al documento, spiegare il controllo che vale quando si scrive e mostrare la stessa informazione in dashboard, chat o al telefono. Nella consegna ci sono gli script SQL, il codice delle dashboard e la relazione con i piani e le verifiche.»
 
 ## Giro completo da saper raccontare tutti · circa un minuto
 
-«Health nasce dalla traccia sui farmaci innovativi. Oracle collega gli atti europei, AIFA e regionali alle autorizzazioni valide per struttura, indicazione e data, e da lì ai piani, alle prescrizioni e alle erogazioni. Abbiamo progettato l’E-R, lo schema relazionale e il DDL, poi abbiamo integrato i 17 CSV in Python conservando provenienza e anomalie. Il package e i trigger applicano le regole, per esempio rifiutano una prescrizione con piano scaduto. Una guardia serializza le scritture critiche. Le query alimentano le dashboard di spesa, attività, conformità e recepimento. Abbiamo confrontato i risultati prima e dopo la revisione SQL e verificato il ripristino di una copia Oracle. La replica periodica è una strategia documentata. Con l’assistente e la voce abbiamo aggiunto altre modalità di accesso ai dati. Il catalogo specialistico distingue prescrizione, ritiro e giacenza. Al telefono il server traduce la frase in una ricerca sulle stesse fonti pubbliche, come nel caso di una data pronunciata per ivosidenib.»
+«L’Atlante del farmaco nasce dalla traccia sui farmaci innovativi. Oracle collega gli atti europei, AIFA e regionali alle autorizzazioni valide per struttura, indicazione e data, e da lì ai piani, alle prescrizioni e alle erogazioni. Abbiamo progettato l’E-R, lo schema relazionale e il DDL, poi abbiamo integrato i 17 CSV in Python conservando provenienza e anomalie. Il package e i trigger applicano le regole, per esempio rifiutano una prescrizione con piano scaduto. Una guardia serializza le scritture critiche. Le query alimentano le dashboard di spesa, attività, conformità e recepimento. Abbiamo confrontato i risultati prima e dopo la revisione SQL e verificato il ripristino di una copia Oracle. La replica periodica è una strategia documentata. Con l’assistente e la voce abbiamo aggiunto altre modalità di accesso ai dati. Il catalogo specialistico distingue prescrizione, ritiro e giacenza. Al telefono il server traduce la frase in una ricerca sulle stesse fonti pubbliche, come nel caso di una data pronunciata per ivosidenib.»
 
 ## Domande da fare a turno prima dell’orale
 
@@ -112,7 +112,7 @@ Il risultato del progetto è una base di dati ricostruibile. Possiamo partire da
 | Come distinguete conformità e accesso al registro? | Si verifica se il percorso rispetta date e ruoli previsti. L’abilitazione a un registro AIFA e l’autorizzazione regionale provengono da fonti diverse. L’intersezione ha senso solo con data, sede e indicazione confrontabili. |
 | Perché la seconda domanda telefonica falliva? | Twilio aveva trascritto correttamente la data. Il backend non riconosceva ordinale e domanda al passato. Dopo la normalizzazione a 2024-01-01, la callback usa la query Oracle per quella data. |
 | Perché preparare l’audio se il database è interrogato al momento? | SQL e letture del catalogo producono il testo corrente. La cache lavora sul testo da pronunciare. Se il risultato cambia, cambia anche la chiave della clip. |
-| Cosa può dire il telefono e chi tratta la voce? | Il canale offre le ricerche pubbliche del sito in forma breve. Twilio riceve il parlato e trascrive. Health elabora la domanda senza persistere audio, trascrizione o numero, ElevenLabs riceve il testo pubblico da leggere. |
+| Cosa può dire il telefono e chi tratta la voce? | Il canale offre le ricerche pubbliche del sito in forma breve. Twilio riceve il parlato e trascrive. L’Atlante del farmaco elabora la domanda senza persistere audio, trascrizione o numero, ElevenLabs riceve il testo pubblico da leggere. |
 | Che cosa misurano i 235 e i 356 millisecondi? | Webhook e download audio in una prova firmata dopo la correzione. Il tempo percepito comprende anche fine frase, trascrizione e riproduzione. |
 | Come funziona il suggerimento per un nome mal trascritto? | La correzione è proposta se trova supporto nel catalogo. L’utente la conferma. Un principio valido con zero centri alla data richiesta resta un esito della ricerca. |
 

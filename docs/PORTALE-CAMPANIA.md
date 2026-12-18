@@ -1,4 +1,4 @@
-# Health Campania · navigazione e accessi
+# Atlante del farmaco in Campania · navigazione e accessi
 
 ## Progetto universitario
 
@@ -16,7 +16,7 @@ La ricerca include 160.038 confezioni autorizzate nell’[Anagrafica Farmaci AIF
 
 In produzione Oracle conserva le sedi in `HF_SEDE`, le confezioni in `HF_AIC`, le fonti in `HF_FONTE`, l’ultimo esito con orario e scadenza in `HF_GIACENZA` e le ricerche in corso in `HF_RICERCA`. Le ricerche e le giacenze hanno chiave composta da AIC e fonte. I package `HF_MONITOR` e `HF_RICERCHE` permettono al servizio di riservare e registrare soltanto queste verifiche. La migrazione si esegue con `python scripts/install_pharmacies.py`. L’opzione `--solo-fonti` aggiorna fonti e schede su un catalogo Oracle già caricato. In sviluppo si può usare Oracle con `HEALTH_PHARMACY_DATABASE=1`.
 
-Per conoscere nuovi AIC, Health usa i collegamenti della [sitemap Apoteca Natura](https://ordinaprodotti.apotecanatura.it/sitemap.xml) che corrispondono alle denominazioni AIFA. Lo script `scripts/index_pharmacy_links.py sitemap-*.xml` ricostruisce l’indice dei candidati. Quando si cerca un AIC, il servizio riserva in Oracle le verifiche per le sedi senza una scheda associata. L’associazione richiede la corrispondenza del codice stampato e dell’indirizzo pubblicato. Solo la dicitura di disponibilità immediata produce un risultato sulla mappa. L’indice conserva collegamenti e può proporre più schede per una denominazione. Il codice si conferma sempre sulla singola scheda.
+Per conoscere nuovi AIC, Atlante del farmaco usa i collegamenti della [sitemap Apoteca Natura](https://ordinaprodotti.apotecanatura.it/sitemap.xml) che corrispondono alle denominazioni AIFA. Lo script `scripts/index_pharmacy_links.py sitemap-*.xml` ricostruisce l’indice dei candidati. Quando si cerca un AIC, il servizio riserva in Oracle le verifiche per le sedi senza una scheda associata. L’associazione richiede la corrispondenza del codice stampato e dell’indirizzo pubblicato. Solo la dicitura di disponibilità immediata produce un risultato sulla mappa. L’indice conserva collegamenti e può proporre più schede per una denominazione. Il codice si conferma sempre sulla singola scheda.
 
 Il servizio rinnova periodicamente gli esiti delle confezioni consultate negli ultimi trenta minuti, anche dopo la chiusura della pagina. Un esito vale cinque minuti e le richieste verso la stessa sede sono distanziate di almeno dodici secondi. La mappa ordina i riscontri ancora validi per distanza in linea d’aria. L’esito corrente conserva anche i casi differiti o da verificare. Le fonti senza una giacenza pubblica per AIC restano consultabili come collegamenti. Per sincronizzare interi inventari delle farmacie occorre un feed utilizzabile del fornitore.
 
@@ -38,4 +38,4 @@ Nell’area personale, Utente e Paziente trovano la scheda **Farmacie e ricerche
 
 Gli accessi dimostrativi sono distinti dai profili ordinari. Il medico usa un caso simulato, il paziente vede il proprio profilo sintetico in sola lettura, il farmacista consulta le fonti e il direttore vede gli aggregati della struttura assegnata. Il sistemista esegue un’esercitazione in memoria su una riga di esempio.
 
-Per installare il nuovo schema del portale seguire `README.md`. `scripts/director_setup.py` aggiorna anche una precedente installazione di Health. `scripts/relational_update.py` applica le chiavi composte dopo aver verificato la coerenza dei dati storici. Nella modalità locale del corso, `HEALTH_COURSE_LOCAL_ANALYTICS=1` abilita la dashboard su loopback per collaudare un’installazione Oracle senza portale. In produzione l’opzione è ignorata.
+Per installare il nuovo schema del portale seguire `README.md`. `scripts/director_setup.py` aggiorna anche una precedente installazione dell’Atlante del farmaco. `scripts/relational_update.py` applica le chiavi composte dopo aver verificato la coerenza dei dati storici. Nella modalità locale del corso, `HEALTH_COURSE_LOCAL_ANALYTICS=1` abilita la dashboard su loopback per collaudare un’installazione Oracle senza portale. In produzione l’opzione è ignorata.

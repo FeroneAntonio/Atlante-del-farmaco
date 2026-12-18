@@ -1,11 +1,11 @@
-# Servizi documentali Health
+# Servizi documentali Atlante del farmaco
 
-Questa cartella descrive la configurazione effettiva del server Health del 12 novembre 2026. Le unità contengono percorsi e utenze del sito web117: sono riferimenti da adattare a una nuova istanza, non un installer da eseguire alla cieca. Il corso può essere ricostruito senza questi servizi; il loro uso è obbligatorio per gli upload con APP_ENV=production.
+Questa cartella descrive la configurazione effettiva del server Atlante del farmaco del 12 novembre 2026. Le unità contengono percorsi e utenze del sito web117: sono riferimenti da adattare a una nuova istanza, non un installer da eseguire alla cieca. Il corso può essere ricostruito senza questi servizi; il loro uso è obbligatorio per gli upload con APP_ENV=production.
 
 ## Percorso della richiesta
 
 1. L’API verifica sessione, CSRF, ruolo paziente, dimensione e prefisso PDF.
-2. Lo scanner Health riceve i byte sul socket privato INSTREAM. VERSION deve attestare firme caricate da non più di 72 ore; errori, scanner assente o firme obsolete producono 503 e nessun archivio.
+2. Lo scanner Atlante del farmaco riceve i byte sul socket privato INSTREAM. VERSION deve attestare firme caricate da non più di 72 ore; errori, scanner assente o firme obsolete producono 503 e nessun archivio.
 3. Il worker PDF riceve soltanto byte su un secondo socket privato. È un processo con identità distinta e senza rete, credenziali DB o chiavi API. Avvia un figlio con limiti e rifiuta PDF con password, oltre 100 pagine, contenuti attivi, allegati e collegamenti non consentiti.
 4. Solo dopo entrambi i controlli l’API cifra i byte originali e inserisce metadati e audit in Oracle. Il PDF non viene riscritto: la prova del download confronta i byte originali.
 
@@ -17,9 +17,9 @@ Immagine ufficiale fissata: docker.io/clamav/clamav@sha256:64ca916618842ba469ef3
 
 Il container scanner usa UID/GID del sito, rete disabilitata, root in sola lettura, capability eliminate, no-new-privileges, massimo 4 GB RAM e una CPU. Monta soltanto database firme in lettura, configurazione in lettura e directory del proprio socket in scrittura. Socket 0600 e directory 0700. Nessuna porta host pubblicata.
 
-Il downloader è un container distinto con massimo 3 GB e mezza CPU, rete per gli aggiornamenti, database firme in scrittura e notifica al solo scanner Health. Nessun mount di documenti, app.env o posta. Dodici controlli programmati al giorno; il collaudo della freschezza usa la versione effettivamente caricata dallo scanner, non il solo timestamp del file.
+Il downloader è un container distinto con massimo 3 GB e mezza CPU, rete per gli aggiornamenti, database firme in scrittura e notifica al solo scanner Atlante del farmaco. Nessun mount di documenti, app.env o posta. Dodici controlli programmati al giorno; il collaudo della freschezza usa la versione effettivamente caricata dallo scanner, non il solo timestamp del file.
 
-Nomi effettivi: container-health-av.service e container-health-av-updater.service. Le unità sono dedicate a Health, separate dallo scanner di posta. Prima di modificare runtime o immagine: verificare spazio su / e /var, copiare configurazione e unità in area privata, aggiornare unicamente questi servizi, provare documento innocuo e controllo antivirus standard, verificare aggiornamento firme e servizi del sito. Non distribuire i campioni di controllo nel pacchetto del gruppo.
+Nomi effettivi: container-health-av.service e container-health-av-updater.service. Le unità sono dedicate all’Atlante del farmaco, separate dallo scanner di posta. Prima di modificare runtime o immagine: verificare spazio su / e /var, copiare configurazione e unità in area privata, aggiornare unicamente questi servizi, provare documento innocuo e controllo antivirus standard, verificare aggiornamento firme e servizi del sito. Non distribuire i campioni di controllo nel pacchetto del gruppo.
 
 ## Worker PDF
 
@@ -48,7 +48,7 @@ L’unità health-api.service consente scrittura soltanto in private/clinical; c
 
 Backup applicativo prima di questo rilascio: private/release-backups/pdf-20261112T013425Z/app-before.tar.gz. Backup unità API: /var/lib/rowtech-health/unit-backups/20261112T013522Z/health-api.service. Entrambi sono operativi e privati: non inserirli nel pacchetto del corso perché contengono configurazioni sensibili.
 
-Per ripristinare, verificare gli archivi e il target, fermare soltanto l’API Health, ripristinare i soli file dell’app e la sua configurazione con l’utente del sito, ripristinare l’unità API dedicata come operazione infrastrutturale, daemon-reload e riavvio Health. Ricollaudare readiness, login, voce e documenti. Non rimettere un percorso upload meno protetto in esercizio con dati reali: se non è disponibile il percorso sicuro, disabilitare gli upload e mostrare indisponibilità.
+Per ripristinare, verificare gli archivi e il target, fermare soltanto l’API Atlante del farmaco, ripristinare i soli file dell’app e la sua configurazione con l’utente del sito, ripristinare l’unità API dedicata come operazione infrastrutturale, daemon-reload e riavvio Atlante del farmaco. Ricollaudare readiness, login, voce e documenti. Non rimettere un percorso upload meno protetto in esercizio con dati reali: se non è disponibile il percorso sicuro, disabilitare gli upload e mostrare indisponibilità.
 
 Il worker si arresta con health-pdf.service e il suo socket con health-pdf.socket. Fermare lo scanner rende gli upload indisponibili. Nessuna di queste azioni deve modificare servizi di posta, Apache globale o altri siti.
 

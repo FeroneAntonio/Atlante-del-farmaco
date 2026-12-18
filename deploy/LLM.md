@@ -1,4 +1,4 @@
-# Modello testuale Health: gateway privato
+# Modello testuale dell’Atlante del farmaco: gateway privato
 
 Configurazione dedicata al sito web117, 12 novembre 2026. Questo servizio serve l’assistente a intenti e l’analista SQL. La voce usa un worker diverso, descritto in VOICE.md. Le definizioni sono riferimenti operativi da adattare, non un installer universale.
 

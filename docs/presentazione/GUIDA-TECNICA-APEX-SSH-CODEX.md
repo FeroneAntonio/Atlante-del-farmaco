@@ -1,15 +1,15 @@
-# Health · Oracle, APEX, SSH e Codex
+# Atlante del farmaco · Oracle, APEX, SSH e Codex
 
 ## La risposta da saper dare in 45 secondi
 
-> La base dati di Health è Oracle Database. Abbiamo progettato lo schema E‑R, l’abbiamo tradotto in tabelle, vincoli e indici Oracle e abbiamo scritto SQL e PL/SQL per controllare le operazioni. Il sito è un’applicazione web con HTML, CSS e JavaScript, servita da Apache e collegata a un backend Python con FastAPI. Python interroga Oracle via python-oracledb. Non abbiamo usato Oracle APEX per costruire il sito. SSH ci ha dato accesso al server per pubblicare i file o lanciare strumenti di manutenzione. Oracle esegue le istruzioni che creano oggetti o modificano righe. Abbiamo usato Codex per assisterci con codice, comandi, rilascio e verifiche. Per l’assistente di Health abbiamo integrato un modello preaddestrato.
+> La base dati dell’Atlante del farmaco è Oracle Database. Abbiamo progettato lo schema E‑R, l’abbiamo tradotto in tabelle, vincoli e indici Oracle e abbiamo scritto SQL e PL/SQL per controllare le operazioni. Il sito è un’applicazione web con HTML, CSS e JavaScript, servita da Apache e collegata a un backend Python con FastAPI. Python interroga Oracle via python-oracledb. Non abbiamo usato Oracle APEX per costruire il sito. SSH ci ha dato accesso al server per pubblicare i file o lanciare strumenti di manutenzione. Oracle esegue le istruzioni che creano oggetti o modificano righe. Abbiamo usato Codex per assisterci con codice, comandi, rilascio e verifiche. Per l’assistente dell’Atlante del farmaco abbiamo integrato un modello preaddestrato.
 
 ## 1. Quale tecnologia fa cosa?
 
-| Termine | La sua funzione | Esempio in Health |
+| Termine | La sua funzione | Esempio nell’Atlante del farmaco |
 |---|---|---|
 | Oracle Database | Motore relazionale. Conserva tabelle, applica vincoli, gestisce transazioni ed esegue SQL e PL/SQL | Gestisce autorizzazioni, piani, prescrizioni ed erogazioni |
-| Oracle APEX | Piattaforma Oracle per costruire applicazioni web in modalità low-code | Health usa HTML/CSS/JavaScript e FastAPI per le pagine e la dashboard. La traccia richiede Oracle e la consegna di codice o export delle dashboard |
+| Oracle APEX | Piattaforma Oracle per costruire applicazioni web in modalità low-code | Atlante del farmaco usa HTML/CSS/JavaScript e FastAPI per le pagine e la dashboard. La traccia richiede Oracle e la consegna di codice o export delle dashboard |
 | E‑R | Modello concettuale, con entità, relazioni, attributi e cardinalità | Un paziente può avere più piani. Ogni piano appartiene a un paziente |
 | DDL e DML | Istruzioni SQL per la struttura e per le righe | Il DDL crea PIANO. Il caricatore esegue DML per inserirvi i dati elaborati |
 | PL/SQL | Linguaggio procedurale eseguito da Oracle | Il package HEALTH_RULES e i trigger applicano regole che coinvolgono più date o tabelle |
@@ -19,7 +19,7 @@
 | SSH | Accesso remoto alla shell del server per eseguire comandi autorizzati | Copiare un file del sito, controllare un servizio o lanciare uno script Python sul server |
 | Git, GitHub e Codex | Git versiona i file, GitHub ospita la repo, Codex assiste nello sviluppo e può usare strumenti autorizzati | Una modifica SQL può essere versionata prima di essere applicata a un database |
 
-Riferimenti: [traccia originale](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/docs/traccia-originale.pdf), [README](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati), [Oracle APEX](https://docs.oracle.com/en/database/oracle/apex/26.2/htmdb/understanding-oracle-apex.html), [esecuzione SQL con il driver](https://python-oracledb.readthedocs.io/en/latest/user_guide/sql_execution.html).
+Riferimenti: [traccia originale](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/docs/traccia-originale.pdf), [README](https://github.com/FeroneAntonio/Atlante-del-farmaco), [Oracle APEX](https://docs.oracle.com/en/database/oracle/apex/26.2/htmdb/understanding-oracle-apex.html), [esecuzione SQL con il driver](https://python-oracledb.readthedocs.io/en/latest/user_guide/sql_execution.html).
 
 ## 2. Cosa avviene quando apro una pagina?
 
@@ -37,7 +37,7 @@ flowchart LR
 3. Il backend usa il codice dell’indicazione per individuare il principio e interrogare le evidenze europee, italiane e regionali. Oracle esegue le query. I valori della richiesta passano come parametri separati dall’istruzione SQL.
 4. Python classifica i riscontri, deduplica i codici struttura pertinenti e prepara il JSON. JavaScript usa quei dati per aggiornare la pagina.
 
-Codice: [route FastAPI](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/main.py), [logica del percorso](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/medicine_path.py), [driver nell’app](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/db.py), [frontend](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/static/percorsi.js).
+Codice: [route FastAPI](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/main.py), [logica del percorso](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/medicine_path.py), [driver nell’app](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/db.py), [frontend](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/static/percorsi.js).
 
 ## 3. Come abbiamo creato e popolato la base dati?
 
@@ -66,7 +66,7 @@ python scripts/manage.py verify
 
 **Esempio da dire al professore.** «Per creare la tabella PIANO abbiamo scritto il DDL. Il runner Python ha aperto una sessione via python-oracledb, ha passato lo statement al cursore e Oracle ha creato l’oggetto. Per popolarla, il caricatore ha letto i CSV e inserito le righe con bind ed executemany. Ciò che cambia il database è l’esecuzione di quelle istruzioni sulla connessione Oracle.»
 
-Fonti: [runner](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/scripts/manage.py), [DDL](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/sql/01_ddl.sql), [caricatore](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/import_data.py), [setup utenti](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/scripts/setup.py).
+Fonti: [runner](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/scripts/manage.py), [DDL](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/sql/01_ddl.sql), [caricatore](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/import_data.py), [setup utenti](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/scripts/setup.py).
 
 ## 4. Che cosa abbiamo fatto entrando in SSH?
 
@@ -89,13 +89,13 @@ Dire «abbiamo modificato il database in SSH» lascia fuori il passaggio decisiv
 - **curl** e richieste HTTPS in Python per collaudare pagine, redirect, API e risultati. **python -m pytest** per le prove locali. «Il processo è attivo» e «la funzione restituisce il risultato atteso» sono verifiche differenti.
 - **git add**, **git commit** e **git push origin main** per versionare e pubblicare i materiali della repo. L’installazione del codice sul server e la migrazione Oracle hanno i propri passaggi.
 
-Fonti: [rilascio e servizi](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/tree/main/deploy), [riscontri del 12 dicembre](VERIFICA-2026-12-12.md), [lettura degli sportelli](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/pharmacy_pickup.py), [importazione del catalogo AIFA in Oracle](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/scripts/install_catalogo_farmaci.py).
+Fonti: [rilascio e servizi](https://github.com/FeroneAntonio/Atlante-del-farmaco/tree/main/deploy), [riscontri del 12 dicembre](VERIFICA-2026-12-12.md), [lettura degli sportelli](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/pharmacy_pickup.py), [importazione del catalogo AIFA in Oracle](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/scripts/install_catalogo_farmaci.py).
 
 ## 5. Che cosa abbiamo fatto con Codex e con l’LLM?
 
 **Codex** è lo strumento che ci ha assistito durante il lavoro. Può leggere il repository, proporre modifiche, eseguire comandi autorizzati sul terminale e aiutarci a collaudare. Per l’orale mostrare il file, il comando che lo usa, il risultato e il controllo. Se un comando è documentato come istruzione di installazione, presentarlo come procedura di ricostruzione. Attribuire al gruppo le scelte e i contributi effettivi.
 
-**Qwen3 4B** è il modello testuale integrato in Health, eseguito tramite Ollama. Il gruppo ha realizzato l’integrazione applicativa: configurazione del runtime, gateway, prompt, schema JSON dell’azione, regole deterministiche, permessi, query, interfaccia e test. I CSV sono fonti importate in Oracle. Non sono stati usati per addestrare o fare fine-tuning del modello. Dire **«abbiamo configurato e integrato l’assistente»**.
+**Qwen3 4B** è il modello testuale integrato nell’Atlante del farmaco, eseguito tramite Ollama. Il gruppo ha realizzato l’integrazione applicativa: configurazione del runtime, gateway, prompt, schema JSON dell’azione, regole deterministiche, permessi, query, interfaccia e test. I CSV sono fonti importate in Oracle. Non sono stati usati per addestrare o fare fine-tuning del modello. Dire **«abbiamo configurato e integrato l’assistente»**.
 
 - Sulle **domande riconosciute**, Python normalizza il testo, applica una regola, ricava eventuali filtri temporali e usa SQL predefinito. Il risultato viene riletto in Oracle. L’API indica **catalogo_locale**.
 - Sulle **domande libere**, il modello locale propone un’azione JSON tipizzata, per esempio intenzione, principio, date e raggruppamento. L’applicazione valida l’azione, applica i permessi e sceglie la query. Il fallback esterno è un’opzione separata e soggetta a consenso e limiti.
@@ -106,7 +106,7 @@ Fonti: [rilascio e servizi](https://github.com/FeroneAntonio/Health-progetto-di-
 
 `python -m pytest -q tests/test_quick_catalog.py tests/test_assistant.py` verifica il percorso rapido, il rispetto dei filtri e la compatibilità con quello libero. In produzione, dopo il rilascio, abbiamo interrogato `POST /api/assistant/ask` via HTTPS con fallback disabilitato e verificato provider, data, SQL e numero di righe. Le quattro prove del 12 dicembre hanno restituito il percorso deterministico. Per spiegare la prestazione si cita il tempo della richiesta completa e il fatto che il modello è stato saltato, senza dedurre un benchmark Qwen da quei campioni.
 
-Fonti: [assistente](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/assistant.py), [analista](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/health/analyst.py), [modello e gateway](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/deploy/LLM.md), [voce](https://github.com/FeroneAntonio/Health-progetto-di-basi-di-dati/blob/main/deploy/VOICE.md).
+Fonti: [assistente](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/assistant.py), [analista](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/health/analyst.py), [modello e gateway](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/deploy/LLM.md), [voce](https://github.com/FeroneAntonio/Atlante-del-farmaco/blob/main/deploy/VOICE.md).
 
 ## 6. Mini prova d’orale
 

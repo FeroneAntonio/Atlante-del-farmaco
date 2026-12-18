@@ -1,4 +1,4 @@
-# Schema concettuale di Health
+# Schema concettuale dell’Atlante del farmaco
 
 Il diagramma sul sito parte da `schema-er-originale.erdplus`, disegnato da Antonio Ferone. L’originale non contiene cardinalità. Sono preservati i 19 nomi delle entità, le 25 relazioni, i loro 50 collegamenti e la disposizione di partenza. Le coppie `(min,max)` sono annotazioni introdotte nella rappresentazione web.
 

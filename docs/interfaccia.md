@@ -1,8 +1,10 @@
-# Direzione dell’interfaccia Health
+# Direzione dell’interfaccia dell’Atlante del farmaco
+
+Il marchio Atlante del farmaco usa un atlante aperto attraversato da un percorso. Il [logo SVG](../health/static/mark.svg) riprende il verde scuro (#102e21) e il lime (#d5f575) del sito.
 
 Riferimento principale approvato da Antonio l’11 novembre 2026, [Photon Health su Awwwards](https://www.awwwards.com/sites/photon-health) e [sito originale](https://www.photon.health/), consultati nel Chrome abituale.
 
-Dal sito originale sono stati verificati il fondo grigio chiaro, il testo quasi nero, l’accento ciano e la tipografia grotesk. Health adatta questi elementi a una dashboard con numeri tabulari, filtri etichettati, grafici e tabelle. Il font di Photon è proprietario: Health usa font di sistema. Marchio, testi, illustrazioni e codice di Photon non sono stati riprodotti.
+Dal sito originale sono stati verificati il fondo grigio chiaro, il testo quasi nero, l’accento ciano e la tipografia grotesk. L’Atlante del farmaco adatta questi elementi a una dashboard con numeri tabulari, filtri etichettati, grafici e tabelle. Il font di Photon è proprietario: Atlante del farmaco usa font di sistema. Marchio, testi, illustrazioni e codice di Photon non sono stati riprodotti.
 
 Altri riferimenti consultati:
 - [shadcn/ui Dashboard](https://ui.shadcn.com/examples/dashboard), per la gerarchia tra navigazione, indicatori, grafici e tabelle.

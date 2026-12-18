@@ -1,13 +1,13 @@
 # Brief per il copione e lo studio dell’orale
 
-**Health · Progetto di Basi di Dati**
+**Atlante del farmaco · Progetto di Basi di Dati**
 **Realizzato da** Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi Panariello.
 
 Usare insieme [dossier](DOSSIER.md), [appendici](APPENDICI.md), [laboratorio](LABORATORIO-ORALE.md), [verifiche](VERIFICA-2026-12-12.md), [DDL](../../sql/01_ddl.sql), [trigger](../../sql/03_trigger.sql), [package](../../sql/04_procedure.sql) e [viste](../../sql/05_query.sql). Aprire il [caso IND0019](https://health.rowtech.it/percorsi?indicazione=IND0019).
 
 ## Copione, studio e adattamenti
 
-Il [copione finale a cinque voci](COPIONE-CINQUE-VOCI.md) e il [PDF per le prove](Health-copione-cinque-voci.pdf) fissano cinque blocchi consecutivi e una durata di prova di circa 20 minuti. I cinque nomi restano gli autori del progetto. Ogni relatore studia l’intero nucleo e sa spiegare autonomamente lo stesso caso. I materiali derivati per slide e video rispettano questo ordine.
+Il [copione finale a cinque voci](COPIONE-CINQUE-VOCI.md) e il [PDF per le prove](Atlante-del-farmaco-copione-cinque-voci.pdf) fissano cinque blocchi consecutivi e una durata di prova di circa 20 minuti. I cinque nomi restano gli autori del progetto. Ogni relatore studia l’intero nucleo e sa spiegare autonomamente lo stesso caso. I materiali derivati per slide e video rispettano questo ordine.
 
 - Aprire con la traccia, passare da modello e DDL a ETL, regole PL/SQL, dashboard e revisione Oracle, poi presentare assistente e telefono come estensioni.
 - Collegare a ogni slide una prova esatta, una frase del copione e una schermata di riserva. Per il telefono usare il caso di ivosidenib al 1 gennaio 2024.

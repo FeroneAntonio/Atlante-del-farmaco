@@ -50,7 +50,7 @@ def course_files(materials):
 
 
 def delivery_readme(group):
-    return f"""# Health · Consegna del gruppo {group}
+    return f"""# Atlante del farmaco · Consegna del gruppo {group}
 
 Corso di Basi di Dati · A.A. 2026/2027 · Appello del 17 dicembre
 
@@ -62,7 +62,7 @@ Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi P
 | Dashboard, applicazione e dati originali | [Codice e istruzioni di avvio](CODICE/README.md) |
 | Relazione | [Sintetica per la consegna](RELAZIONE/relazione.pdf) · [Dettagliata](RELAZIONE/relazione-dettagliata.pdf) |
 | Parte facoltativa | [Assistente](assistente/README.md) · [Implementazione](CODICE/health/assistant.py) |
-| Presentazione | [Copione sincronizzato con le slide](CODICE/docs/presentazione/Health-copione-cinque-voci.pdf) |
+| Presentazione | [Copione sincronizzato con le slide](CODICE/docs/presentazione/Atlante-del-farmaco-copione-cinque-voci.pdf) |
 
 Estrarre lo ZIP mantenendo affiancate le cartelle. Il manifesto contiene l’impronta SHA-256 dei file consegnati.
 """

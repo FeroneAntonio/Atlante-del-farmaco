@@ -1,4 +1,4 @@
-# Data warehouse Health
+# Data warehouse dell’Atlante del farmaco
 
 Lo schema Oracle `HEALTH_DW` è il data mart della dashboard. La vista sorgente `HDW_SORGENTE` legge le viste operative e proietta solo le colonne usate dal caricamento. Con il portale esteso usa le viste aggiornate dal registro delle pubblicazioni. Con il solo nucleo del corso usa le viste base.
 

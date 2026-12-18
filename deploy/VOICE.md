@@ -1,6 +1,6 @@
-# Voce Health: configurazione e recupero
+# Voce dell’Atlante del farmaco: configurazione e recupero
 
-Configurazione verificata il 12 novembre 2026. Le unità riportano i percorsi specifici del server Health: adattarli dopo l’inventario di una nuova istanza. Non installare le dipendenze audio nell’ambiente API e non copiare l’ambiente API nel worker.
+Configurazione verificata il 12 novembre 2026. Le unità riportano i percorsi specifici del server Atlante del farmaco: adattarli dopo l’inventario di una nuova istanza. Non installare le dipendenze audio nell’ambiente API e non copiare l’ambiente API nel worker.
 
 ## Confine fra API e audio
 
@@ -43,7 +43,7 @@ Non ricopiare il vecchio profile.json sopra la StateDirectory: potrebbe contener
 
 Backup API prima del passaggio: private/release-backups/voice-uds-20261112T032254Z/app-before.tar.gz. Contiene configurazione privata: non includerlo nel pacchetto del gruppo. La vecchia unità rimane in /var/lib/rowtech-health/health-voice.service, ma il servizio è disabilitato, il collegamento systemd precedente è stato rimosso e la porta 11437 non ascolta.
 
-In caso di guasto mantenere attiva la modalità testo e correggere il servizio isolato. Per un ripristino applicativo, fermare solo l’API Health, verificare il backup, ripristinare con l’utente del sito i soli file interessati e riavviare l’API; controllare readiness e ruoli. Non riattivare automaticamente il worker precedente: riaprirebbe il confine meno protetto e potrebbe usare uno stato del consenso vecchio. La chiave di firma può essere rigenerata in modo sicuro se persa, invalidando i ticket vocali già emessi; non cambiare per questo le chiavi di cifratura clinica.
+In caso di guasto mantenere attiva la modalità testo e correggere il servizio isolato. Per un ripristino applicativo, fermare solo l’API Atlante del farmaco, verificare il backup, ripristinare con l’utente del sito i soli file interessati e riavviare l’API; controllare readiness e ruoli. Non riattivare automaticamente il worker precedente: riaprirebbe il confine meno protetto e potrebbe usare uno stato del consenso vecchio. La chiave di firma può essere rigenerata in modo sicuro se persa, invalidando i ticket vocali già emessi; non cambiare per questo le chiavi di cifratura clinica.
 
 Il servizio definitivo usa al massimo 16 GB RAM, quattro CPU e una inferenza alla volta. Nelle prove: circa 9,79 GiB di picco cgroup e nessun riavvio automatico. La breve frase a freddo ha richiesto 25,265 s TTS e 5,164 s STT; la risposta dell’assistente dal sito, a modello caricato, 68,519 s TTS e 2,797 s STT. Non sono un test di carico o una promessa di latenza per ogni richiesta.
 

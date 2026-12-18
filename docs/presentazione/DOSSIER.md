@@ -1,6 +1,6 @@
-# Health · Progetto di Basi di Dati
+# Atlante del farmaco · Progetto di Basi di Dati
 
-## Come raccontare Health
+## Come raccontare l’Atlante del farmaco
 **Una domanda concreta.** A una certa data, quale struttura campana può prescrivere un principio attivo per una specifica indicazione, in base a quale atto e con quali conseguenze per piani, prescrizioni ed erogazioni? Il progetto traduce questa domanda in un modello relazionale, query riproducibili, documenti navigabili e una dimostrazione web.
 
 **Realizzato da.** Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi Panariello
@@ -203,7 +203,7 @@ D["SQL Oracle e risposta"]
 A --> B --> C --> D
 ```
 
-Il modello testuale principale è **Qwen3 4B**, distribuito localmente tramite Ollama. È un modello preaddestrato dalla famiglia Qwen, non un modello costruito dal gruppo sui CSV. Il report tecnico di Qwen descrive il preaddestramento su larga scala, la fase successiva di post-addestramento e la coesistenza di modalità thinking e non-thinking. Quei dati descrivono il lavoro del produttore sulla famiglia. Health usa il modello in inferenza, con prompt, opzioni e contratto di uscita. I CSV vengono importati in Oracle e non diventano dati di addestramento. L'eventuale fallback del codice è **GPT-5.4 mini**, con snapshot di default `gpt-5.4-mini-2026-03-17`. Anche questo è un modello preesistente del provider.
+Il modello testuale principale è **Qwen3 4B**, distribuito localmente tramite Ollama. È un modello preaddestrato dalla famiglia Qwen, non un modello costruito dal gruppo sui CSV. Il report tecnico di Qwen descrive il preaddestramento su larga scala, la fase successiva di post-addestramento e la coesistenza di modalità thinking e non-thinking. Quei dati descrivono il lavoro del produttore sulla famiglia. Atlante del farmaco usa il modello in inferenza, con prompt, opzioni e contratto di uscita. I CSV vengono importati in Oracle e non diventano dati di addestramento. L'eventuale fallback del codice è **GPT-5.4 mini**, con snapshot di default `gpt-5.4-mini-2026-03-17`. Anche questo è un modello preesistente del provider.
 
 ### Come risponde l’assistente
 1. FastAPI valida domanda e filtri. Normalizza una formulazione riconosciuta e controlla i limiti di richiesta.

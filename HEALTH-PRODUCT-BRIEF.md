@@ -1,10 +1,10 @@
-# Health — brief completo del prodotto web
+# Atlante del farmaco — brief completo del prodotto web
 
 Versione di lavoro: 12 novembre 2026. Documento condivisibile con il gruppo di Basi di Dati.
 
 ## 1. Mandato e direzione
 
-Health collega percorso regolatorio dei farmaci, strutture sanitarie, analisi e area personale. Il punto di partenza è il progetto d'esame con Oracle e FastAPI; la direzione autorizzata è un prodotto web utilizzabile e sviluppabile come startup. In questa fase le app mobili sono escluse dall'implementazione. L'API resta riutilizzabile in futuro da Flutter.
+L’Atlante del farmaco collega percorso regolatorio dei farmaci, strutture sanitarie, analisi e area personale. Il punto di partenza è il progetto d'esame con Oracle e FastAPI; la direzione autorizzata è un prodotto web utilizzabile e sviluppabile come startup. In questa fase le app mobili sono escluse dall'implementazione. L'API resta riutilizzabile in futuro da Flutter.
 
 L'ambito geografico iniziale è la Campania, includendo progressivamente ospedali pubblici e cliniche private. La completezza del censimento va dimostrata contro elenchi ufficiali con data e denominatore, non dichiarata perché il sito contiene già alcune strutture.
 
@@ -179,7 +179,7 @@ Fonti attuali autorizzate dall'utente:
 
 Il primo riferimento usato era l'inizio del terzo link, circa 10,8 secondi. La versione attiva usa 5,4 secondi di autopresentazione dal reel DcNi, intervallo 5,65–11,05 s. L’utente ha confermato che entrambi gli estratti appartengono al professore e ha valutato il nuovo campione 1.7B «più vicino». È la nuova base di lavoro, non un’approvazione della somiglianza perfetta. I pesi del modello sono fissati a una revisione verificata; nessuna modifica di velocità, tono o normalizzazione viene applicata all’uscita corrente. Il metodo è condizionamento vocale su riferimento: non dichiarare un fine tuning o un addestramento dedicato che non è avvenuto. Il download YouTube dal server è stato bloccato da una verifica anti-bot; il reel Instagram è stato recuperato.
 
-Campioni generati: «Sono Francesco Bonavolontà» e un benvenuto Health. Rilevare pronuncia, qualità, somiglianza percepita dal titolare e artefatti. Per una voce migliore ottenere una registrazione pulita, unico parlante, senza musica, con frasi foneticamente varie e autorizzazione documentata con scopo/durata/revoca.
+Campioni generati: «Sono Francesco Bonavolontà» e un benvenuto Atlante del farmaco. Rilevare pronuncia, qualità, somiglianza percepita dal titolare e artefatti. Per una voce migliore ottenere una registrazione pulita, unico parlante, senza musica, con frasi foneticamente varie e autorizzazione documentata con scopo/durata/revoca.
 
 Il servizio attivo ha un’identità dinamica separata dall’API, nessuna rete e modelli montati in sola lettura; il percorso scrivibile della copia Whisper è nascosto al processo. I file originali mantengono i loro permessi. La chiave interna di autenticazione è distinta dalla chiave che firma i ticket: quest’ultima resta soltanto nell’API. Stato del consenso separato, aggiornamento durevole e controlli anche dopo la codifica WAV. Uno stato mancante o corrotto non riattiva la sintesi. Il vecchio worker TCP è stato arrestato e disabilitato.
 
@@ -207,14 +207,14 @@ La prima versione implementa bozze, stati, controllo versione e simulazione. La 
 ```text
 Chrome / browser web
   -> HTTPS Apache (sito ISPConfig dedicato)
-     -> file statici Health
+     -> file statici Atlante del farmaco
      -> /api -> FastAPI su 127.0.0.1:18346
         -> Oracle su 127.0.0.1:11521
            health_read: dati pubblici in lettura
            health_portal: DML sulle sole tabelle hp_ e lettura clinica necessaria
            health_analyst: SELECT su tre sole viste aggregate
            health proprietario: migrazioni/manutenzione, mai nel runtime web
-        -> gateway Unix privato -> Ollama Health in rete isolata, senza porte host
+        -> gateway Unix privato -> Ollama Atlante del farmaco in rete isolata, senza porte host
         -> worker voce su socket Unix privato 0600, identità distinta e rete disabilitata
         -> GPT esterno solo se configurato e consentito
 ```
@@ -234,11 +234,11 @@ Rilevamento eseguito sul server candidato: Ubuntu 24.04, i9-9900K con 16 CPU log
 | Container Oracle | Limite 2 CPU, 4 GB RAM al container; valgono separatamente i limiti dell'edizione Free |
 | Immagine Ollama | Circa 5,1 GB |
 | Qwen3 4B | Circa 2,5 GB su disco |
-| Container LLM Health | Limite 4 CPU, 8 GB RAM; una richiesta in parallelo |
+| Container LLM Atlante del farmaco | Limite 4 CPU, 8 GB RAM; una richiesta in parallelo |
 | Ambiente voce Python CPU | Circa 2,2 GB al primo rilevamento |
 | Cache voce e riferimenti | Circa 7,5 GB storici + 486.212.412 byte di copia Whisper privata; pesi TTS 1.7B e codec circa 4,54 GB |
 | API | Limite servizio 1 GB RAM, 150% CPU |
-| Antivirus Health | Scanner massimo 4 GB/1 CPU; updater separato massimo 3 GB/0,5 CPU; socket privato, nessuna porta pubblicata |
+| Antivirus Atlante del farmaco | Scanner massimo 4 GB/1 CPU; updater separato massimo 3 GB/0,5 CPU; socket privato, nessuna porta pubblicata |
 | Parser PDF | Identità dinamica distinta, senza rete o segreti; servizio massimo 512 MB/1 CPU, processo parser CPU 4 s e memoria 256 MiB |
 | Worker voce attivo | Limite 16 GB RAM, 4 CPU, una sintesi alla volta; picco RSS del benchmark 11,29 GiB; picco cgroup nuovo worker circa 9,79 GiB |
 | Documenti utenti | Fino a 5 MB per PDF, 100 documenti per profilo nella prima configurazione |
@@ -299,7 +299,7 @@ Le 100 sessioni AI sono una campagna di collaudo controllata, non 100 utenti uma
 - 10 accessibilità/responsività: tastiera, zoom, telefono, errori annunciati e contrasto.
 - 5 recupero: API indisponibile, modello occupato, upload interrotto, quota e ripartenza.
 
-Ogni sessione produce percorso, aspettativa, osservato, evidenza, gravità e riproducibilità. Deduplicare i difetti; un problema confermato genera una regressione. I test di carico con utenti virtuali sono un'attività separata. Eseguire controlli attivi solo sul perimetro Health, con dati sintetici e intensità limitata sul server condiviso.
+Ogni sessione produce percorso, aspettativa, osservato, evidenza, gravità e riproducibilità. Deduplicare i difetti; un problema confermato genera una regressione. I test di carico con utenti virtuali sono un'attività separata. Eseguire controlli attivi solo sul perimetro Atlante del farmaco, con dati sintetici e intensità limitata sul server condiviso.
 
 Per una beta umana: invitare colleghi e persone con bisogni diversi, raccogliere feedback volontari, evitare dati sanitari reali, osservare comprensione delle fonti e difficoltà. Gli agenti non sostituiscono valutazione clinica, audit indipendente o persone con disabilità.
 
@@ -368,7 +368,7 @@ Non copiare repository interi per ottenere una singola funzione. Verificare lice
 - [Regione Campania — strutture private accreditate](https://amministrazionetrasparente.regione.campania.it/node?uuid=42ce777c-9ed4-47c8-b906-81f62dad907b): elenchi per ASL e accordi. Accreditamento e autorizzazione vanno distinti.
 - [Regione Campania — autorizzazioni e accreditamenti](https://www.regione.campania.it/aree-tematiche/sanita/autorizzazioni-accreditamenti-strutture-pubbliche-private): integrare categorie e provvedimenti verificandone ambito e aggiornamento.
 
-Consultazione iniziale: 11 novembre 2026. La presenza di queste pagine non prova ancora che i relativi dataset siano stati importati e riconciliati in Health.
+Consultazione iniziale: 11 novembre 2026. La presenza di queste pagine non prova ancora che i relativi dataset siano stati importati e riconciliati nell’Atlante del farmaco.
 
 ## 18. Ambiguità ancora da risolvere con evidenze
 

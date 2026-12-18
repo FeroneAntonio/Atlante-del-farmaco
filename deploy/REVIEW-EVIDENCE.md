@@ -34,7 +34,7 @@ Il comando applica07_review_evidence e08_review_target. Le migrazioni sono addit
 
 Backup del rilascio corrente: private/release-backups/review-evidence-20261112T045831Z/before.tar.gz,0600, con ambiente privato escluso dal pacchetto.
 
-Prima del rilascio creare un backup privato dei soli file API/frontend interessati e dell’ambiente. Distribuire con l’utenza SSH di sito, aggiornare l’hash JS nell’HTML e verificare i byte serviti. Riavviare solo Health API e provare login MFA, creazione bozza, fonte reale, conferma campo, errore di versione e correzione che invalida i riscontri. Non ripristinare la vecchia API come strada per pubblicare bozze non verificate. Le tabelle aggiuntive possono essere mantenute durante il rollback applicativo; non eliminarle automaticamente.
+Prima del rilascio creare un backup privato dei soli file API/frontend interessati e dell’ambiente. Distribuire con l’utenza SSH di sito, aggiornare l’hash JS nell’HTML e verificare i byte serviti. Riavviare solo Atlante del farmaco API e provare login MFA, creazione bozza, fonte reale, conferma campo, errore di versione e correzione che invalida i riscontri. Non ripristinare la vecchia API come strada per pubblicare bozze non verificate. Le tabelle aggiuntive possono essere mantenute durante il rollback applicativo; non eliminarle automaticamente.
 
 ## Prove e limiti
 

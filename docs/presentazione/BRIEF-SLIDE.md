@@ -1,13 +1,13 @@
 # Brief per il PowerPoint
 
-**Health · Progetto di Basi di Dati**
+**Atlante del farmaco · Progetto di Basi di Dati**
 **Realizzato da** Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi Panariello.
 
 Seguire il [copione a cinque voci](COPIONE-CINQUE-VOCI.md). Preparare una presentazione 16:9 con circa 12 slide principali e 4 di riserva. Mettere l’approfondimento nelle note del relatore, con passaggi da dire, file di riferimento e una domanda possibile del professore. Se la figura fosse troppo grande, inserirla come orientamento e fare un ritaglio ad alta risoluzione della relazione da spiegare. Le frecce devono corrispondere al senso degli attributi e delle chiavi. Citare la fonte vicino al grafico o alla schermata.
 
 | Slide | Titolo | Cosa deve far vedere | Nelle note |
 |---:|---|---|---|
-| 1 | Health e la traccia | Domanda iniziale, corso e cinque autori | Alfonso apre con struttura, indicazione e data |
+| 1 | Atlante del farmaco e la traccia | Domanda iniziale, corso e cinque autori | Alfonso apre con struttura, indicazione e data |
 | 2 | Modello E-R | Panoramica e relazione tra atti e percorso clinico | Alfonso mostra cardinalità ed entità |
 | 3 | Relazionale e DDL Oracle | TESTO_ATTO con PK composta, PIANO con FK e AUTORIZZAZIONE | Alfonso spiega vincoli e indice |
 | 4 | Caricamento e qualità | Dai 17 CSV a tabelle e anomalie | Nello distingue sei duplicati e otto orfane |

@@ -1,6 +1,6 @@
-# Health all’esame di Basi di Dati
+# Atlante del farmaco all’esame di Basi di Dati
 
-Health collega gli atti regolatori della Campania ai dati clinici sintetici forniti nella traccia. La consegna include la base dati Oracle ricostruibile, la dashboard web, la relazione e le prove. Il portale live offre anche funzioni web sviluppate separatamente.
+L’Atlante del farmaco collega gli atti regolatori della Campania ai dati clinici sintetici forniti nella traccia. La consegna include la base dati Oracle ricostruibile, la dashboard web, la relazione e le prove. Il portale live offre anche funzioni web sviluppate separatamente.
 
 ## Cosa mostrare dal PC
 
