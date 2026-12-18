@@ -154,11 +154,11 @@ def products(q: Annotated[str, Query(max_length=100)] = ''):
 @router.get('/disponibilita/{aic}')
 def availability(aic: str):
     if not re.fullmatch(r'[0-9]{9}', aic):
-        raise HTTPException(404, 'Confezione assente dal catalogo pubblico Health')
+        raise HTTPException(404, 'Confezione assente dal catalogo pubblico dell’Atlante del farmaco')
     oracle = use_oracle()
     hits = pharmacy_store.products(aic, True, specialist_rr()) if oracle else [searchable_packages().get(aic)]
     if not hits or not hits[0]:
-        raise HTTPException(404, 'Confezione assente dal catalogo pubblico Health')
+        raise HTTPException(404, 'Confezione assente dal catalogo pubblico dell’Atlante del farmaco')
     drug = hits[0]
     regime = drug['regime']
     result = {

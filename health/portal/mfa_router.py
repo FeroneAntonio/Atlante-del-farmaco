@@ -83,7 +83,7 @@ def enroll(body: Credentials,request: Request,account: Account):
                  VALUES(s.account_id,:secret_cipher,0,'[]')''',dict(id=account['id'],secret_cipher=encrypted))
         retain_current_session(cursor,account['id'],request,1)
         audit(cursor,account['id'],'mfa.enroll',account['id'])
-    uri=pyotp.TOTP(secret).provisioning_uri(name=row['email'],issuer_name='Health')
+    uri=pyotp.TOTP(secret).provisioning_uri(name=row['email'],issuer_name='Atlante del farmaco')
     image=qrcode.make(uri,image_factory=qrcode.image.svg.SvgPathImage,box_size=6,border=4)
     stream=io.BytesIO();image.save(stream)
     return {'secret':secret,'uri':uri,'qr_data_url':'data:image/svg+xml;base64,'+base64.b64encode(stream.getvalue()).decode(),

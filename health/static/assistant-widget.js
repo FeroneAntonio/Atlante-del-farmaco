@@ -7,10 +7,10 @@
   const widget = document.createElement("details");
   widget.className = "health-assistant";
   widget.innerHTML = `
-    <summary aria-label="Assistente Health" aria-expanded="false">${microphone}</summary>
-    <section class="health-assistant-panel" aria-label="Assistente Health">
+    <summary aria-label="Assistente dell’Atlante del farmaco" aria-expanded="false">${microphone}</summary>
+    <section class="health-assistant-panel" aria-label="Assistente dell’Atlante del farmaco">
       <header class="health-assistant-heading">
-        <h2>Assistente Health</h2>
+        <h2>Assistente dell’Atlante del farmaco</h2>
         <button type="button" class="health-assistant-expand" aria-label="Allarga assistente" title="Allarga assistente">${expandIcon}</button>
       </header>
       <ol class="health-assistant-chat" aria-label="Conversazione" aria-live="polite" hidden></ol>
@@ -265,7 +265,7 @@
     addTurn("utente", text);
     question.value = "";
     send.textContent = "Invia";
-    message.textContent = directSQL.test(text) ? "Controllo la SELECT…" : "Cerco nei dati di Health…";
+    message.textContent = directSQL.test(text) ? "Controllo la SELECT…" : "Cerco nei dati dell’Atlante del farmaco…";
     try {
       if (directSQL.test(text)) {
         await previewSQL(text, version, controller.signal);
@@ -314,7 +314,7 @@
     } catch (error) {
       if (version !== state.assistantVersion || error.name === "AbortError") return;
       message.textContent = error.message;
-      if (error.status === 401) message.append(" ", link("Accedi a Health", "/workspace#personal"));
+      if (error.status === 401) message.append(" ", link("Accedi all’Atlante del farmaco", "/workspace#personal"));
     } finally {
       if (answerRequest === controller) {
         answerRequest = null;
@@ -343,7 +343,7 @@ function readableAnswer(result) {
       const day = date && !Number.isNaN(date.valueOf())
         ? new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" }).format(date)
         : "";
-      return `${day ? `Al ${day}, tra` : "Tra"} le strutture documentate: ${names.join(", ")}. Per il dettaglio consulta Percorsi su Health.`;
+      return `${day ? `Al ${day}, tra` : "Tra"} le strutture documentate: ${names.join(", ")}. Per il dettaglio consulta Percorsi sull’Atlante del farmaco.`;
     }
   }
   return result.answer;
@@ -518,7 +518,7 @@ function playAnswer(ticket, target, question, answer) {
     }
     if (speechPhase !== "idle" || answerRequest) return;
     if (!csrf()) {
-      message.replaceChildren("Per usare la voce, ", link("accedi a Health", "/workspace#personal"), ".");
+      message.replaceChildren("Per usare la voce, ", link("accedi all’Atlante del farmaco", "/workspace#personal"), ".");
       return;
     }
     const active = { controller: new AbortController() };

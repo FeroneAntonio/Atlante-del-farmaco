@@ -60,7 +60,7 @@ def pickup_or_stock(value, stock):
         return 'Mi dica il nome del farmaco o il codice AIC della confezione.'
     products = pharmacies.products(q=term[:100])
     if not products:
-        return 'Non risulta una confezione con questo nome nel catalogo pubblico di Health. Può dirmi il codice AIC?'
+        return 'Non risulta una confezione con questo nome nel catalogo pubblico dell’Atlante del farmaco. Può dirmi il codice AIC?'
     if len({row['principio'].casefold() for row in products}) > 1:
         return 'Il nome corrisponde a più principi attivi. Per scegliere la confezione mi dica il codice AIC.'
     name = products[0]['nome']
@@ -73,8 +73,8 @@ def pickup_or_stock(value, stock):
                           if row['fresco'] and row['esito'] in {'confermato', 'disponibile'}
                           and (not place or matches_text(place, row['indirizzo_fonte'] or '')))
             if sites:
-                return f'Per la confezione richiesta di {name} Health ha riscontri recenti da {sites}. Confermi la disponibilità con la sede prima di recarsi.'
-        return f'Per quella confezione di {name} Health non ha una segnalazione recente di disponibilità al banco.'
+                return f'Per la confezione richiesta di {name} l’Atlante del farmaco ha riscontri recenti da {sites}. Confermi la disponibilità con la sede prima di recarsi.'
+        return f'Per quella confezione di {name} l’Atlante del farmaco non ha una segnalazione recente di disponibilità al banco.'
     names = three(
         f"{site['nome']}, {site['comune']}" if site['comune'] else site['nome']
         for product in products for path in pharmacies.pickup_paths(product['aic']) for site in path['sedi']
@@ -82,7 +82,7 @@ def pickup_or_stock(value, stock):
     )
     if not names:
         where = f' a {place}' if place else ''
-        return f'Per {name} Health non ha un punto di ritiro documentato{where}. Può provare con il codice AIC esatto.'
+        return f'Per {name} l’Atlante del farmaco non ha un punto di ritiro documentato{where}. Può provare con il codice AIC esatto.'
     qualifier = 'Tra i punti di ritiro documentati per le confezioni corrispondenti' if len(products) > 1 else 'Tra i punti di ritiro documentati'
     return f'{qualifier} di {name}: {names}. Il punto di ritiro non è una conferma di scorta.'
 
@@ -91,9 +91,9 @@ def package_answer(value):
     term, _ = lookup_terms(value)
     products = pharmacies.products(q=term[:100])
     if not products:
-        return 'Non risulta una confezione corrispondente nel catalogo pubblico di Health.'
+        return 'Non risulta una confezione corrispondente nel catalogo pubblico dell’Atlante del farmaco.'
     compact = three(f"{row['nome']}, AIC {' '.join(row['aic'])}" for row in products[:2])
-    return f'Nel catalogo Health ho trovato: {compact}. Per cercare un punto di ritiro mi dica il codice AIC.'
+    return f'Nel catalogo dell’Atlante del farmaco ho trovato: {compact}. Per cercare un punto di ritiro mi dica il codice AIC.'
 
 
 def pharmacies_in(place):
@@ -105,25 +105,25 @@ def pharmacies_in(place):
     else:
         rows = [row for row in pharmacies.directory()['sedi'] if row['comune'].casefold() == place][:3]
     if not rows:
-        return f'Non trovo farmacie a {place} nell’elenco pubblico di Health. Provi con il nome del comune.'
-    return f"Tra le farmacie dell’elenco Health a {rows[0]['comune']}: " + three(row['nome'] for row in rows) + '.'
+        return f'Non trovo farmacie a {place} nell’elenco pubblico dell’Atlante del farmaco. Provi con il nome del comune.'
+    return f"Tra le farmacie dell’elenco dell’Atlante del farmaco a {rows[0]['comune']}: " + three(row['nome'] for row in rows) + '.'
 
 
 def structures(term):
     data = catalog.centers(q=term[:100], limit=3)
     if not data['items']:
-        return 'Il censimento consultabile su Health non contiene una sede di ricovero con quel nome o comune.'
+        return 'Il censimento consultabile sull’Atlante del farmaco non contiene una sede di ricovero con quel nome o comune.'
     items = data['items']
     if len(items) == 1 and items[0].get('address'):
         row = items[0]
         return f"Nel censimento del sito risulta {row['site_name']}, {row['address']}, {row['municipality']}."
-    return 'Tra le strutture del censimento Health: ' + three(f"{row['site_name']}, {row['municipality']}" for row in items) + '.'
+    return 'Tra le strutture del censimento dell’Atlante del farmaco: ' + three(f"{row['site_name']}, {row['municipality']}" for row in items) + '.'
 
 
 def regulatory(topic, term, database, on_date):
     rows = medicine_path.search(database, term[:160], 0)['indicazioni']
     if not rows:
-        return 'Non trovo un percorso corrispondente nell’archivio pubblico Health. Può indicare il principio attivo o il codice IND?'
+        return 'Non trovo un percorso corrispondente nell’archivio pubblico dell’Atlante del farmaco. Può indicare il principio attivo o il codice IND?'
     principles = list(dict.fromkeys(row['principio'] for row in rows))
     if len(principles) > 1:
         return f"Ho trovato diversi principi attivi, tra cui {three(principles)}. Quale le interessa?"
@@ -131,7 +131,7 @@ def regulatory(topic, term, database, on_date):
     if topic.startswith('indicazion'):
         titles = three(row['area'] for row in rows)
         codes = ', '.join(row['codice'] for row in rows[:3])
-        return f"Per {principle}, Health documenta indicazioni nell’area {titles}. Tra i codici di riferimento: {codes}."
+        return f"Per {principle}, l’Atlante del farmaco documenta indicazioni nell’area {titles}. Tra i codici di riferimento: {codes}."
     if topic in {'atti regionali', 'registro aifa'} and len(rows) > 1:
         return f"Per {principle} ho trovato più indicazioni, tra cui {', '.join(row['codice'] for row in rows[:3])}. Quale codice vuole consultare?"
     result = medicine_path.detail(database, rows[0]['codice'], on_date)
@@ -140,8 +140,8 @@ def regulatory(topic, term, database, on_date):
     if topic == 'registro aifa':
         registry = result['indicazione'].get('registro_codice')
         if registry:
-            return f"Per {principle}, indicazione {result['indicazione']['codice']}, Health riporta il registro AIFA {registry}."
-        return f"Per {principle}, indicazione {rows[0]['codice']}, Health non riporta un codice di registro AIFA."
+            return f"Per {principle}, indicazione {result['indicazione']['codice']}, l’Atlante del farmaco riporta il registro AIFA {registry}."
+        return f"Per {principle}, indicazione {rows[0]['codice']}, l’Atlante del farmaco non riporta un codice di registro AIFA."
     if topic == 'atti regionali':
         acts = [r for r in result['regione'] if r['protocollo'] and (not on_date or (
             r['data_atto'] and dated(r['data_atto']) <= on_date
@@ -158,8 +158,8 @@ def regulatory(topic, term, database, on_date):
     if italian:
         row = italian[0]
         gazette = f" Gazzetta Ufficiale numero {row['gu_numero']} del {reference(row['gu_data'])}." if row['gu_data'] and row['gu_numero'] else ''
-        return f"Per {principle}, Health documenta la determina AIFA {row['numero']} del {reference(row['data_determina'])}.{gazette}"
-    return f"Nel percorso Health per {principle} non trovo un atto AIFA corrispondente alla ricerca."
+        return f"Per {principle}, l’Atlante del farmaco documenta la determina AIFA {row['numero']} del {reference(row['data_determina'])}.{gazette}"
+    return f"Nel percorso dell’Atlante del farmaco per {principle} non trovo un atto AIFA corrispondente alla ricerca."
 
 
 def fold(value):
@@ -184,11 +184,11 @@ def research(term):
             labels = {'RECRUITING': 'in reclutamento', 'ACTIVE_NOT_RECRUITING': 'attivo senza reclutamento',
                       'COMPLETED': 'completato', 'NOT_YET_RECRUITING': 'reclutamento previsto',
                       'TERMINATED': 'terminato', 'SUSPENDED': 'sospeso', 'WITHDRAWN': 'ritirato'}
-            return f"Nella selezione Health, lo studio {row['id']} riguarda {record['nome']} e risulta {labels.get(row['stato'], 'con stato consultabile nel registro')}."
+            return f"Nella selezione dell’Atlante del farmaco, lo studio {row['id']} riguarda {record['nome']} e risulta {labels.get(row['stato'], 'con stato consultabile nel registro')}."
         if query and all(word in fold(keywords) for word in query.split()):
             active = sum(study['stato'] == 'RECRUITING' for study in studies)
-            return f"Per {record['nome']} la selezione Health da ClinicalTrials.gov contiene {len(studies)} studi, di cui {active} in reclutamento nell’estratto."
-    return 'Non trovo quel nome nella selezione di studi pubblicata da Health. Mi dica la molecola, la patologia o il codice NCT.'
+            return f"Per {record['nome']} la selezione dell’Atlante del farmaco da ClinicalTrials.gov contiene {len(studies)} studi, di cui {active} in reclutamento nell’estratto."
+    return 'Non trovo quel nome nella selezione di studi pubblicata dall’Atlante del farmaco. Mi dica la molecola, la patologia o il codice NCT.'
 
 
 def answer(question, database, on_date):

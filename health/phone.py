@@ -1,4 +1,4 @@
-"""Chiamate in ingresso con accesso ai soli dati pubblici di Health."""
+"""Chiamate in ingresso con accesso ai soli dati pubblici dell’Atlante del farmaco."""
 import hmac
 import os
 import re
@@ -18,7 +18,7 @@ from health.portal.security import limiter
 PREFIX = '/api/phone'
 router = APIRouter(prefix=PREFIX, include_in_schema=False)
 NOTICE = (
-    "Sono Health. Mi chieda di farmaci, centri, punti di ritiro o studi. "
+    "Benvenuto nell’Atlante del farmaco. Mi chieda di farmaci, centri, punti di ritiro o studi. "
     "La domanda viene trascritta. Non dica dati personali."
 )
 NEURAL_VOICE = 'Polly.Bianca-Neural'
@@ -167,7 +167,7 @@ async def answer(request: Request):
         try:
             spoken = await run_in_threadpool(public_voice_answer, question)
         except (HTTPException, oracledb.Error):
-            spoken = 'In questo momento non riesco a consultare i dati pubblici. Può usare la pagina Percorsi su Health.'
+            spoken = 'In questo momento non riesco a consultare i dati pubblici. Può usare la pagina Percorsi sull’Atlante del farmaco.'
     else:
         spoken = PUBLIC_VOICE_LIMIT
     if spoken.startswith('Al ') and 'tra le strutture documentate' in spoken:

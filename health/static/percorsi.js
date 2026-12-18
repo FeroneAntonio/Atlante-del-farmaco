@@ -319,7 +319,7 @@
       return link;
     }));
     selectDate.value = al;
-    document.title = `${name} · Percorsi · Health`;
+    document.title = `${name} · Percorsi · Atlante del farmaco`;
     const count = data.centri_efficaci;
     const statusTitles = {
       // Senza atti nei dati il limite non è la data: lo dice il titolo.
@@ -424,7 +424,7 @@
     catalog.hidden = !!code;
     report.hidden = !code;
     if (!code) {
-      document.title = 'Patologie e principi attivi · Health';
+      document.title = 'Patologie e principi attivi · Atlante del farmaco';
       if (focus || location.hash === '#cerca-catalogo') term.focus({ preventScroll: true });
       return;
     }

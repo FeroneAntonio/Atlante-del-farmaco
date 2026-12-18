@@ -1,11 +1,11 @@
-# Health · Progetto di Basi di Dati
+# Atlante del farmaco · Progetto di Basi di Dati
 
 **Gruppo Neltharion · A.A. 2026/2027**
 Alfonso De Falco, Nello Ferraiuolo, Antonio Ferone, Andriy Hnylianskyy e Luigi Panariello
 
-Health collega gli atti regolatori dei farmaci innovativi alle autorizzazioni delle strutture campane e ai dati clinici sintetici della traccia. **Quali strutture possono prescrivere un farmaco per una certa indicazione, a una data precisa, e quale atto lo documenta?**
+L’Atlante del farmaco collega gli atti regolatori dei farmaci innovativi alle autorizzazioni delle strutture campane e ai dati clinici sintetici della traccia. **Quali strutture possono prescrivere un farmaco per una certa indicazione, a una data precisa, e quale atto lo documenta?**
 
-[Relazione sintetica](relazione.pdf) · [Relazione dettagliata](relazione-dettagliata.pdf) · [Copione con la regia delle slide](docs/presentazione/Health-copione-cinque-voci.pdf) · [Traccia originale](docs/traccia-originale.pdf) · [Sito Health](https://health.rowtech.it/)
+[Relazione sintetica](relazione.pdf) · [Relazione dettagliata](relazione-dettagliata.pdf) · [Copione con la regia delle slide](docs/presentazione/Health-copione-cinque-voci.pdf) · [Traccia originale](docs/traccia-originale.pdf) · [Sito del progetto](https://health.rowtech.it/)
 
 ## Dove trovare i materiali
 
@@ -49,4 +49,4 @@ Il runner installa in sequenza **DDL → caricamento → package → trigger →
 
 La consegna dell’appello è **gruppo_Neltharion_Health.zip**. La [guida alla consegna](docs/ESAME.md) spiega dove trovare sql/, il codice delle dashboard, la relazione PDF e l’assistente facoltativo. I [materiali del docente](data/README.md) vanno estratti in locale prima di preparare lo ZIP.
 
-Il codice e la documentazione originali di Health sono distribuiti con [licenza MIT](LICENSE). Dati, font e altri materiali di terze parti seguono le condizioni delle rispettive fonti.
+Il codice e la documentazione originali dell’Atlante del farmaco sono distribuiti con [licenza MIT](LICENSE). Dati, font e altri materiali di terze parti seguono le condizioni delle rispettive fonti.

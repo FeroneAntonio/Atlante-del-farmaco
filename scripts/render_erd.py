@@ -1,4 +1,4 @@
-"""Generate the Health E-R exhibit from the original ERDPlus file and reviewed labels."""
+"""Generate the Atlante del farmaco E-R exhibit from the original ERDPlus file and reviewed labels."""
 import argparse
 from collections import Counter
 from html import escape
@@ -257,7 +257,7 @@ def render(source, template, output, ddl):
         cards.append(f'<li class="er-relation"><h3>{escape(key[0])}</h3><dl><div><dt>{escape(entity_label(key[1]))}</dt><dd>({first})</dd></div><div><dt>{escape(entity_label(key[2]))}</dt><dd>({second})</dd></div></dl>{f"<p>{escape(note)}</p>" if note else ""}</li>')
     assert used == RELATIONS.keys() and sum(links.values()) == len(paths) == len(pills)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 2080 1532" width="2080" height="1532">
-<title id="title">Schema concettuale E-R di Health</title><desc id="desc">19 entità, 25 relazioni e 50 cardinalità minime e massime. Le stesse relazioni sono disponibili in forma testuale sul sito.</desc>
+<title id="title">Schema concettuale E-R dell’Atlante del farmaco</title><desc id="desc">19 entità, 25 relazioni e 50 cardinalità minime e massime. Le stesse relazioni sono disponibili in forma testuale sul sito.</desc>
 <rect width="100%" height="100%" fill="#fbfcfb"/>
 <g class="link" fill="none" stroke="#718b8a" stroke-width="1.6">{''.join(paths)}</g>
 <g font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="#142e2d">

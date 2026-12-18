@@ -798,7 +798,7 @@ async function renderClinical(target, id) {
       ),
     );
     const download = link("Scarica PDF ↗", "/api/portal/documents/" + item.id);
-    download.download = "health.pdf";
+    download.download = "atlante-del-farmaco.pdf";
     row.append(download);
     if (!data.restricted)
       row.append(
@@ -860,7 +860,7 @@ async function renderDelegations(target) {
   const receiveSteps = el("ol");
   receiveSteps.append(
     el("li", "Premi «Genera codice». Il codice dura 15 minuti e si usa una sola volta."),
-    el("li", "Copia il codice e condividilo in privato con chi ti vuole delegare, insieme all’indirizzo email con cui accedi a Health."),
+    el("li", "Copia il codice e condividilo in privato con chi ti vuole delegare, insieme all’indirizzo email con cui accedi all’Atlante del farmaco."),
     el("li", "Quando l’altra persona ha confermato, riapri «Deleghe». In «Le tue deleghe», seleziona «Consulta profilo autorizzato» sulla delega ricevuta."),
   );
   pairing.append(
@@ -931,7 +931,7 @@ async function renderDelegations(target) {
     const form = el("form", null, "surface");
     const grantSteps = el("ol");
     grantSteps.append(
-      el("li", "Chiedi alla persona di aprire «Deleghe» dal proprio account Health e di condividerti in privato il codice generato e la sua email."),
+      el("li", "Chiedi alla persona di aprire «Deleghe» dal proprio account dell’Atlante del farmaco e di condividerti in privato il codice generato e la sua email."),
       el("li", "Inserisci qui l’email e il codice che hai ricevuto. Se il codice è scaduto, chiedine uno nuovo."),
       el("li", "Scegli per quanti giorni concedere l’accesso, da 1 a 90, e premi «Crea delega»."),
       el("li", "Controlla «Le tue deleghe». L’accesso termina alla scadenza e puoi interromperlo prima con «Revoca subito»."),
@@ -1322,7 +1322,7 @@ async function renderAlertForm(controls, target) {
 }
 
 async function renderStaff(target) {
-  target.replaceChildren(el("h2", state.account.role === "reviewer" ? "Revisione degli atti regionali" : "La scrivania Health."));
+  target.replaceChildren(el("h2", state.account.role === "reviewer" ? "Revisione degli atti regionali" : "La scrivania dell’Atlante del farmaco"));
   if (state.account.role === "system_demo") {
     const status = el("p", "Controllo dimostrativo: una riga di importazione è duplicata e il riepilogo è da aggiornare.");
     status.setAttribute("role", "status");
@@ -1586,7 +1586,7 @@ async function renderSecurity(target) {
     qr.src = result.qr_data_url;
     qr.width = 220;
     qr.height = 220;
-    qr.alt = "QR per configurare Health nel tuo autenticatore";
+    qr.alt = "QR per configurare Atlante del farmaco nel tuo autenticatore";
     enrollment.replaceChildren(
       el("p", result.next, "muted"),
       qr,
@@ -1611,7 +1611,7 @@ async function renderSecurity(target) {
         button("Scarica i codici di recupero", () => {
           const file = new Blob(
             [
-              "Health — codici di recupero monouso\nConservare privatamente.\n\n" +
+              "Atlante del farmaco — codici di recupero monouso\nConservare privatamente.\n\n" +
                 enabled.recovery_codes.join("\n"),
             ],
             { type: "text/plain;charset=utf-8" },
@@ -1619,7 +1619,7 @@ async function renderSecurity(target) {
           const url = URL.createObjectURL(file);
           const anchor = document.createElement("a");
           anchor.href = url;
-          anchor.download = "health-codici-recupero.txt";
+          anchor.download = "atlante-del-farmaco-codici-recupero.txt";
           anchor.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }),
@@ -1746,7 +1746,7 @@ function renderAnalystPanel(target) {
   form.append(
     el(
       "p",
-      "Descrivi un confronto. Health genera una SELECT sulle viste aggregate: la puoi verificare prima dell’esecuzione. La domanda resta sul server locale.",
+      "Descrivi un confronto. L’Atlante del farmaco genera una SELECT sulle viste aggregate: la puoi verificare prima dell’esecuzione. La domanda resta sul server locale.",
       "muted",
     ),
   );

@@ -61,7 +61,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Health · Campania",
+    title="Atlante del farmaco · Campania",
     description="Dashboard del percorso regolatorio e clinico. Dati clinici sintetici.",
     version="0.2.0", lifespan=lifespan,
     docs_url=None, redoc_url=None,

@@ -163,7 +163,7 @@ def generate(body:Generate,account:Account):
         except (ValueError, sqlglot.errors.SqlglotError):
             raise HTTPException(422, 'SELECT non consentita. Usa una singola query sulle viste aggregate ammesse.') from None
         return {'sql': sql, 'parameters': binds, 'view': view,
-                'explanation': 'Query SQL inserita da te. Health ha verificato la vista e i parametri.',
+                'explanation': 'Query SQL inserita da te. L’Atlante del farmaco ha verificato la vista e i parametri.',
                 'ticket': seal(account['id'], body.text, scope), 'expires_in_seconds': 600,
                 'provider': 'sql_diretto', 'notice': 'Controlla l’anteprima e conferma per eseguire su Oracle.'}
     if not capacity.acquire(blocking=False):raise HTTPException(429,'Il modello locale sta elaborando un’altra richiesta. Riprova tra poco.')

@@ -218,7 +218,7 @@
     const date = edition?.split('-').reverse().join('/');
     get('centri-status').textContent = centers.size
       ? `${centers.size} ${centers.size === 1 ? 'struttura abilitata' : 'strutture abilitate'} per le indicazioni riportate nel Registro AIFA del ${date}. Contatta il centro per il percorso di accesso e la disponibilità.`
-      : 'Nessun centro campano associato a questo medicinale nel catalogo Health.';
+      : 'Nessun centro campano associato a questo medicinale nel catalogo dell’Atlante del farmaco.';
     for (const [name, indications] of centers) {
       const row = node('li');
       const detail = node('details');
@@ -251,7 +251,7 @@
       ? 'Medicinale a uso ospedaliero. Per l’accesso alla terapia contatta il centro che ti segue.'
       : info.regime === 'USPL'
         ? 'Medicinale riservato allo specialista. Contatta il servizio che ti segue per l’accesso alla terapia.'
-        : 'Per questa confezione non è pubblicato un punto di ritiro nel catalogo Health. Consulta i contatti della distribuzione diretta.';
+        : 'Per questa confezione non è pubblicato un punto di ritiro nel catalogo dell’Atlante del farmaco. Consulta i contatti della distribuzione diretta.';
     get('ritiro-status').textContent = paths.length
       ? 'Le fonti indicano il percorso di erogazione. Verifica la sede operativa e le scorte con il servizio prima di spostarti.'
       : fallback;
@@ -337,7 +337,7 @@
       }
       coverage.hidden = false;
       coverage.textContent = info.copertura
-        ? `Per questa confezione Health consulta ${info.copertura} ${info.copertura === 1 ? 'sede' : 'sedi'} collegate.`
+        ? `Per questa confezione l’Atlante del farmaco consulta ${info.copertura} ${info.copertura === 1 ? 'sede' : 'sedi'} collegate.`
         : 'Per questa confezione puoi consultare i portali esterni.';
       for (const portal of info.portali || []) {
         const link = anchor(`Verifica su ${portal.nome} ↗`, portal.url);
@@ -355,7 +355,7 @@
       status.textContent = count
         ? `${count} ${count === 1 ? 'sede indica' : 'sedi indicano'} disponibilità per AIC ${info.aic}. Verifica il ritiro con la farmacia.`
         : info.riprovare_fra ? 'Verifica in corso nei cataloghi collegati…'
-          : `Giacenza non confermata su Health per AIC ${info.aic}. Puoi verificare la confezione sul portale CercaFarmaco.`;
+          : `Giacenza non confermata sull’Atlante del farmaco per AIC ${info.aic}. Puoi verificare la confezione sul portale CercaFarmaco.`;
       if (searching) coverage.textContent = `${coverage.textContent} Ricerca in corso in ${searching} ${searching === 1 ? 'sede' : 'sedi'}.`;
       update(); focusNearest();
       if (info.riprovare_fra) {
